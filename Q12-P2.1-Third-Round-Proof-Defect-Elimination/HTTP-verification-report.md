@@ -1586,3 +1586,5 @@
 
 ## 复核记录
 
+
+- 复核 round-2（包含本报告自身 URL）：时间 2026-12-25T17:18:33Z，匿名 HTTP GET 核验 **1561/1561 全部通过**（包内文件 1039/1039，text-mirror 镜像 518/518，生成页面 4/4：index.html、GPT-READ-FIRST.txt、REVIEW-MANIFEST.json、HTTP-verification-report.md）。
