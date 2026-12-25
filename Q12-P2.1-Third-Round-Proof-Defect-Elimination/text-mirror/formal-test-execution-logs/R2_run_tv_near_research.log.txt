@@ -1,0 +1,69 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -B C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\10-RESEARCH-VALIDATION\run_tv_near_research.py
+=== CWD: C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\10-RESEARCH-VALIDATION
+=== START_UTC: 2026-12-25T06:53:49.832864+00:00
+
+{
+  "kind": "tv_near_01_02_iii_i_research_copy_verification",
+  "research_copy_only": true,
+  "frozen_vectors_modified": false,
+  "frozen_vectors_path": "deliver/v035/s151/q12-engineering-readiness-r1.2-evaluated-integrity/q12-test-vectors.json",
+  "frozen_vectors_sha256_before": "b796fa53e57dd581daee5e3d5b0e94f6e7c287d008497459645e5ba7afb79dbf",
+  "delta_decimal": "4330127018922193/1000000000000000000",
+  "band_binary64": "624037069724317/144115188075855872",
+  "band_binary64_hex": "0x1.1bc779ef0d4e8p-8",
+  "items": [
+    {
+      "vector_id": "TV-NEAR-01",
+      "found": true,
+      "p_binary64_hex": [
+        "0x1.fdc8710c21e56p-1",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "radius": 1.0,
+      "sdf_exact_rational": "-19501158428885/4503599627370496",
+      "abs_sdf_minus_band_f64": "3/144115188075855872",
+      "abs_sdf_minus_delta_dec": "362103177613/17179869184000000000000000000",
+      "cmp_abs_sdf_vs_band_f64": 1,
+      "cmp_abs_sdf_vs_delta_dec": 1,
+      "production_rule_near_boundary_binary64": false,
+      "near_boundary_iii_i_new_expected": false,
+      "legacy_frozen_expected": {
+        "member": true,
+        "near_boundary": true,
+        "mask_unchanged": true
+      },
+      "member_expected": true,
+      "mask_unchanged_expected": true,
+      "note": "iii+i: keep binary64 sphereSdf/nearBoundaryDiagnostic, no epsilon; frozen vector file untouched."
+    },
+    {
+      "vector_id": "TV-NEAR-02",
+      "found": true,
+      "p_binary64_hex": [
+        "0x1.011bc77e3a905p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "radius": 1.0,
+      "sdf_exact_rational": "19501162932485/4503599627370496",
+      "abs_sdf_minus_band_f64": "144115203/144115188075855872",
+      "abs_sdf_minus_delta_dec": "17179870967571927613/17179869184000000000000000000",
+      "cmp_abs_sdf_vs_band_f64": 1,
+      "cmp_abs_sdf_vs_delta_dec": 1,
+      "production_rule_near_boundary_binary64": false,
+      "near_boundary_iii_i_new_expected": false,
+      "legacy_frozen_expected": {
+        "member": false,
+        "near_boundary": false,
+        "mask_unchanged": true
+      },
+      "member_expected": false,
+      "mask_unchanged_expected": true,
+      "note": "iii+i: keep binary64 sphereSdf/nearBoundaryDiagnostic, no epsilon; frozen vector file untouched."
+    }
+  ],
+  "frozen_vectors_sha256_after": "b796fa53e57dd581daee5e3d5b0e94f6e7c287d008497459645e5ba7afb79dbf",
+  "frozen_vectors_unchanged": true,
+  "timestamp_utc": "2026-12-25T06:53:49Z"
+}

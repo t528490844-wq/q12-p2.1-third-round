@@ -1,0 +1,33 @@
+{
+  "schema": "q12-t3-hand-closure-summary/v1",
+  "palm_transcendental_field_K": "K = ℚ(cos(21/100), sin(21/100))：由 Lindemann–Weierstrass，cos α 对 α=21/100≠0 代数超越（证明梗概见正文 HL-1 严格化：若 cos α 代数则 z=e^{iα} 满足 z+z⁻¹=2cosα 故 z 在 ℚ(cosα) 上二次代数从而代数，与 e^{iα} 超越矛盾——此证明比仅用 z 超越更直接且严密）。sin α 在 ℚ(cos α) 上次数 ≤2（sin²=1-cos²）。",
+  "eta_rat_disposition": "η_rat 显式有理超越测度下界本身未被证明、也不再是必须证明对象：HL-1 结构零判定（用 s²+c²=1 归一的有理函数正规形，精确零判定）+ HL-2 非零元素 Taylor 区间符号判定（非零实数在 0 附近外有固定符号，区间宽度趋零保证有限步排除 0，不需闭式下界）。不得把“η_rat 公式已证明”写入交付声明。",
+  "K_palm_Sturm_vs_Lipschitz": {
+    "formal_high_degree_Sturm_on_K": "未作为主路径（R2 实测 6 次 K 系数欧几里得 gcd 系数爆炸卡死）；K 上可判定性由 HL-3（RCF QE/CAD 在有序域 K 上以 HL-1/HL-2 四则与符号 oracle 执行）保证有限终止。",
+    "implemented_prototype_route": "HL-5 认证有理区间 Lipschitz 椭球归约：以有理中心与半径上界 r_b 构造平移参考椭球 E_0，|d(p,∂E)−d(p,∂E_0)|≤r_b，调精确椭球 near 判 δ∓r_b。仅在 δ−r_b 侧命中（cmp=-1）或 δ+r_b 侧不 near（cmp=+1）给出 OK；落在半径带内返回 UNRESOLVED_PALM_TIE（near=None, cmp=None fail-closed）。精确 tie d=δ 的数学可判定性由 HL-3 QE 给出，但原型未实现 QE 也未实现精确 tie 求解，因此原型精确等号分支 UNRESOLVED。",
+    "palm_check_count": 16,
+    "palm_all_ok": true,
+    "palm_verification_note": "Membership uses exact K sign (structural zero + Taylor intervals). Distance uses certified rational interval Lipschitz reduction to rational ellipsoid exact near; exact ties are fail-closed (UNRESOLVED_PALM_TIE)."
+  },
+  "alpha_semantics_and_C_alpha_01_withdrawal": "R2 重复请求裁定 OD-P2F-α / C-α-01 属于对 Owner 已裁定事项的重复请求，正式撤回其作为‘数学待裁定’的地位：R-DEC 下源码 0.21 精确为 21/100，数学证明以 α=21/100 为准。生产 binary64 Math.cos(0.21) 与精确 cos(21/100) 的偏差（约 O(10^-18) 边界位移）属于未来生产实现的 binary64 误差与接口绑定问题（若 Owner 指定精确 SDF 按 R-DEC 数学定义实现，则生产须用超越区间认证实现而非裸 Math.cos；若绑定 binary64 谓词则属修改几何语义需 Owner 单独裁定）。数学层 HL-1～HL-8 架构对任意非零有理角均成立。",
+  "nonconvexity_vs_HL6_convex_wording": "UP 20/20 非凸证书证明：对源码 taperedCapsuleContains（regions.js L132–140，t clamp [0,1]、r 线性），10 个胶囊段（两 HAND 共 20 段实例）在 rB<rA 时均为非凸闭集（存在 P1,P2∈Ω_seg 而中点 M∉Ω_seg 的精确有理见证），且不等于凸包或 Frustum∪端球。R2 HL-6 正文写‘10 个胶囊，C_k 均为闭凸体’与自身保留的 20/20 非凸证书直接矛盾。修正：HL-6 边界分解改用一般闭集并集恒等式（无需凸性），非凸折痕/棱边候选必须显式纳入，不得引用凸性简化。",
+  "hand_8_item_status": {
+    "1_palm_transcendental_domain": "数学 RESOLVED（HL-1/HL-2）；原型 palm 成员/成员符号区间已验证（16/16 palm checks all_ok）",
+    "2_eta_rat": "由结构零判定 + 有限终止符号 oracle 替代（显式下界公式未证明也不需要）；撤销未证下界必要性",
+    "3_K_palm_Sturm": "数学可判定性 HL-3 PROVEN；原型未做 K 上高次 Sturm，用 Lipschitz 归约 + 精确椭球 near（部分区间带内 UNRESOLVED_PALM_TIE）",
+    "4_nonconvex_interior_occlusion": "非凸性 20/20 精确认证；但原型未实现内部遮挡剔除（遇内部重叠 fail-closed UNRESOLVED_INTERIOR_OVERLAP），数学遮挡判据已明确为剔除 q∈∪_{j≠k} int C_j 或 int P",
+    "5_intersection_curves_candidate_completeness": "数学分层含 palm-胶囊交线（旋转二次面与胶囊二次面交线，一般次数 ≤4 Bézout，系数在 K）与胶囊-胶囊交线/折痕环；原型未实现这些交线与折痕环候选。另注意 L55 原公式混入 (dP∩∪dC) 等交线项与分层重复且 I_0 定义含混，本报告给出清洁闭集公式与候选层级定理。",
+    "6_capsule_segment_and_palm_combination": "单段胶囊精确 SDF（QSqrt 域，已修 QSqr(L²) 域混用）36/36 oracle 仅辅助证据；非凸内凹折痕在胶囊连接处与胶囊-掌交线处需 1D 折痕圆驻点候选。数学层级列出，原型 PARTIAL。",
+    "7_tangency_intersection_overlap_degenerate_multi_solution": "胶囊轴线重合/平行（L²>0 已固定非零，段方向不零；多段共线折痕）、ρ²=0 轴线退化、球/椭球相切切点单根与多最近点对称候选并列取 min；重叠内部遮挡未在原型实现，精确 tie 原型未实现。",
+    "8_transcendental_error_constraint": "HL-2 Taylor 交错/余项有理区间界提供任意精度有理收敛（α=21/100<1 项绝对值严格递减至 0）；原型 HL-5 半径 r_b 未给出与 δ 无关的先验固定迭代次数保证（实测固定 terms=16 在测试点 r_b=0? palm_center 处 radius_bound=0 因中心局部展开点恰为中心? 见 JSON detail：palm_center_far 记录 radius_bound='0' 表示中心对称抵消使 (c_x,c_z) 恰等于区间中心? 本报告如实引用 JSON 数值而不把 16 项固定迭代说成对一切输入永不 UNRESOLVED 的证明）。"
+  },
+  "overall_math_status": "HAND_L/R 的半代数可判定性（HL-8）与单段胶囊精确 SDF 在数学层成立；但 HL-7 声称的“原型/算法严格 iff 完备”需降级：一般 δ 任意正数下 palm Lipschitz 带内需调用 HL-3 QE 才能给出精确等号/比较，而 QE 在原型未实现；遮挡/交线/折痕候选在原型也未实现。故软件级严格 iff 与证书状态 NOT-PROVEN（部分 L2 数学定理条件性依赖未实现 QE 程序）。",
+  "overall_prototype_status": "PARTIAL（保留 R2 原标签）",
+  "evidence_files_and_sha256": {
+    "R2_06_HAND_L_md": "1a06cf3f01da696f059cd1b96b81e4b29cd51d9efd6b82c8f304d0b49b550a84",
+    "R2_07_HAND_R_md": "bb7a006914ff85d35ff91a25add6e23ac2a0a214d7ef466b8c6438cf11a2e6b2",
+    "palm-k-verification.json": "d13b0b1c89b9f95381848762f06c17f027297e191cb40c7b5c1f47278705c817",
+    "kfield-oracle-verification.json": "1b12886d9baf087c8442aa7b5246f84a955754818444c01b09b8568b1877372c",
+    "hand-capsule-nonconvexity-certificate.json": "70d44214599b19ba5a236016f4533f03e9db965b95fcd231e2361ef0eaa275ee"
+  }
+}

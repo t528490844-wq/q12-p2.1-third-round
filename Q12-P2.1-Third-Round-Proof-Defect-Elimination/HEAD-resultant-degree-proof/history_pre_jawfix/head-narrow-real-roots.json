@@ -1,0 +1,92 @@
+{
+ "I": {
+  "distinct_real_roots_total": 7,
+  "roots": [
+   {
+    "lo_float": -1.0,
+    "hi_float": -1.0,
+    "width": 3.944304526105059e-31,
+    "in_open_piece_domain": false
+   },
+   {
+    "lo_float": -1.0,
+    "hi_float": -1.0,
+    "width": 0.0,
+    "in_open_piece_domain": true
+   },
+   {
+    "lo_float": -0.9361934708974317,
+    "hi_float": -0.9361934708974317,
+    "width": 3.944304526105059e-31,
+    "in_open_piece_domain": true
+   },
+   {
+    "lo_float": 0.6646086794634651,
+    "hi_float": 0.6646086794634651,
+    "width": 3.944304526105059e-31,
+    "in_open_piece_domain": false
+   },
+   {
+    "lo_float": 0.6747833524418655,
+    "hi_float": 0.6747833524418655,
+    "width": 3.944304526105059e-31,
+    "in_open_piece_domain": false
+   },
+   {
+    "lo_float": 1.0,
+    "hi_float": 1.0,
+    "width": 3.944304526105059e-31,
+    "in_open_piece_domain": false
+   },
+   {
+    "lo_float": 1.0,
+    "hi_float": 1.0,
+    "width": 0.0,
+    "in_open_piece_domain": false
+   }
+  ],
+  "count_strictly_in_open_piece": 2
+ },
+ "II": {
+  "distinct_real_roots_total": 6,
+  "roots": [
+   {
+    "lo_float": -1.0,
+    "hi_float": -1.0,
+    "width": 3.944304526105059e-31,
+    "in_open_piece_domain": false
+   },
+   {
+    "lo_float": -1.0,
+    "hi_float": -1.0,
+    "width": 0.0,
+    "in_open_piece_domain": false
+   },
+   {
+    "lo_float": -0.3281282342759161,
+    "hi_float": -0.3281282342759161,
+    "width": 3.944304526105059e-31,
+    "in_open_piece_domain": false
+   },
+   {
+    "lo_float": 0.2705506924340502,
+    "hi_float": 0.2705506924340502,
+    "width": 3.944304526105059e-31,
+    "in_open_piece_domain": true
+   },
+   {
+    "lo_float": 1.0,
+    "hi_float": 1.0,
+    "width": 3.944304526105059e-31,
+    "in_open_piece_domain": true
+   },
+   {
+    "lo_float": 1.0,
+    "hi_float": 1.0,
+    "width": 0.0,
+    "in_open_piece_domain": true
+   }
+  ],
+  "count_strictly_in_open_piece": 3
+ }
+}

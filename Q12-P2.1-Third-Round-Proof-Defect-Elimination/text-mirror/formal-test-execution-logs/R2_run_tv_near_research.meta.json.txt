@@ -1,0 +1,64 @@
+{
+ "id": "R2_run_tv_near_research",
+ "command": [
+  "C:\\Users\\SHAONVDEMENG\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "-X",
+  "utf8",
+  "-B",
+  "C:\\Users\\SHAONVDEMENG\\AppData\\Local\\Temp\\q12t3sbx\\fakeJ\\deliver\\v035\\s151\\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\\10-RESEARCH-VALIDATION\\run_tv_near_research.py"
+ ],
+ "cwd": "C:\\Users\\SHAONVDEMENG\\AppData\\Local\\Temp\\q12t3sbx\\fakeJ\\deliver\\v035\\s151\\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\\10-RESEARCH-VALIDATION",
+ "timeout_s": 60,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T06:53:49.832864+00:00",
+ "end_utc": "2026-12-25T06:53:50.000256+00:00",
+ "duration_s": 0.1674,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "R2_run_tv_near_research.log",
+ "log_sha256": "0b7a5a5374a08c4980cbcf802f6b2b6714bfe9da7f4f93bc001acb8bb3116f6a",
+ "log_bytes": 3023,
+ "files_created": [
+  "10-RESEARCH-VALIDATION/results/tv-near-01-02-iii-i-research-copy.json"
+ ],
+ "files_modified": [],
+ "files_deleted": [],
+ "preexisting_json_unchanged": [
+  "10-RESEARCH-VALIDATION/results/certificates-144-check.json",
+  "10-RESEARCH-VALIDATION/results/cross-validation-oracle.json",
+  "10-RESEARCH-VALIDATION/results/determinism-repeat-check.json",
+  "10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+  "10-RESEARCH-VALIDATION/results/palm-k-verification.json",
+  "10-RESEARCH-VALIDATION/results/prev/cross-validation-oracle.json",
+  "10-RESEARCH-VALIDATION/results/prev/determinism-repeat-check.json",
+  "10-RESEARCH-VALIDATION/results/prev/node-production-facts.json",
+  "10-RESEARCH-VALIDATION/results/prev/prototype-suite-results.json",
+  "10-RESEARCH-VALIDATION/results/prev/torso-degree-analysis.json",
+  "10-RESEARCH-VALIDATION/results/prev/torso-resultant-bitwidth.json",
+  "10-RESEARCH-VALIDATION/results/prev/torso-sign-engine-verification.json",
+  "10-RESEARCH-VALIDATION/results/prev/tv-near-01-02-iii-i-research-copy.json",
+  "10-RESEARCH-VALIDATION/results/prototype-suite-results.json",
+  "10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+  "10-RESEARCH-VALIDATION/results/unified-validation-summary.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/cross-validation-oracle.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/determinism-repeat-check.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/node-production-facts.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/prototype-suite-results.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/torso-degree-analysis.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/torso-resultant-bitwidth.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/torso-sign-engine-verification.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/tv-near-01-02-iii-i-research-copy.json"
+ ],
+ "created_file_sha256": {
+  "10-RESEARCH-VALIDATION/results/tv-near-01-02-iii-i-research-copy.json": "3bbf0c6be2c17814ba90f62df90e3e2f9e0cbcbd7a11f213cb9e3f9c84c66410"
+ },
+ "modified_file_sha256": {},
+ "saved_artifacts": {
+  "10-RESEARCH-VALIDATION/results/tv-near-01-02-iii-i-research-copy.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/R2_run_tv_near_research/f000_tv-near-01-02-iii-i-research-copy.json",
+   "sha256": "3bbf0c6be2c17814ba90f62df90e3e2f9e0cbcbd7a11f213cb9e3f9c84c66410",
+   "bytes": 2491
+  }
+ }
+}

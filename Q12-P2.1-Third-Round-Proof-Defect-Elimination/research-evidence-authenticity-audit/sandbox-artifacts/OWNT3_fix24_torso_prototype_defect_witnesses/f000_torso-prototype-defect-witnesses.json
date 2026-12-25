@@ -1,0 +1,119 @@
+{
+  "schema": "q12-t3-torso-prototype-defect-witnesses/v1",
+  "research_only": true,
+  "r2_files_unmodified_readonly": true,
+  "r2_input_sha256": {
+    "q12_exact_prototype.py": "a293935b6b914068b46531445f04203809a1d26e7e63573d58bee47111e308ba",
+    "vendor/torso_exact.py": "be47a0378910af49cb1675a0d3674bb296883cc062a05c0ded15b3b9441a9974"
+  },
+  "reference_method": "T3 independent_torso_ref.py (pure Fraction interval B&B superset LB + verified rational boundary witness UB, zero R2 imports)",
+  "delta_and_coord_domain": "all dynamic points and deltas are exact F.from_float binary64 dyadic rationals",
+  "seam_radius_internal_contradiction": [
+    {
+      "yseam": "-3/25",
+      "qp_L1158_1165_Rs_exact": "79/500",
+      "regions_R_exact": "79/500",
+      "diff_Rs_minus_R_exact": "0",
+      "equal": true,
+      "R2_own_SEGMENT_r0_at_this_y0": [],
+      "contradicts_R2_own_SEGMENT_r0": false
+    },
+    {
+      "yseam": "1/50",
+      "qp_L1158_1165_Rs_exact": "7/50",
+      "regions_R_exact": "7/50",
+      "diff_Rs_minus_R_exact": "0",
+      "equal": true,
+      "R2_own_SEGMENT_r0_at_this_y0": [
+        [
+          "1/50",
+          "7/50"
+        ],
+        [
+          "1/50",
+          "7/50"
+        ]
+      ],
+      "contradicts_R2_own_SEGMENT_r0": false
+    },
+    {
+      "yseam": "9/50",
+      "qp_L1158_1165_Rs_exact": "28/125",
+      "regions_R_exact": "17/100",
+      "diff_Rs_minus_R_exact": "27/500",
+      "equal": false,
+      "R2_own_SEGMENT_r0_at_this_y0": [
+        [
+          "9/50",
+          "17/100"
+        ]
+      ],
+      "contradicts_R2_own_SEGMENT_r0": true
+    },
+    {
+      "yseam": "17/50",
+      "qp_L1158_1165_Rs_exact": "28/125",
+      "regions_R_exact": "28/125",
+      "diff_Rs_minus_R_exact": "0",
+      "equal": true,
+      "R2_own_SEGMENT_r0_at_this_y0": [
+        [
+          "17/50",
+          "28/125"
+        ]
+      ],
+      "contradicts_R2_own_SEGMENT_r0": false
+    }
+  ],
+  "seam_radius_defect_confirmed": true,
+  "cheap_prescreen_candidates_with_phantom_cmp_le_0": 0,
+  "diversified_pool_size": 0,
+  "reference_certified_pool_size": 0,
+  "full_torso_near_runs_count": 0,
+  "full_torso_near_runs": [],
+  "certified_runtime_mismatches_count": 0,
+  "certified_runtime_mismatches": [],
+  "code_logic_defects": [
+    {
+      "id": "D-T-PROTO-CMP0-UPPERBOUND",
+      "file": "q12_exact_prototype.py",
+      "lines": "1047-1049, 1113-1117",
+      "code_fact": "torso_top_curved 在见证点距离平方上界 best_ub（或 v）== delta2 时返回 cmp = 0。",
+      "mathematical_defect": "由 best_ub >= d_min² 与 best_ub == δ² 仅推出 d_min² <= δ²（cmp ∈ {-1,0}），不能推出 d_min = δ（cmp=0）。严格等号分支缺少排除更小距离候选的证明，违反 cmp=0 ⇔ d_min=δ 等价。",
+      "evidence_level": "code-level logical implication proof"
+    },
+    {
+      "id": "D-T-PROTO-SKIP-NO-COUNTER",
+      "file": "vendor/torso_exact.py",
+      "lines": "1216-1220, 1324-1326, 1338-1342, 1370, 1411-1414",
+      "code_fact": "d2_iv is None 时第 0 次粗盒迭代即 decided='skip' 并 break（不细分），随后 continue 不增加任何 unresolved 计数；poly 分支分母奇异判据亦直接 continue。",
+      "mathematical_defect": "跳过的驻点根未计入未决数，函数保持默认 status='OK'（L1173）并仅按剩余 cmps 子集计算 near/cmp。上层 q12_exact_prototype.py L1150-1153 仅检查 status!='OK'，故静默漏候选可传播为 status='OK' 的错误 near/cmp。动态取证见同目录 torso-lateral-skip-instrument.json。",
+      "evidence_level": "code-path proof + companion instrument script"
+    },
+    {
+      "id": "D-T-PROTO-NONSF-BAILOUT",
+      "file": "vendor/torso_exact.py",
+      "lines": "1310-1313",
+      "code_fact": "单素数模平方自由检测不通过即返回 UNRESOLVED_NON_SQUAREFREE_RESULTANT，且保留初始默认 near=False, cmp=1。",
+      "mathematical_defect": "T3 精确 ℚ 证明 degenerate_axis 结式 cur 有真实重根（deg gcd(cur,cur')=90/170），且 cur/gcd(cur,cur') 精确平方自由分解已验证成功。原型不做精确分解，且非 OK 字典残留默认 near=False/cmp=1 字段。",
+      "evidence_level": "code-path proof + T3 exact squarefree certificates"
+    },
+    {
+      "id": "D-T-PROTO-SYMPLANE-UNIMPLEMENTED",
+      "file": "vendor/torso_exact.py",
+      "lines": "1185-1191",
+      "code_fact": "px==0 或 pz==0 的非轴线对称平面分支无条件返回 UNRESOLVED_SYMMETRY_BRANCH。",
+      "mathematical_defect": "对称平面侧曲面最近距离在 R2 原型中未实现（fail-closed 未伪造结果，但证明原型不具备对称面完整计算能力）。",
+      "evidence_level": "code-path proof"
+    },
+    {
+      "id": "D-T-MODEL-MATH-POW-VS-ALGEBRAIC",
+      "file": "q12/regions.js",
+      "lines": "46, 53",
+      "code_fact": "生产 torsoR 第 2 段用 Math.pow(smoothstep(0.18,0.34,y), 0.90)、第 5 段用 Math.pow(t, 0.85)；而 UP Q12-P1-严格iff比较器规范.md L192 明令精确判号路径不得调用 Math.pow。",
+      "mathematical_defect": "R-DEC 精确代数几何中边界由代数方程 w^10=S(y)^9 与 w^20=t^17 定义（多项式根，可由 Sturm–Tarski 精确判定）；生产 binary64 Math.pow 为浮点近似（非正确舍入保证且结果是舍入后的二进有理数），两者边界在约 1e-16 量级存在差异。精确 SDF 生产实现若直接调用源 torsoShellContains/torsoR 浮点谓词，将与精确代数边界模型产生一致性偏差；必须在生产规格中明确以精确代数等式替代 Math.pow（属冻结几何常量/谓词实现语义澄清，本任务只作影响分析，不改源码）。",
+      "evidence_level": "source code line proof + R-DEC semantic mapping"
+    }
+  ],
+  "total_duration_s": 2.23
+}

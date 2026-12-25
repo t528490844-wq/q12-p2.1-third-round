@@ -1,0 +1,176 @@
+{
+ "schema": "q12-t3-torso-pseudo-root-branch-origin/v1",
+ "meaning": "Res_t(E1,C)(u*)=0 只要求存在某公共根 t~。若 M_target_0_1 分支 E1 区间严格排除 0（精确证明）而另一分支 E1 区间含 0（相容），则说明该结式根来自越界 t 分支，被 R2 代码 L1317-1372 未做 E1(t*)=0 检查而误作 [0,1] 分支候选。",
+ "cases": [
+  {
+   "query": "degenerate_axis",
+   "seg": 2,
+   "p": 10,
+   "branch_results": []
+  },
+  {
+   "query": "degenerate_axis",
+   "seg": 5,
+   "p": 20,
+   "branch_results": []
+  },
+  {
+   "query": "sample_round2",
+   "seg": 2,
+   "p": 10,
+   "branch_results": [
+    {
+     "root_index": 0,
+     "u_float": 0.8106612667034737,
+     "branches": {
+      "N_t_negative": {
+       "t_iv_float": [
+        -0.1904084798125364,
+        -0.1904084798125364
+       ],
+       "t_iv_width_float": 5.055566104016494e-34,
+       "E1_interval_excludes_zero_proved_exact": true,
+       "E1_abs_lower_bound_float": 0.03954189137747519,
+       "E1_interval_width_float": 1.6252957440675855e-34
+      },
+      "M_target_0_1": {
+       "t_iv_float": [
+        0.2187043610138562,
+        0.2187043610138562
+       ],
+       "t_iv_width_float": 6.500013562306921e-34,
+       "E1_interval_excludes_zero_proved_exact": true,
+       "E1_abs_lower_bound_float": 0.013476754330109093,
+       "E1_interval_width_float": 1.7907013461511364e-34
+      },
+      "P_t_above_1": {
+       "t_iv_float": [
+        1.4717041187986801,
+        1.4717041187986801
+       ],
+       "t_iv_width_float": 1.6851887013388314e-34,
+       "E1_interval_excludes_zero_proved_exact": true,
+       "E1_abs_lower_bound_float": 0.0008713774390059788,
+       "E1_interval_width_float": 4.0174241537756996e-33
+      }
+     }
+    },
+    {
+     "root_index": 1,
+     "u_float": 0.9909714988662719,
+     "branches": {
+      "N_t_negative": {
+       "t_iv_float": [
+        -0.48021394251918237,
+        -0.48021394251918237
+       ],
+       "t_iv_width_float": 9.62964972193618e-34,
+       "E1_interval_excludes_zero_proved_exact": true,
+       "E1_abs_lower_bound_float": 0.2891211794595437,
+       "E1_interval_width_float": 2.4137347744421217e-33
+      },
+      "M_target_0_1": {
+       "t_iv_float": [
+        0.8186850643507868,
+        0.8186850643507868
+       ],
+       "t_iv_width_float": 4.525935369310004e-33,
+       "E1_interval_excludes_zero_proved_exact": true,
+       "E1_abs_lower_bound_float": 0.0030107622277545892,
+       "E1_interval_width_float": 7.162938972178476e-33
+      },
+      "P_t_above_1": {
+       "t_iv_float": [
+        1.1615288781683955,
+        1.1615288781683955
+       ],
+       "t_iv_width_float": 3.562970397116386e-33,
+       "E1_interval_excludes_zero_proved_exact": true,
+       "E1_abs_lower_bound_float": 0.0017824469532817108,
+       "E1_interval_width_float": 1.5719917721024914e-32
+      }
+     }
+    },
+    {
+     "root_index": 2,
+     "u_float": 0.9980184040895037,
+     "branches": {
+      "N_t_negative": {
+       "t_iv_float": [
+        -0.49560985373569294,
+        -0.49560985373569294
+       ],
+       "t_iv_width_float": 9.870390964984584e-34,
+       "E1_interval_excludes_zero_proved_exact": true,
+       "E1_abs_lower_bound_float": 0.32591670435523984,
+       "E1_interval_width_float": 2.8059961432809324e-33
+      },
+      "M_target_0_1": {
+       "t_iv_float": [
+        0.9167446754600567,
+        0.9167446754600567
+       ],
+       "t_iv_width_float": 9.316686105973253e-33,
+       "E1_interval_excludes_zero_proved_exact": true,
+       "E1_abs_lower_bound_float": 0.0012334643514452424,
+       "E1_interval_width_float": 1.3452422559120272e-32
+      },
+      "P_t_above_1": {
+       "t_iv_float": [
+        1.0788651782756362,
+        1.0788651782756362
+       ],
+       "t_iv_width_float": 8.353721133779636e-33,
+       "E1_interval_excludes_zero_proved_exact": true,
+       "E1_abs_lower_bound_float": 0.00107973662771167,
+       "E1_interval_width_float": 1.884364905751137e-32
+      }
+     }
+    }
+   ]
+  },
+  {
+   "query": "sample_round2",
+   "seg": 5,
+   "p": 20,
+   "branch_results": [
+    {
+     "root_index": 0,
+     "u_float": 0.8939354745579773,
+     "branches": {
+      "N_t_negative": {
+       "t_iv_float": [
+        -0.1778952296013098,
+        -0.1778952296013098
+       ],
+       "t_iv_width_float": 8.425943506694157e-34,
+       "E1_interval_excludes_zero_proved_exact": true,
+       "E1_abs_lower_bound_float": 0.05026322466744974,
+       "E1_interval_width_float": 1.1024023260758103e-33
+      },
+      "M_target_0_1": {
+       "t_iv_float": [
+        0.20228165586862543,
+        0.20228165586862543
+       ],
+       "t_iv_width_float": 1.0833355937178202e-33,
+       "E1_interval_excludes_zero_proved_exact": true,
+       "E1_abs_lower_bound_float": 0.03356890893914211,
+       "E1_interval_width_float": 1.1620289847961095e-33
+      },
+      "P_t_above_1": {
+       "t_iv_float": [
+        1.4756135737326843,
+        1.4756135737326843
+       ],
+       "t_iv_width_float": 2.6481536735324493e-34,
+       "E1_interval_excludes_zero_proved_exact": true,
+       "E1_abs_lower_bound_float": 0.013112247365554367,
+       "E1_interval_width_float": 8.44873590218746e-33
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

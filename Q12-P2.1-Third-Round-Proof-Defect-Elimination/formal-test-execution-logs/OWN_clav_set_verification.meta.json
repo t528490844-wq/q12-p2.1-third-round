@@ -1,0 +1,29 @@
+{
+ "id": "OWN_clav_set_verification",
+ "command": [
+  "C:\\Users\\SHAONVDEMENG\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "-X",
+  "utf8",
+  "-B",
+  "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis\\deliver\\v035\\s151\\Q12-P2.1-Third-Round-Proof-Defect-Elimination\\CLAV-boundary-set-proof\\scripts\\clav_set_verification.py"
+ ],
+ "cwd": "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis\\deliver\\v035\\s151\\Q12-P2.1-Third-Round-Proof-Defect-Elimination\\CLAV-boundary-set-proof\\scripts",
+ "timeout_s": 120,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T06:50:04.660510+00:00",
+ "end_utc": "2026-12-25T06:50:17.964366+00:00",
+ "duration_s": 13.3039,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "OWN_clav_set_verification.log",
+ "log_sha256": "8e51755b524bf0932094d98c9b6679efe2991b14d237cf7c2a2bb15b63b41cf3",
+ "log_bytes": 1488,
+ "files_created": [],
+ "files_modified": [],
+ "files_deleted": [],
+ "preexisting_json_unchanged": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {},
+ "saved_artifacts": {}
+}

@@ -1,0 +1,49 @@
+{
+ "id": "OWNT3_fix23_torso_lateral_skip_instrument",
+ "command": [
+  "python",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "-I",
+  "scripts/torso_lateral_skip_instrument.py"
+ ],
+ "cwd": "C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/TORSO-proof-closure",
+ "timeout_s": 900,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T15:35:36.311230+00:00",
+ "end_utc": "2026-12-25T15:38:51.119621+00:00",
+ "duration_s": 194.8084,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "OWNT3_fix23_torso_lateral_skip_instrument.log",
+ "log_sha256": "0e2ca46b95b4d49ad7ea2bd056c4715473eccaa844fd1022f83614db85f37d6d",
+ "log_bytes": 2643,
+ "files_created": [
+  "data/torso-lateral-skip-instrument.json"
+ ],
+ "files_modified": [
+  "scripts/torso_lateral_skip_instrument.py"
+ ],
+ "files_deleted": [],
+ "created_file_sha256": {
+  "data/torso-lateral-skip-instrument.json": "17e1e74aa319f20f02c6f537c9eab97f06bbf1502202f5c1389584d5e0b27f4f"
+ },
+ "modified_file_sha256": {
+  "scripts/torso_lateral_skip_instrument.py": "bfcf02f6cc11fa008bac15b3c3a11dba3b5cfd3db93f5978da4ed09ab25c8278"
+ },
+ "saved_artifacts": {
+  "data/torso-lateral-skip-instrument.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNT3_fix23_torso_lateral_skip_instrument/f000_torso-lateral-skip-instrument.json",
+   "sha256": "17e1e74aa319f20f02c6f537c9eab97f06bbf1502202f5c1389584d5e0b27f4f",
+   "bytes": 11767
+  },
+  "scripts/torso_lateral_skip_instrument.py": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNT3_fix23_torso_lateral_skip_instrument/f001_torso_lateral_skip_instrument.py",
+   "sha256": "bfcf02f6cc11fa008bac15b3c3a11dba3b5cfd3db93f5978da4ed09ab25c8278",
+   "bytes": 11295
+  }
+ }
+}

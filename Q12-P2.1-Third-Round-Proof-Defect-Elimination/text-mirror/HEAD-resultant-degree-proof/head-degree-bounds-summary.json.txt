@@ -1,0 +1,55 @@
+{
+ "I": {
+  "deg_A": {
+   "deg_v": 6,
+   "deg_w": 2,
+   "deg_r": 4
+  },
+  "deg_B": {
+   "deg_v": 7,
+   "deg_w": 1,
+   "deg_r": 4
+  },
+  "deg_C0": {
+   "deg_v": 2,
+   "deg_w": 2,
+   "deg_r": 0
+  },
+  "deg_r_A_when_dz0": 3,
+  "deg_r_A_when_axis_dx_dz0": 3,
+  "deg_w_R1_sylvester_bound": 12,
+  "deg_v_R1_sylvester_bound": 52,
+  "deg_v_R_sylvester_bound": 128,
+  "lc_A_deg_r_str": {
+   "v^0*w^1": "-37944/296875",
+   "v^1*w^1": "-5952/296875",
+   "v^2*w^1": "8928/296875",
+   "v^3*w^1": "7936/296875"
+  }
+ },
+ "II": {
+  "deg_A": {
+   "deg_v": 0,
+   "deg_w": 2,
+   "deg_r": 4
+  },
+  "deg_B": {
+   "deg_v": 1,
+   "deg_w": 1,
+   "deg_r": 4
+  },
+  "deg_C0": {
+   "deg_v": 2,
+   "deg_w": 2,
+   "deg_r": 0
+  },
+  "deg_r_A_when_dz0": 3,
+  "deg_r_A_when_axis_dx_dz0": 3,
+  "deg_w_R1_sylvester_bound": 12,
+  "deg_v_R1_sylvester_bound": 4,
+  "deg_v_R_sylvester_bound": 32,
+  "lc_A_deg_r_str": {
+   "v^0*w^1": "-62/475"
+  }
+ }
+}

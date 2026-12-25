@@ -1,0 +1,29 @@
+{
+ "id": "OWNT3_fix7_torso_branch_origin",
+ "command": [
+  "C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "torso_pseudo_root_branch_origin_verify.py"
+ ],
+ "cwd": "C://Users//SHAONVDEMENG//Desktop//Jarvis//deliver//v035//s151//Q12-P2.1-Third-Round-Proof-Defect-Elimination//TORSO-proof-closure//scripts",
+ "timeout_s": 600,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T07:57:31.795525+00:00",
+ "end_utc": "2026-12-25T07:57:31.970990+00:00",
+ "duration_s": 0.1755,
+ "exit_code": 1,
+ "timed_out": false,
+ "log_file": "OWNT3_fix7_torso_branch_origin.log",
+ "log_sha256": "f621b5fd8df9e71470629543f0c8dce35941c165d5926de85ac5b22aec782612",
+ "log_bytes": 658,
+ "files_created": [],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {},
+ "saved_artifacts": {}
+}

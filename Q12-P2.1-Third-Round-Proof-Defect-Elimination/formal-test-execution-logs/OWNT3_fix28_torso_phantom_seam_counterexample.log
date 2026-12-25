@@ -1,0 +1,7 @@
+=== COMMAND: python -X utf8 -u -B -I scripts/torso_phantom_seam_single_witness.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/TORSO-proof-closure
+=== START_UTC: 2026-12-25T15:46:15.608717+00:00
+
+counterexample_confirmed = True
+true d > 0.022109787383482137 vs delta = 0.02 torso_near: OK True -1
+seam votes <=0: [{'R': '28/125', 'c': '1', 'dy2': '5070602400912913102387185451009/202824096036516704239472512860160000', 'min_cmp_of_this_circle': -1, 'cmps_le_0_count': 1}, {'R': '28/125', 'c': '93/100', 'dy2': '5070602400912913102387185451009/202824096036516704239472512860160000', 'min_cmp_of_this_circle': -1, 'cmps_le_0_count': 1}]

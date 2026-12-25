@@ -1,0 +1,31 @@
+{
+ "id": "EXT_head_kkt_prototype",
+ "command": [
+  "C:\\Users\\SHAONVDEMENG\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "-X",
+  "utf8",
+  "-B",
+  "C:\\Users\\SHAONVDEMENG\\AppData\\Local\\Temp\\q12t3sbx\\fakeJ\\deliver\\v035\\s151\\Q12-P2.1-Second-Round-Full-Proof-Attack\\research\\head_kkt_prototype.py"
+ ],
+ "cwd": "C:\\Users\\SHAONVDEMENG\\AppData\\Local\\Temp\\q12t3sbx\\fakeJ\\deliver\\v035\\s151\\Q12-P2.1-Second-Round-Full-Proof-Attack\\research",
+ "timeout_s": 200,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T06:51:28.201172+00:00",
+ "end_utc": "2026-12-25T06:51:28.359783+00:00",
+ "duration_s": 0.1586,
+ "exit_code": 1,
+ "timed_out": false,
+ "log_file": "EXT_head_kkt_prototype.log",
+ "log_sha256": "1779e6cc3b5fb33e161603c54927f28882c0866dd8d141e174c32b7ba63a4322",
+ "log_bytes": 1987,
+ "files_created": [],
+ "files_modified": [],
+ "files_deleted": [],
+ "preexisting_json_unchanged": [
+  "research/results/clav-gamma-prototype-results.json"
+ ],
+ "created_file_sha256": {},
+ "modified_file_sha256": {},
+ "saved_artifacts": {}
+}

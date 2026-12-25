@@ -1,0 +1,14 @@
+=== COMMAND: python -X utf8 -u -B -I scripts/torso_prototype_defect_witnesses.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/TORSO-proof-closure
+=== START_UTC: 2026-12-25T15:39:47.751960+00:00
+
+run 0 part 6 status UNRESOLVED:side_c1_seg1_UNRESOLVED_SYMMETRY_BRANCH;side_c1_seg2_UNRESOLVED_SYMMETRY_BRANCH;side_c1_seg3_UNRESOLVED_SYMMETRY_BRANCH;side_c1_seg4_UNRESOLVED_SYMMETRY_BRANCH;side_c1_seg5_UNRESOLVED_SYMMETRY_BRANCH;side_c93/100_seg1_UNRESOLVED_SYMMETRY_BRANCH;side_c93/100_seg2_UNRESOLVED_SYMMETRY_BRANCH;side_c93/100_seg3_UNRESOLVED_SYMMETRY_BRANCH;side_c93/100_seg4_UNRESOLVED_SYMMETRY_BRANCH;side_c93/100_seg5_UNRESOLVED_SYMMETRY_BRANCH near None cmp None ref (False, 1) MISMATCH False dt 0.0629
+run 1 part 6 status UNRESOLVED:side_c1_seg1_UNRESOLVED_SYMMETRY_BRANCH;side_c1_seg2_UNRESOLVED_SYMMETRY_BRANCH;side_c1_seg3_UNRESOLVED_SYMMETRY_BRANCH;side_c1_seg4_UNRESOLVED_SYMMETRY_BRANCH;side_c1_seg5_UNRESOLVED_SYMMETRY_BRANCH;side_c93/100_seg1_UNRESOLVED_SYMMETRY_BRANCH;side_c93/100_seg2_UNRESOLVED_SYMMETRY_BRANCH;side_c93/100_seg3_UNRESOLVED_SYMMETRY_BRANCH;side_c93/100_seg4_UNRESOLVED_SYMMETRY_BRANCH;side_c93/100_seg5_UNRESOLVED_SYMMETRY_BRANCH near None cmp None ref (False, 1) MISMATCH False dt 0.0627
+run 2 part 6 status UNRESOLVED:side_c1_seg1_UNRESOLVED_SYMMETRY_BRANCH;side_c1_seg2_UNRESOLVED_SYMMETRY_BRANCH;side_c1_seg3_UNRESOLVED_SYMMETRY_BRANCH;side_c1_seg4_UNRESOLVED_SYMMETRY_BRANCH;side_c1_seg5_UNRESOLVED_SYMMETRY_BRANCH;side_c93/100_seg1_UNRESOLVED_SYMMETRY_BRANCH;side_c93/100_seg2_UNRESOLVED_SYMMETRY_BRANCH;side_c93/100_seg3_UNRESOLVED_SYMMETRY_BRANCH;side_c93/100_seg4_UNRESOLVED_SYMMETRY_BRANCH;side_c93/100_seg5_UNRESOLVED_SYMMETRY_BRANCH near None cmp None ref (False, 1) MISMATCH False dt 0.0626
+run 3 part 6 status None near None cmp None ref (False, 1) MISMATCH False dt 50.3413
+run 4 part 6 status OK near True cmp -1 ref (False, 1) MISMATCH True dt 234.0072
+run 5 part 6 status OK near True cmp -1 ref (False, 1) MISMATCH True dt 278.8514
+run 6 part 6 status None near None cmp None ref (False, 1) MISMATCH False dt 58.3549
+run 7 part 6 status OK near True cmp -1 ref (False, 1) MISMATCH True dt 254.2333
+WROTE C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\data\torso-prototype-defect-witnesses-v2.json
+seam defect = True certified_pool = 18 full runs = 8 certified mismatches = 3

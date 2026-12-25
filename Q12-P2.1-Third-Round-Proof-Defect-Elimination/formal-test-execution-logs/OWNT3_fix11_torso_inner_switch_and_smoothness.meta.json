@@ -1,0 +1,39 @@
+{
+ "id": "OWNT3_fix11_torso_inner_switch_and_smoothness",
+ "command": [
+  "C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "torso_inner_switch_and_smoothness_verify.py"
+ ],
+ "cwd": "C://Users//SHAONVDEMENG//Desktop//Jarvis//deliver//v035//s151//Q12-P2.1-Third-Round-Proof-Defect-Elimination//TORSO-proof-closure//scripts",
+ "timeout_s": 900,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T08:05:47.095635+00:00",
+ "end_utc": "2026-12-25T08:05:48.183310+00:00",
+ "duration_s": 1.0877,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "OWNT3_fix11_torso_inner_switch_and_smoothness.log",
+ "log_sha256": "87a12f1939e56fac811c4bc94c044f9fbe6b448429dae9fe4f0a1bcf7d406fa4",
+ "log_bytes": 763,
+ "files_created": [
+  "data/torso-inner-switch-and-smoothness.json"
+ ],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {
+  "data/torso-inner-switch-and-smoothness.json": "496fe96e8c4c6917bd7f8e359d7759417568b15fbe5d8f5fcab75d9794c7154c"
+ },
+ "modified_file_sha256": {},
+ "saved_artifacts": {
+  "data/torso-inner-switch-and-smoothness.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNT3_fix11_torso_inner_switch_and_smoothness/f000_torso-inner-switch-and-smoothness.json",
+   "sha256": "496fe96e8c4c6917bd7f8e359d7759417568b15fbe5d8f5fcab75d9794c7154c",
+   "bytes": 4265
+  }
+ }
+}

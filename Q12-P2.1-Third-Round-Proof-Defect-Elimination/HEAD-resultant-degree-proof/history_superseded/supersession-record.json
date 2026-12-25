@@ -1,0 +1,19 @@
+{
+  "superseded_at_utc": "2026-12-25T07:56:00Z",
+  "items": [
+    {
+      "original_relative_path": "head-full-boundary-exact-verification.json",
+      "archived_file": "superseded_seam_no_G_factor__head-full-boundary-exact-verification.json",
+      "bytes": 6469,
+      "sha256": "7bb33e45e373c3b99239997b74d6581d1aa8cd965162d1c091bf9e5f18498e08",
+      "reason": "seam_circle 半轴平方误用 rx²,rz²，漏乘截面尺度因子 G(1/4)=J(1/4)²(1-1/16)=15/16，导致接缝圆 d² 与全局最小归属错误（接缝候选被错算到 0.04007，真实接缝候选需按半轴平方 rx²·15/16, rz²·15/16 重算）。"
+    },
+    {
+      "original_relative_path": "scripts/head_full_boundary_exact_verify.py",
+      "archived_file": "superseded_seam_no_G_factor__head_full_boundary_exact_verify.py",
+      "bytes": 19907,
+      "sha256": "213a3770208656df29921c42329d22b7cf5cdbafaa54cdf8f7ea0d2a185b5ff1",
+      "reason": "对应错误接缝圆参数版本的生成脚本，仅历史追溯，已被同路径修正脚本取代。"
+    }
+  ]
+}

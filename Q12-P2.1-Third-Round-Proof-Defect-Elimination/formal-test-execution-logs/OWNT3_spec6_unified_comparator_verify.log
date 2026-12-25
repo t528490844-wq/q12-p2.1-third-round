@@ -1,0 +1,18 @@
+=== COMMAND: python -X utf8 -B -I scripts/unified_comparator_spec_verify.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/strict-iff-comparator-unified-spec
+=== START_UTC: 2026-12-25T15:34:54.970195+00:00
+
+Traceback (most recent call last):
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\strict-iff-comparator-unified-spec\scripts\unified_comparator_spec_verify.py", line 838, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\strict-iff-comparator-unified-spec\scripts\unified_comparator_spec_verify.py", line 724, in main
+    add_mut("alg_leading_coeff_zero", lambda m: mut_alg_lead(m))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\strict-iff-comparator-unified-spec\scripts\unified_comparator_spec_verify.py", line 705, in add_mut
+    fn(m)
+    ~~^^^
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\strict-iff-comparator-unified-spec\scripts\unified_comparator_spec_verify.py", line 724, in <lambda>
+    add_mut("alg_leading_coeff_zero", lambda m: mut_alg_lead(m))
+                                                ^^^^^^^^^^^^
+NameError: cannot access free variable 'mut_alg_lead' where it is not associated with a value in enclosing scope

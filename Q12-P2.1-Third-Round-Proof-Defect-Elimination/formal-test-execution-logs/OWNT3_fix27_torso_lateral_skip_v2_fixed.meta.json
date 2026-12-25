@@ -1,0 +1,54 @@
+{
+ "id": "OWNT3_fix27_torso_lateral_skip_v2_fixed",
+ "command": [
+  "python",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "-I",
+  "scripts/torso_lateral_skip_instrument.py"
+ ],
+ "cwd": "C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/TORSO-proof-closure",
+ "timeout_s": 1800,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T15:41:41.773918+00:00",
+ "end_utc": "2026-12-25T15:54:03.113155+00:00",
+ "duration_s": 741.3392,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "OWNT3_fix27_torso_lateral_skip_v2_fixed.log",
+ "log_sha256": "0054fd2d99fbc06e7166624e58b0bc6e6c9634e2704fbe79dea96684898bbb76",
+ "log_bytes": 1400,
+ "files_created": [
+  "data/torso-lateral-skip-instrument-v2.json",
+  "data/torso-phantom-seam-certified-counterexample.json",
+  "scripts/torso_phantom_seam_single_witness.py"
+ ],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {
+  "data/torso-lateral-skip-instrument-v2.json": "3c2e1a82a2d8ea8d5ac8903eca143c2110ab1e5c5035abce044ed354b321d8e6",
+  "data/torso-phantom-seam-certified-counterexample.json": "e776b4fd8e1ea08f4d2da002d5a70096c0ea043d320654d8ad72091bf84ef864",
+  "scripts/torso_phantom_seam_single_witness.py": "cd516f1b68c927399a31d206540bb716a507ab6fa85a8e305fcf8a6da1cba1fe"
+ },
+ "modified_file_sha256": {},
+ "saved_artifacts": {
+  "data/torso-lateral-skip-instrument-v2.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNT3_fix27_torso_lateral_skip_v2_fixed/f000_torso-lateral-skip-instrument-v2.json",
+   "sha256": "3c2e1a82a2d8ea8d5ac8903eca143c2110ab1e5c5035abce044ed354b321d8e6",
+   "bytes": 14064
+  },
+  "data/torso-phantom-seam-certified-counterexample.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNT3_fix27_torso_lateral_skip_v2_fixed/f001_torso-phantom-seam-certified-counterexample.json",
+   "sha256": "e776b4fd8e1ea08f4d2da002d5a70096c0ea043d320654d8ad72091bf84ef864",
+   "bytes": 2302
+  },
+  "scripts/torso_phantom_seam_single_witness.py": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNT3_fix27_torso_lateral_skip_v2_fixed/f002_torso_phantom_seam_single_witness.py",
+   "sha256": "cd516f1b68c927399a31d206540bb716a507ab6fa85a8e305fcf8a6da1cba1fe",
+   "bytes": 6968
+  }
+ }
+}

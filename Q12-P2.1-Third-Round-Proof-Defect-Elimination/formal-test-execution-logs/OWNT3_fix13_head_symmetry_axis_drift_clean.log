@@ -1,0 +1,8 @@
+=== COMMAND: C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe -X utf8 -u -B head_symmetry_axis_drift_verify.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/HEAD-resultant-degree-proof/scripts
+=== START_UTC: 2026-12-25T08:13:02.736311+00:00
+
+WROTE C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\head-symmetry-axis-drift-verification.json
+L64 b²-a² = 34621911/97656250000 float 0.00035452836864
+L66 f(1)-f(u*) = 22137571369/144433593750000 float 0.00015327162327150777
+deg_tau E_theta = 4

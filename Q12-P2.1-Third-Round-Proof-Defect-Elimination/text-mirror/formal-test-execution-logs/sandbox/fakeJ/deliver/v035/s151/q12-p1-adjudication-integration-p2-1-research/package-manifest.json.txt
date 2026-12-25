@@ -1,0 +1,289 @@
+{
+  "schema": "q12-package-manifest/v1",
+  "package_id": "Q12-P1-ADJUDICATION-INTEGRATION-P2-1-RESEARCH",
+  "all_cross_checks_ok": true,
+  "self_reference_policy": "package-manifest.json 不收录自身与 SHA256SUMS.txt；SHA256SUMS.txt 收录本清单 files 全部条目外加 package-manifest.json 自身且不收录自身。DOC-14 正文列出其余 13 份交付物与 README 的哈希，DOC-14 自身哈希由 package-manifest.json 与 SHA256SUMS.txt 外部锁定。",
+  "files_count": 56,
+  "files": [
+    {
+      "path": "Q12-P1-12部件软件证书计划.md",
+      "bytes": 47192,
+      "sha256": "27cdb808503647fd1cf001bf1ff53d935cf4572b4edc0488cf543b1b97836498"
+    },
+    {
+      "path": "Q12-P1-18部件精确SDF能力矩阵.md",
+      "bytes": 99062,
+      "sha256": "617d6ad6945b0d87e11573b396aada3b8560935fef830f070a444535eaf7fad3"
+    },
+    {
+      "path": "Q12-P1-G1-approved-spec-lock-DRAFT.json",
+      "bytes": 75822,
+      "sha256": "839af8678e2607df6b03901416f8310293f5851b98e34495b8142b288190308c"
+    },
+    {
+      "path": "Q12-P1-OD-01-OD-12-已裁定矩阵.md",
+      "bytes": 28290,
+      "sha256": "9f99107e1ef9df9d7aa4176a635bc0c1d5e7c9ab16fa350ef152177693973a1d"
+    },
+    {
+      "path": "Q12-P1-OD-P2F-01-05-合并裁定表.md",
+      "bytes": 17210,
+      "sha256": "3669c753177e46d12ce48cec7b73e57e438627a5a8f368e262b5c7ea786cb0e2"
+    },
+    {
+      "path": "Q12-P1-Owner-Adjudication-Record.md",
+      "bytes": 33392,
+      "sha256": "94b156694017b482697cc9eac8ab27f24c3925148ba6d314471341cdd6bc3529"
+    },
+    {
+      "path": "Q12-P1-P2-1研发依赖与门禁计划.md",
+      "bytes": 29187,
+      "sha256": "fc3d28a368e730da5f44994d7731cb39be7932995afbe60956dae0612eadf3a7"
+    },
+    {
+      "path": "Q12-P1-P3-B测试实施设计.md",
+      "bytes": 42136,
+      "sha256": "14786a9c801a2ab75570049933172b61e48bc0be0e97b786e5aac00ea6bca60c"
+    },
+    {
+      "path": "Q12-P1-TV-NEAR-01-02-iii+i基线修订设计.md",
+      "bytes": 29588,
+      "sha256": "e3f9e07066e48410e39d5b1668557776665fe2f0c0b3686d64f9ba83cc8acadb"
+    },
+    {
+      "path": "Q12-P1-严格iff比较器规范.md",
+      "bytes": 34305,
+      "sha256": "c1f685297d7b9829d4c4e1a4dc7fc0a5d8a81e0ed1957bf3253d5f9c8aa8bfb5"
+    },
+    {
+      "path": "Q12-P1-交付自检与SHA256清单.md",
+      "bytes": 15095,
+      "sha256": "2e1ba9d25db1b0e40154f0f1b1cb0f17f9467f78a67ec0c9b184c5d681db96c8"
+    },
+    {
+      "path": "Q12-P1-六复杂部件数学研究报告.md",
+      "bytes": 65138,
+      "sha256": "7e2db18f6434a20dbda76a8a5fa82aa278e9f53ecdd9b7813e4025cbe1e5db0f"
+    },
+    {
+      "path": "Q12-P1-剩余技术风险与证明缺口.md",
+      "bytes": 34023,
+      "sha256": "43b0dad88e0c60c27c17abbf796517b943a3cada20cec703ad179857709c4e03"
+    },
+    {
+      "path": "Q12-P1-模块接口白名单与规则版本设计.md",
+      "bytes": 39831,
+      "sha256": "dd204572d807819012337ea95356c205a20971ffd3c6a0d2813e8faa077166f5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 14035,
+      "sha256": "9ca1150079710c9eb247db593ea8f3c6dac4af489b92f6255e30905b4df8240c"
+    },
+    {
+      "path": "cross-check-results.json",
+      "bytes": 3281,
+      "sha256": "f02ba21e444f64fa2687fbc1c0e760d59b37ee4ac5989c703f0ade970d39c235"
+    },
+    {
+      "path": "research-data/consolidated-verification.json",
+      "bytes": 19927,
+      "sha256": "edeb34fe8bc24871fac44963b25ca43296ff057ec0b5e9d65c47dc432a0f827e"
+    },
+    {
+      "path": "research-data/ellipsoid-b64-principal-ties.json",
+      "bytes": 12998,
+      "sha256": "c533a933c9535e507d2989490ca25f27b18f3241cacdb5cd658fe7d439449848"
+    },
+    {
+      "path": "research-data/ellipsoid-random-stress.json",
+      "bytes": 821,
+      "sha256": "91f681c1f6d7be83bb6c0fd3bf40957f33b8471e39f3f35d773255a633f9204d"
+    },
+    {
+      "path": "research-data/ellipsoid-verification.json",
+      "bytes": 7683,
+      "sha256": "1e8acdda689318da30bbd9f29e848ca985f9715dc527fa67c7a0fbb3b95dd204"
+    },
+    {
+      "path": "research-data/frusta-verification.json",
+      "bytes": 2127,
+      "sha256": "a382d45a3f91c704c63299a7c7e52900cc89f7481217f053416e0d3e44eac3c5"
+    },
+    {
+      "path": "research-data/hand-capsule-nonconvexity-certificate.json",
+      "bytes": 43756,
+      "sha256": "5b1004d12b13d702e7c554b5e13e45ad18835ecc7d8db209899857af57fdd48c"
+    },
+    {
+      "path": "research-data/head-spurious-point-certificate.json",
+      "bytes": 975,
+      "sha256": "d8af2ac1cb9f7fc1213ac09ede07ec4500a18e5903b3d2e6c52a22f8cbb0033c"
+    },
+    {
+      "path": "research-data/math-hypot-rounding-probe.json",
+      "bytes": 1606,
+      "sha256": "756ddcb67658c2d5614c7e24a3c97a9e415184eec98c52bc8bb1f2e66c0d94c1"
+    },
+    {
+      "path": "research-data/node-facts-verification.json",
+      "bytes": 6695,
+      "sha256": "d63558eedc239ea8959fa268ffd3db81740e9cb8c8d667536cd8e7f3842cee3e"
+    },
+    {
+      "path": "research-data/sturm-tarski-and-budget-verification.json",
+      "bytes": 563,
+      "sha256": "ef629c72b3be24f22a0697259debe9d4aa185b168940f552f647566886287193"
+    },
+    {
+      "path": "research-data/synthetic-sphere-tie-family.json",
+      "bytes": 5893,
+      "sha256": "a0764885c38bd0f411c0c76f2ecadd7458e27a8c8daa0877ef9e71daacf6abf8"
+    },
+    {
+      "path": "research-data/torso-segments-exact.json",
+      "bytes": 5207,
+      "sha256": "7e205c6586c1c7017cba1c3732435ea00ec3b21183a60ec05d90886f838699bc"
+    },
+    {
+      "path": "scripts/build_and_verify_package.py",
+      "bytes": 43690,
+      "sha256": "bc025a55b3a46e7d05de3f747ebc48341e046ed3f7dbf4385c7aaee63763f530"
+    },
+    {
+      "path": "scripts/check_math_hypot_rounding.mjs",
+      "bytes": 2731,
+      "sha256": "1324107f7d38c3583ffb4c9a3441e3267694eac56f8a712d31b70e7e5a2ee7fb"
+    },
+    {
+      "path": "scripts/exact_math.py",
+      "bytes": 18128,
+      "sha256": "fd4362d42adfe750e4dcb2aa427cd3ece7b432bb1c149f26c9e6811a7943c10d"
+    },
+    {
+      "path": "scripts/fia_interval.py",
+      "bytes": 6092,
+      "sha256": "c3c9e59b83df350dbbedbb8770d237531cc3cb668150a18682272b306a4aae2c"
+    },
+    {
+      "path": "scripts/generate_g1_draft.py",
+      "bytes": 40387,
+      "sha256": "dd948c86d3598c33cd0ed63ced16b964744786d9c65701c4057cd545bbd606ed"
+    },
+    {
+      "path": "scripts/p2_exact_algorithms.py",
+      "bytes": 13479,
+      "sha256": "a064df69fbab34547479749f59892c63e54e2722738eaa5ce0fe93869604ebc3"
+    },
+    {
+      "path": "scripts/quadratic_field.py",
+      "bytes": 8379,
+      "sha256": "c750e6e7899f278e1cdc3030a43472302d3ea0f4650d5ee14b86e590045d00c5"
+    },
+    {
+      "path": "scripts/verify_complex_algebra_and_comparator.py",
+      "bytes": 31714,
+      "sha256": "3573dce3663aad3e08042ef3e91d312929fec0ce61b9e88d07560301eadd1980"
+    },
+    {
+      "path": "scripts/verify_ellipsoid_exact.py",
+      "bytes": 12864,
+      "sha256": "c29947805ed6eebe110be4da459b3af724c11aaafd714fcd90ebcafb45dfb787"
+    },
+    {
+      "path": "scripts/verify_frusta_exact.py",
+      "bytes": 18999,
+      "sha256": "12d7d1d53441f077f24c8414fa006478bdf77994dac300bd19dcd7763eeaa5ee"
+    },
+    {
+      "path": "scripts/verify_hand_capsule_nonconvexity.py",
+      "bytes": 8046,
+      "sha256": "e55cfbc3d312e70a08f3a5295e3101322d59a95f87a18fb7afcb546ca0ee7e38"
+    },
+    {
+      "path": "scripts/verify_head_spurious_point.py",
+      "bytes": 3697,
+      "sha256": "ffe9a8339a17131dc5d31f740d218bdf88e2fd20334b58ed580d3ef531be50ad"
+    },
+    {
+      "path": "scripts/verify_node_facts.mjs",
+      "bytes": 8883,
+      "sha256": "2007fbd0a76c983e8c37ab93df6fe7fbaeef76b31370c45ff923ca60118b479f"
+    },
+    {
+      "path": "scripts/verify_sturm_tarski_and_budget.py",
+      "bytes": 5589,
+      "sha256": "690aee2981c8f4b2b1898301f8966c376cea6079bbfc502c0bc4ee21155c8d56"
+    },
+    {
+      "path": "text-mirror/Q12-P1-12部件软件证书计划.md.txt",
+      "bytes": 47192,
+      "sha256": "27cdb808503647fd1cf001bf1ff53d935cf4572b4edc0488cf543b1b97836498"
+    },
+    {
+      "path": "text-mirror/Q12-P1-18部件精确SDF能力矩阵.md.txt",
+      "bytes": 99062,
+      "sha256": "617d6ad6945b0d87e11573b396aada3b8560935fef830f070a444535eaf7fad3"
+    },
+    {
+      "path": "text-mirror/Q12-P1-G1-approved-spec-lock-DRAFT.json.txt",
+      "bytes": 75822,
+      "sha256": "839af8678e2607df6b03901416f8310293f5851b98e34495b8142b288190308c"
+    },
+    {
+      "path": "text-mirror/Q12-P1-OD-01-OD-12-已裁定矩阵.md.txt",
+      "bytes": 28290,
+      "sha256": "9f99107e1ef9df9d7aa4176a635bc0c1d5e7c9ab16fa350ef152177693973a1d"
+    },
+    {
+      "path": "text-mirror/Q12-P1-OD-P2F-01-05-合并裁定表.md.txt",
+      "bytes": 17210,
+      "sha256": "3669c753177e46d12ce48cec7b73e57e438627a5a8f368e262b5c7ea786cb0e2"
+    },
+    {
+      "path": "text-mirror/Q12-P1-Owner-Adjudication-Record.md.txt",
+      "bytes": 33392,
+      "sha256": "94b156694017b482697cc9eac8ab27f24c3925148ba6d314471341cdd6bc3529"
+    },
+    {
+      "path": "text-mirror/Q12-P1-P2-1研发依赖与门禁计划.md.txt",
+      "bytes": 29187,
+      "sha256": "fc3d28a368e730da5f44994d7731cb39be7932995afbe60956dae0612eadf3a7"
+    },
+    {
+      "path": "text-mirror/Q12-P1-P3-B测试实施设计.md.txt",
+      "bytes": 42136,
+      "sha256": "14786a9c801a2ab75570049933172b61e48bc0be0e97b786e5aac00ea6bca60c"
+    },
+    {
+      "path": "text-mirror/Q12-P1-TV-NEAR-01-02-iii+i基线修订设计.md.txt",
+      "bytes": 29588,
+      "sha256": "e3f9e07066e48410e39d5b1668557776665fe2f0c0b3686d64f9ba83cc8acadb"
+    },
+    {
+      "path": "text-mirror/Q12-P1-严格iff比较器规范.md.txt",
+      "bytes": 34305,
+      "sha256": "c1f685297d7b9829d4c4e1a4dc7fc0a5d8a81e0ed1957bf3253d5f9c8aa8bfb5"
+    },
+    {
+      "path": "text-mirror/Q12-P1-交付自检与SHA256清单.md.txt",
+      "bytes": 15095,
+      "sha256": "2e1ba9d25db1b0e40154f0f1b1cb0f17f9467f78a67ec0c9b184c5d681db96c8"
+    },
+    {
+      "path": "text-mirror/Q12-P1-六复杂部件数学研究报告.md.txt",
+      "bytes": 65138,
+      "sha256": "7e2db18f6434a20dbda76a8a5fa82aa278e9f53ecdd9b7813e4025cbe1e5db0f"
+    },
+    {
+      "path": "text-mirror/Q12-P1-剩余技术风险与证明缺口.md.txt",
+      "bytes": 34023,
+      "sha256": "43b0dad88e0c60c27c17abbf796517b943a3cada20cec703ad179857709c4e03"
+    },
+    {
+      "path": "text-mirror/Q12-P1-模块接口白名单与规则版本设计.md.txt",
+      "bytes": 39831,
+      "sha256": "dd204572d807819012337ea95356c205a20971ffd3c6a0d2813e8faa077166f5"
+    }
+  ]
+}

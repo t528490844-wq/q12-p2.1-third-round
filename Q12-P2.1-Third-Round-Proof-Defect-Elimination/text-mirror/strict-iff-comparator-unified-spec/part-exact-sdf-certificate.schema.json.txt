@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.q12.research.invalid/schemas/q12-part-exact-sdf-certificate-v1.schema.json",
+  "title": "Q12 partExactSdf exact certificate (DOC-11 9-field locked field-set; research technical clarification, NOT a frozen-schema modification)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "part_id",
+    "input_coord",
+    "geometry_model",
+    "near_sdf_rule",
+    "distance_sign",
+    "inside_or_on",
+    "boundary_distance_sq",
+    "certificate_method"
+  ],
+  "properties": {
+    "schema": {
+      "const": "q12-part-exact-sdf-certificate/v1"
+    },
+    "part_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 18
+    },
+    "input_coord": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      },
+      "description": "Frozen copy of original binary64 numbers x,y,z (no Math.fround at this primitive-level API). JSON serialization must not be used to recover exact values; exact values come from IEEE-754 dyadic bits."
+    },
+    "geometry_model": {
+      "const": "R-DEC-ANALYTIC-CLOSURE-V1"
+    },
+    "near_sdf_rule": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\u0000-\\u001F]+$"
+    },
+    "distance_sign": {
+      "type": "integer",
+      "enum": [-1, 0, 1],
+      "description": "SDF side sign: -1 iff p in int(Omega_P), 0 iff p in boundary(Omega_P), +1 iff p not in Omega_P. NEVER sign(unsigned_distance)."
+    },
+    "inside_or_on": {
+      "type": "boolean",
+      "description": "Exact closed-domain membership p in Omega_P. Invariant: inside_or_on === (distance_sign <= 0)."
+    },
+    "boundary_distance_sq": {
+      "description": "Exact d_P(p)^2. For rational kind n/d reduced with d>0 (runtime check gcd(n,d)=1). For algebraic_sq polynomial_numerator[i] is coeff of X^i (ascending), isolating_interval strictly brackets exactly one root equal to d_P(p)^2 with non-root endpoints (runtime checks).",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "n", "d"],
+          "properties": {
+            "kind": { "const": "rational" },
+            "n": { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" },
+            "d": { "type": "string", "pattern": "^[1-9][0-9]*$" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "polynomial_numerator", "isolating_interval"],
+          "properties": {
+            "kind": { "const": "algebraic_sq" },
+            "polynomial_numerator": {
+              "type": "array",
+              "minItems": 2,
+              "items": { "type": "string", "pattern": "^(0|-?[1-9][0-9]*)$" }
+            },
+            "isolating_interval": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["lo_num", "lo_den", "hi_num", "hi_den"],
+              "properties": {
+                "lo_num": { "type": "string", "pattern": "^(0|-?[1-9][0-9]*)$" },
+                "lo_den": { "type": "string", "pattern": "^[1-9][0-9]*$" },
+                "hi_num": { "type": "string", "pattern": "^(0|-?[1-9][0-9]*)$" },
+                "hi_den": { "type": "string", "pattern": "^[1-9][0-9]*$" }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "certificate_method": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

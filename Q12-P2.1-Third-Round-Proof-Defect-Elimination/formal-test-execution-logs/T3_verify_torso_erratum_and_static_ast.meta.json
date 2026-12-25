@@ -1,0 +1,40 @@
+{
+ "id": "T3_verify_torso_erratum_and_static_ast",
+ "command": [
+  "python",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "-I",
+  "scripts/torso_erratum_and_static_verify.py"
+ ],
+ "cwd": "C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/TORSO-proof-closure",
+ "timeout_s": 60,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T16:00:18.427555+00:00",
+ "end_utc": "2026-12-25T16:00:18.538408+00:00",
+ "duration_s": 0.1109,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "T3_verify_torso_erratum_and_static_ast.log",
+ "log_sha256": "29631aa5a3952a4db9c3b6f69d6721ef7add549395e059b779931f56bcfe9f4a",
+ "log_bytes": 549,
+ "files_created": [
+  "data/torso-erratum-and-static-ast-verification.json"
+ ],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {
+  "data/torso-erratum-and-static-ast-verification.json": "6aa9f04d355cf0eee37e5f1ab05a20343632968bd2a499247fa7d0d1efee7ba5"
+ },
+ "modified_file_sha256": {},
+ "saved_artifacts": {
+  "data/torso-erratum-and-static-ast-verification.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/T3_verify_torso_erratum_and_static_ast/f000_torso-erratum-and-static-ast-verification.json",
+   "sha256": "6aa9f04d355cf0eee37e5f1ab05a20343632968bd2a499247fa7d0d1efee7ba5",
+   "bytes": 5642
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "T3_counterexamples_boundary_suite_run",
+ "command": [
+  "python",
+  "-B",
+  "-X",
+  "utf8",
+  "-I",
+  "C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/counterexamples-and-boundary-suite/scripts/boundary_suite_tests.py"
+ ],
+ "cwd": "C:/Users/SHAONVDEMENG/Desktop/Jarvis",
+ "timeout_s": 120,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T16:24:47.107152+00:00",
+ "end_utc": "2026-12-25T16:24:47.362303+00:00",
+ "duration_s": 0.2552,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "T3_counterexamples_boundary_suite_run.log",
+ "log_sha256": "3aca1e90c3d83c3087fc752cdd3c0886732701aa9796cf60b10a4e5ae36a8614",
+ "log_bytes": 596,
+ "files_created": [],
+ "files_modified": [
+  "boundary-suite-test-results.json",
+  "counterexamples-22.json",
+  "反例与边界库22类报告.md"
+ ],
+ "files_deleted": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {
+  "boundary-suite-test-results.json": "fb14664e037677134a5a436a98ff464a07aed1e3113b74af90c828eb42aee27e",
+  "counterexamples-22.json": "986cdefbcf7923ba5a4c72dc2215d9c9829bfe5701f334ccec2a1d2b4af32404",
+  "反例与边界库22类报告.md": "2b08d6f91bdaa5b6dd4b14cffa31686e763ab27579b856043cdc501d6ed68418"
+ },
+ "saved_artifacts": {
+  "boundary-suite-test-results.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/T3_counterexamples_boundary_suite_run/f000_boundary-suite-test-results.json",
+   "sha256": "fb14664e037677134a5a436a98ff464a07aed1e3113b74af90c828eb42aee27e",
+   "bytes": 28137
+  },
+  "counterexamples-22.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/T3_counterexamples_boundary_suite_run/f001_counterexamples-22.json",
+   "sha256": "986cdefbcf7923ba5a4c72dc2215d9c9829bfe5701f334ccec2a1d2b4af32404",
+   "bytes": 64723
+  },
+  "反例与边界库22类报告.md": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/T3_counterexamples_boundary_suite_run/f002_反例与边界库22类报告.md",
+   "sha256": "2b08d6f91bdaa5b6dd4b14cffa31686e763ab27579b856043cdc501d6ed68418",
+   "bytes": 61629
+  }
+ }
+}

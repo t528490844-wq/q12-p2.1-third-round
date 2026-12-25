@@ -1,0 +1,32 @@
+{
+ "I": {
+  "deg_A": [
+   6,
+   2,
+   4
+  ],
+  "deg_B": [
+   7,
+   1,
+   4
+  ],
+  "vR1_bound": 52,
+  "wR1_bound": 12,
+  "vR_sylvester_bound": 128
+ },
+ "II": {
+  "deg_A": [
+   0,
+   2,
+   4
+  ],
+  "deg_B": [
+   1,
+   1,
+   4
+  ],
+  "vR1_bound": 4,
+  "wR1_bound": 12,
+  "vR_sylvester_bound": 32
+ }
+}

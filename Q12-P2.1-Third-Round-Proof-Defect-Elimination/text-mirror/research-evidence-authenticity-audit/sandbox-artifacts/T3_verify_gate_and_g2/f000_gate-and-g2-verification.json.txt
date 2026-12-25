@@ -1,0 +1,73 @@
+{
+  "schema": "q12-t3-gate-g2-verification/v1",
+  "checks": [
+    {
+      "name": "14_items_exact_order",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "status_vocabulary_exact",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "gate_not_pass_and_no_pass_recommendation",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "only_baseline_integrity_pass",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "blocking_items_complete",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "all_evidence_files_exist_and_sha_ok",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "g2_preparation_only_not_authorization",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "g2_whitelist_phases",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "g2_doc11_3_interfaces",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "root_docs_exist",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "authorization_12_prohibitions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unresolved_tech_and_authz_split",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "production_boundary_unchanged",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "passed": 13,
+  "total": 13,
+  "all_ok": true
+}

@@ -1,0 +1,39 @@
+{
+ "id": "OWNFIX_head_clean_roots",
+ "command": [
+  "C:\\Users\\SHAONVDEMENG\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis\\deliver\\v035\\s151\\Q12-P2.1-Third-Round-Proof-Defect-Elimination\\HEAD-resultant-degree-proof\\scripts\\head_clean_roots.py"
+ ],
+ "cwd": "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis\\deliver\\v035\\s151\\Q12-P2.1-Third-Round-Proof-Defect-Elimination\\HEAD-resultant-degree-proof\\scripts",
+ "timeout_s": 240,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T07:22:09.674361+00:00",
+ "end_utc": "2026-12-25T07:22:43.151282+00:00",
+ "duration_s": 33.4769,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "OWNFIX_head_clean_roots.log",
+ "log_sha256": "49c33091dbda7995f5788125a154902e40c6d7681ac8b451ce53eafa8c49edb1",
+ "log_bytes": 663,
+ "files_created": [],
+ "files_modified": [
+  "head-domain-interior-real-roots.json"
+ ],
+ "files_deleted": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {
+  "head-domain-interior-real-roots.json": "6f8f6a9b094b1973eeb866094a45f0deaab25c9e6c9b93d3c5251266e69056aa"
+ },
+ "saved_artifacts": {
+  "head-domain-interior-real-roots.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNFIX_head_clean_roots/f000_head-domain-interior-real-roots.json",
+   "sha256": "6f8f6a9b094b1973eeb866094a45f0deaab25c9e6c9b93d3c5251266e69056aa",
+   "bytes": 914
+  }
+ }
+}

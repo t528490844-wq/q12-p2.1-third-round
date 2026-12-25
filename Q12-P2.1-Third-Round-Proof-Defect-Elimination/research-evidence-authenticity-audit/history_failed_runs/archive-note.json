@@ -1,0 +1,5 @@
+{
+  "archived_from": "T3_verify_authenticity_audit",
+  "reason": "验证器误把辅助 run_id 字段算入 10 字段前缀；审计本体 12 问与 94 条记录内容未改，修正验证器后重跑",
+  "archived_sha256": "8b85374dc64f19c2b262e3aedf9b661908a3584696fe2c965bd8b926874c194d"
+}

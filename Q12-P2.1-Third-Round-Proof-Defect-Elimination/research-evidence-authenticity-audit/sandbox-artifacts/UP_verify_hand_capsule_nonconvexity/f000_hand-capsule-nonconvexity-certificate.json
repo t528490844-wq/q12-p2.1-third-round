@@ -1,0 +1,1289 @@
+{
+  "kind": "hand-tapered-capsule-nonconvexity-exact-certificate/v1",
+  "model": "R-DEC exact decimal rational interpretation of regions.js L132-140 taperedCapsuleContains",
+  "proof_method": "Exact Fraction squared-distance inequalities only; no sqrt/hypot/float used in membership proof. Each witness has P1 in Omega_seg, P2 in Omega_seg, and midpoint M=(P1+P2)/2 NOT in Omega_seg, which by definition disproves convexity.",
+  "conclusion": "All 10 tapered capsule segments per HAND (20 segment instances across HAND_L and HAND_R) are NON-CONVEX closed sets due to reentrant crease at t=1 equator when rB < rA. They are NOT the convex hull of endpoint balls and NOT equal to Frustum U B(A) U B(B) (for t in (0,1), sphere-A sliver outside cone is excluded).",
+  "all_20_segments_nonconvex_certified": true,
+  "segments": [
+    {
+      "side_s": 1,
+      "segment": "finger0_seg0",
+      "A": [
+        "447/2000",
+        "-93/500",
+        "7/100"
+      ],
+      "B": [
+        "831/4000",
+        "-5593/25000",
+        "19/250"
+      ],
+      "rA": "9/1000",
+      "rB": "1/125",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "17068609/10000000000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/1000",
+        "eta": "1/1000",
+        "mu1": "5237049/25000000",
+        "mu2": "41890597/200000000",
+        "P1": [
+          "831063/4000000",
+          "-2780317353/12500000000",
+          "52434787207/625000000000"
+        ],
+        "P2": [
+          "830937/4000000",
+          "-22250100209/100000000000",
+          "419532832971/5000000000000"
+        ],
+        "M_midpoint": [
+          "831/4000",
+          "-44492639033/200000000000",
+          "839011130627/10000000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "999/1000",
+          "dist_sq": "25006250095062383349/390625000000000000000000",
+          "r_sq": "64016001/1000000000000",
+          "margin_r2_minus_dist2": "295562616651/390625000000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "1599999981890093889341/25000000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "18109906110659/25000000000000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "6400714602284795135629/100000000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "-714602284795135629/100000000000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": 1,
+      "segment": "finger0_seg1",
+      "A": [
+        "831/4000",
+        "-5593/25000",
+        "19/250"
+      ],
+      "B": [
+        "39/200",
+        "-67/250",
+        "19/250"
+      ],
+      "rA": "1/125",
+      "rB": "7/1000",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "21232809/10000000000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/1000",
+        "eta": "1/1000",
+        "mu1": "19763437/125000000",
+        "mu2": "9880093/62500000",
+        "P1": [
+          "780051/4000000",
+          "-6698893/25000000",
+          "259378124759/3125000000000"
+        ],
+        "P2": [
+          "779949/4000000",
+          "-6701107/25000000",
+          "129687262951/1562500000000"
+        ],
+        "M_midpoint": [
+          "39/200",
+          "-67/250",
+          "518752650661/6250000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "999/1000",
+          "dist_sq": "478652342970368808081/9765625000000000000000000",
+          "r_sq": "49014001/1000000000000",
+          "margin_r2_minus_dist2": "10545256191919/9765625000000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "59814452325288497013/1220703125000000000000000",
+          "r_sq": "49/1000000",
+          "margin_r2_minus_dist2": "799711502987/1220703125000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "1914294439863503736921/39062500000000000000000000",
+          "r_sq": "49/1000000",
+          "margin_r2_minus_dist2": "-231939863503736921/39062500000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": 1,
+      "segment": "finger1_seg0",
+      "A": [
+        "97/400",
+        "-93/500",
+        "7/100"
+      ],
+      "B": [
+        "949/4000",
+        "-2297/10000",
+        "19/250"
+      ],
+      "rA": "9/1000",
+      "rB": "1/125",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "789301/400000000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/1000",
+        "eta": "1/1000",
+        "mu1": "181387537/1000000000",
+        "mu2": "18136207/100000000",
+        "P1": [
+          "949021/4000000",
+          "-114283987389/500000000000",
+          "839206353669/10000000000000"
+        ],
+        "P2": [
+          "948979/4000000",
+          "-11432776379/50000000000",
+          "83931522459/1000000000000"
+        ],
+        "M_midpoint": [
+          "949/4000",
+          "-228611751179/1000000000000",
+          "1678521578259/20000000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "999/1000",
+          "dist_sq": "6401600002863124689961/100000000000000000000000000",
+          "r_sq": "64016001/1000000000000",
+          "margin_r2_minus_dist2": "97136875310039/100000000000000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "63999998716262063081/1000000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "1283737936919/1000000000000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "25602804972287417487481/400000000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "-2804972287417487481/400000000000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": 1,
+      "segment": "finger1_seg1",
+      "A": [
+        "949/4000",
+        "-2297/10000",
+        "19/250"
+      ],
+      "B": [
+        "233/1000",
+        "-281/1000",
+        "19/250"
+      ],
+      "rA": "1/125",
+      "rB": "7/1000",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "1059901/400000000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/1000",
+        "eta": "1/1000",
+        "mu1": "136471733/1000000000",
+        "mu2": "136448551/1000000000",
+        "P1": [
+          "932017/4000000",
+          "-2809487/10000000",
+          "830009999029/10000000000000"
+        ],
+        "P2": [
+          "931983/4000000",
+          "-2810513/10000000",
+          "829998106663/10000000000000"
+        ],
+        "M_midpoint": [
+          "233/1000",
+          "-281/1000",
+          "415002026423/5000000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "999/1000",
+          "dist_sq": "4901399964040580942841/100000000000000000000000000",
+          "r_sq": "49014001/1000000000000",
+          "margin_r2_minus_dist2": "135959419057159/100000000000000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "4899999911654724995569/100000000000000000000000000",
+          "r_sq": "49/1000000",
+          "margin_r2_minus_dist2": "88345275004431/100000000000000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "1225141853716390174929/25000000000000000000000000",
+          "r_sq": "49/1000000",
+          "margin_r2_minus_dist2": "-141853716390174929/25000000000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": 1,
+      "segment": "finger2_seg0",
+      "A": [
+        "523/2000",
+        "-93/500",
+        "7/100"
+      ],
+      "B": [
+        "1067/4000",
+        "-2831/12500",
+        "19/250"
+      ],
+      "rA": "9/1000",
+      "rB": "1/125",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "17021929/10000000000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/1000",
+        "eta": "1/1000",
+        "mu1": "48879279/250000000",
+        "mu2": "195490079/1000000000",
+        "P1": [
+          "1066979/4000000",
+          "-28158302163/125000000000",
+          "131107082587/1562500000000"
+        ],
+        "P2": [
+          "1067021/4000000",
+          "-112673769763/500000000000",
+          "524496489987/6250000000000"
+        ],
+        "M_midpoint": [
+          "1067/4000",
+          "-45061395683/200000000000",
+          "209784964067/2500000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "999/1000",
+          "dist_sq": "625156252529303555901/9765625000000000000000000",
+          "r_sq": "64016001/1000000000000",
+          "margin_r2_minus_dist2": "7236321444099/9765625000000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "9999999816581562646301/156250000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "183418437353699/156250000000000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "1600178703501822527581/25000000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "-178703501822527581/25000000000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": 1,
+      "segment": "finger2_seg1",
+      "A": [
+        "1067/4000",
+        "-2831/12500",
+        "19/250"
+      ],
+      "B": [
+        "271/1000",
+        "-137/500",
+        "19/250"
+      ],
+      "rA": "1/125",
+      "rB": "7/1000",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "22762129/10000000000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/1000",
+        "eta": "1/1000",
+        "mu1": "1841593/12500000",
+        "mu2": "73651487/500000000",
+        "P1": [
+          "1083983/4000000",
+          "-1712203/6250000",
+          "6484453121/78125000000"
+        ],
+        "P2": [
+          "1084017/4000000",
+          "-1712797/6250000",
+          "259374491639/3125000000000"
+        ],
+        "M_midpoint": [
+          "271/1000",
+          "-137/500",
+          "518752616479/6250000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "999/1000",
+          "dist_sq": "299157716571640641/6103515625000000000000",
+          "r_sq": "49014001/1000000000000",
+          "margin_r2_minus_dist2": "546953123/762939453125000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "478515613106282468821/9765625000000000000000000",
+          "r_sq": "49/1000000",
+          "margin_r2_minus_dist2": "11893717531179/9765625000000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "1914291448758462357441/39062500000000000000000000",
+          "r_sq": "49/1000000",
+          "margin_r2_minus_dist2": "-228948758462357441/39062500000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": 1,
+      "segment": "finger3_seg0",
+      "A": [
+        "561/2000",
+        "-93/500",
+        "7/100"
+      ],
+      "B": [
+        "237/800",
+        "-1091/5000",
+        "19/250"
+      ],
+      "rA": "9/1000",
+      "rB": "1/125",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "528361/400000000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/100",
+        "eta": "1/100",
+        "mu1": "122274259/500000000",
+        "mu2": "48798207/200000000",
+        "P1": [
+          "118437/400000",
+          "-54102677223/250000000000",
+          "209536155699/2500000000000"
+        ],
+        "P2": [
+          "118563/400000",
+          "-21705805379/100000000000",
+          "83916511327/1000000000000"
+        ],
+        "M_midpoint": [
+          "237/800",
+          "-216734381341/1000000000000",
+          "838654868033/10000000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "99/100",
+          "dist_sq": "401000621177869351501/6250000000000000000000000",
+          "r_sq": "641601/10000000000",
+          "margin_r2_minus_dist2": "3822130648499/6250000000000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "63999998987052665029/1000000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "1012947334971/1000000000000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "6401392070649541117189/100000000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "-1392070649541117189/100000000000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": 1,
+      "segment": "finger3_seg1",
+      "A": [
+        "237/800",
+        "-1091/5000",
+        "19/250"
+      ],
+      "B": [
+        "309/1000",
+        "-32/125",
+        "19/250"
+      ],
+      "rA": "1/125",
+      "rB": "7/1000",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "636561/400000000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/1000",
+        "eta": "1/1000",
+        "mu1": "185211639/1000000000",
+        "mu2": "5786943/31250000",
+        "P1": [
+          "1235949/4000000",
+          "-1279811/5000000",
+          "415004999771/5000000000000"
+        ],
+        "P2": [
+          "1236051/4000000",
+          "-1280189/5000000",
+          "12968732227/156250000000"
+        ],
+        "M_midpoint": [
+          "309/1000",
+          "-32/125",
+          "166000886207/2000000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "999/1000",
+          "dist_sq": "1225350008967710052441/25000000000000000000000000",
+          "r_sq": "49014001/1000000000000",
+          "margin_r2_minus_dist2": "16032289947559/25000000000000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "4785156147913908741/97656250000000000000000",
+          "r_sq": "49/1000000",
+          "margin_r2_minus_dist2": "102086091259/97656250000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "196024814581362846849/4000000000000000000000000",
+          "r_sq": "49/1000000",
+          "margin_r2_minus_dist2": "-24814581362846849/4000000000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": 1,
+      "segment": "thumb_seg0",
+      "A": [
+        "111/500",
+        "-59/500",
+        "9/125"
+      ],
+      "B": [
+        "49/250",
+        "-3/20",
+        "41/500"
+      ],
+      "rA": "1/100",
+      "rB": "9/1000",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "9/5000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/1000",
+        "eta": "1/1000",
+        "mu1": "6711933/25000000",
+        "mu2": "26844451/100000000",
+        "P1": [
+          "98013/500000",
+          "-368208067/2500000000",
+          "141533241/1562500000"
+        ],
+        "P2": [
+          "97987/500000",
+          "-1473475549/10000000000",
+          "283125701/3125000000"
+        ],
+        "M_midpoint": [
+          "49/250",
+          "-2946307817/20000000000",
+          "566192183/6250000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "999/1000",
+          "dist_sq": "12659062531613409/156250000000000000000",
+          "r_sq": "81018001/1000000000000",
+          "margin_r2_minus_dist2": "124636591/156250000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "202499998407083681/2500000000000000000000",
+          "r_sq": "81/1000000",
+          "margin_r2_minus_dist2": "1592916319/2500000000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "810080994800842409/10000000000000000000000",
+          "r_sq": "81/1000000",
+          "margin_r2_minus_dist2": "-80994800842409/10000000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": 1,
+      "segment": "thumb_seg1",
+      "A": [
+        "49/250",
+        "-3/20",
+        "41/500"
+      ],
+      "B": [
+        "93/500",
+        "-9/50",
+        "11/125"
+      ],
+      "rA": "9/1000",
+      "rB": "1/125",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "259/250000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/100",
+        "eta": "1/100",
+        "mu1": "261815039/1000000000",
+        "mu2": "261276451/1000000000",
+        "P1": [
+          "1861/10000",
+          "-89064554883/500000000000",
+          "9579445117/100000000000"
+        ],
+        "P2": [
+          "1859/10000",
+          "-89366170647/500000000000",
+          "9589829353/100000000000"
+        ],
+        "M_midpoint": [
+          "93/500",
+          "-17843072553/100000000000",
+          "1916927447/20000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "99/100",
+          "dist_sq": "8020012413648867957/125000000000000000000000",
+          "r_sq": "641601/10000000000",
+          "margin_r2_minus_dist2": "86351132043/125000000000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "7999999910117181917/125000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "89882818083/125000000000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "320140907085191517/5000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "-140907085191517/5000000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": -1,
+      "segment": "finger0_seg0",
+      "A": [
+        "-447/2000",
+        "-93/500",
+        "7/100"
+      ],
+      "B": [
+        "-831/4000",
+        "-5593/25000",
+        "19/250"
+      ],
+      "rA": "9/1000",
+      "rB": "1/125",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "17068609/10000000000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/1000",
+        "eta": "1/1000",
+        "mu1": "5237049/25000000",
+        "mu2": "41890597/200000000",
+        "P1": [
+          "-831063/4000000",
+          "-2780317353/12500000000",
+          "52434787207/625000000000"
+        ],
+        "P2": [
+          "-830937/4000000",
+          "-22250100209/100000000000",
+          "419532832971/5000000000000"
+        ],
+        "M_midpoint": [
+          "-831/4000",
+          "-44492639033/200000000000",
+          "839011130627/10000000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "999/1000",
+          "dist_sq": "25006250095062383349/390625000000000000000000",
+          "r_sq": "64016001/1000000000000",
+          "margin_r2_minus_dist2": "295562616651/390625000000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "1599999981890093889341/25000000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "18109906110659/25000000000000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "6400714602284795135629/100000000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "-714602284795135629/100000000000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": -1,
+      "segment": "finger0_seg1",
+      "A": [
+        "-831/4000",
+        "-5593/25000",
+        "19/250"
+      ],
+      "B": [
+        "-39/200",
+        "-67/250",
+        "19/250"
+      ],
+      "rA": "1/125",
+      "rB": "7/1000",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "21232809/10000000000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/1000",
+        "eta": "1/1000",
+        "mu1": "19763437/125000000",
+        "mu2": "9880093/62500000",
+        "P1": [
+          "-780051/4000000",
+          "-6698893/25000000",
+          "259378124759/3125000000000"
+        ],
+        "P2": [
+          "-779949/4000000",
+          "-6701107/25000000",
+          "129687262951/1562500000000"
+        ],
+        "M_midpoint": [
+          "-39/200",
+          "-67/250",
+          "518752650661/6250000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "999/1000",
+          "dist_sq": "478652342970368808081/9765625000000000000000000",
+          "r_sq": "49014001/1000000000000",
+          "margin_r2_minus_dist2": "10545256191919/9765625000000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "59814452325288497013/1220703125000000000000000",
+          "r_sq": "49/1000000",
+          "margin_r2_minus_dist2": "799711502987/1220703125000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "1914294439863503736921/39062500000000000000000000",
+          "r_sq": "49/1000000",
+          "margin_r2_minus_dist2": "-231939863503736921/39062500000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": -1,
+      "segment": "finger1_seg0",
+      "A": [
+        "-97/400",
+        "-93/500",
+        "7/100"
+      ],
+      "B": [
+        "-949/4000",
+        "-2297/10000",
+        "19/250"
+      ],
+      "rA": "9/1000",
+      "rB": "1/125",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "789301/400000000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/1000",
+        "eta": "1/1000",
+        "mu1": "181387537/1000000000",
+        "mu2": "18136207/100000000",
+        "P1": [
+          "-949021/4000000",
+          "-114283987389/500000000000",
+          "839206353669/10000000000000"
+        ],
+        "P2": [
+          "-948979/4000000",
+          "-11432776379/50000000000",
+          "83931522459/1000000000000"
+        ],
+        "M_midpoint": [
+          "-949/4000",
+          "-228611751179/1000000000000",
+          "1678521578259/20000000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "999/1000",
+          "dist_sq": "6401600002863124689961/100000000000000000000000000",
+          "r_sq": "64016001/1000000000000",
+          "margin_r2_minus_dist2": "97136875310039/100000000000000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "63999998716262063081/1000000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "1283737936919/1000000000000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "25602804972287417487481/400000000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "-2804972287417487481/400000000000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": -1,
+      "segment": "finger1_seg1",
+      "A": [
+        "-949/4000",
+        "-2297/10000",
+        "19/250"
+      ],
+      "B": [
+        "-233/1000",
+        "-281/1000",
+        "19/250"
+      ],
+      "rA": "1/125",
+      "rB": "7/1000",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "1059901/400000000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/1000",
+        "eta": "1/1000",
+        "mu1": "136471733/1000000000",
+        "mu2": "136448551/1000000000",
+        "P1": [
+          "-932017/4000000",
+          "-2809487/10000000",
+          "830009999029/10000000000000"
+        ],
+        "P2": [
+          "-931983/4000000",
+          "-2810513/10000000",
+          "829998106663/10000000000000"
+        ],
+        "M_midpoint": [
+          "-233/1000",
+          "-281/1000",
+          "415002026423/5000000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "999/1000",
+          "dist_sq": "4901399964040580942841/100000000000000000000000000",
+          "r_sq": "49014001/1000000000000",
+          "margin_r2_minus_dist2": "135959419057159/100000000000000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "4899999911654724995569/100000000000000000000000000",
+          "r_sq": "49/1000000",
+          "margin_r2_minus_dist2": "88345275004431/100000000000000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "1225141853716390174929/25000000000000000000000000",
+          "r_sq": "49/1000000",
+          "margin_r2_minus_dist2": "-141853716390174929/25000000000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": -1,
+      "segment": "finger2_seg0",
+      "A": [
+        "-523/2000",
+        "-93/500",
+        "7/100"
+      ],
+      "B": [
+        "-1067/4000",
+        "-2831/12500",
+        "19/250"
+      ],
+      "rA": "9/1000",
+      "rB": "1/125",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "17021929/10000000000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/1000",
+        "eta": "1/1000",
+        "mu1": "48879279/250000000",
+        "mu2": "195490079/1000000000",
+        "P1": [
+          "-1066979/4000000",
+          "-28158302163/125000000000",
+          "131107082587/1562500000000"
+        ],
+        "P2": [
+          "-1067021/4000000",
+          "-112673769763/500000000000",
+          "524496489987/6250000000000"
+        ],
+        "M_midpoint": [
+          "-1067/4000",
+          "-45061395683/200000000000",
+          "209784964067/2500000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "999/1000",
+          "dist_sq": "625156252529303555901/9765625000000000000000000",
+          "r_sq": "64016001/1000000000000",
+          "margin_r2_minus_dist2": "7236321444099/9765625000000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "9999999816581562646301/156250000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "183418437353699/156250000000000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "1600178703501822527581/25000000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "-178703501822527581/25000000000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": -1,
+      "segment": "finger2_seg1",
+      "A": [
+        "-1067/4000",
+        "-2831/12500",
+        "19/250"
+      ],
+      "B": [
+        "-271/1000",
+        "-137/500",
+        "19/250"
+      ],
+      "rA": "1/125",
+      "rB": "7/1000",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "22762129/10000000000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/1000",
+        "eta": "1/1000",
+        "mu1": "1841593/12500000",
+        "mu2": "73651487/500000000",
+        "P1": [
+          "-1083983/4000000",
+          "-1712203/6250000",
+          "6484453121/78125000000"
+        ],
+        "P2": [
+          "-1084017/4000000",
+          "-1712797/6250000",
+          "259374491639/3125000000000"
+        ],
+        "M_midpoint": [
+          "-271/1000",
+          "-137/500",
+          "518752616479/6250000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "999/1000",
+          "dist_sq": "299157716571640641/6103515625000000000000",
+          "r_sq": "49014001/1000000000000",
+          "margin_r2_minus_dist2": "546953123/762939453125000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "478515613106282468821/9765625000000000000000000",
+          "r_sq": "49/1000000",
+          "margin_r2_minus_dist2": "11893717531179/9765625000000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "1914291448758462357441/39062500000000000000000000",
+          "r_sq": "49/1000000",
+          "margin_r2_minus_dist2": "-228948758462357441/39062500000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": -1,
+      "segment": "finger3_seg0",
+      "A": [
+        "-561/2000",
+        "-93/500",
+        "7/100"
+      ],
+      "B": [
+        "-237/800",
+        "-1091/5000",
+        "19/250"
+      ],
+      "rA": "9/1000",
+      "rB": "1/125",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "528361/400000000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/100",
+        "eta": "1/100",
+        "mu1": "122274259/500000000",
+        "mu2": "48798207/200000000",
+        "P1": [
+          "-118437/400000",
+          "-54102677223/250000000000",
+          "209536155699/2500000000000"
+        ],
+        "P2": [
+          "-118563/400000",
+          "-21705805379/100000000000",
+          "83916511327/1000000000000"
+        ],
+        "M_midpoint": [
+          "-237/800",
+          "-216734381341/1000000000000",
+          "838654868033/10000000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "99/100",
+          "dist_sq": "401000621177869351501/6250000000000000000000000",
+          "r_sq": "641601/10000000000",
+          "margin_r2_minus_dist2": "3822130648499/6250000000000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "63999998987052665029/1000000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "1012947334971/1000000000000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "6401392070649541117189/100000000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "-1392070649541117189/100000000000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": -1,
+      "segment": "finger3_seg1",
+      "A": [
+        "-237/800",
+        "-1091/5000",
+        "19/250"
+      ],
+      "B": [
+        "-309/1000",
+        "-32/125",
+        "19/250"
+      ],
+      "rA": "1/125",
+      "rB": "7/1000",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "636561/400000000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/1000",
+        "eta": "1/1000",
+        "mu1": "185211639/1000000000",
+        "mu2": "5786943/31250000",
+        "P1": [
+          "-1235949/4000000",
+          "-1279811/5000000",
+          "415004999771/5000000000000"
+        ],
+        "P2": [
+          "-1236051/4000000",
+          "-1280189/5000000",
+          "12968732227/156250000000"
+        ],
+        "M_midpoint": [
+          "-309/1000",
+          "-32/125",
+          "166000886207/2000000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "999/1000",
+          "dist_sq": "1225350008967710052441/25000000000000000000000000",
+          "r_sq": "49014001/1000000000000",
+          "margin_r2_minus_dist2": "16032289947559/25000000000000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "4785156147913908741/97656250000000000000000",
+          "r_sq": "49/1000000",
+          "margin_r2_minus_dist2": "102086091259/97656250000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "196024814581362846849/4000000000000000000000000",
+          "r_sq": "49/1000000",
+          "margin_r2_minus_dist2": "-24814581362846849/4000000000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": -1,
+      "segment": "thumb_seg0",
+      "A": [
+        "-111/500",
+        "-59/500",
+        "9/125"
+      ],
+      "B": [
+        "-49/250",
+        "-3/20",
+        "41/500"
+      ],
+      "rA": "1/100",
+      "rB": "9/1000",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "9/5000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/1000",
+        "eta": "1/1000",
+        "mu1": "6711933/25000000",
+        "mu2": "26844451/100000000",
+        "P1": [
+          "-98013/500000",
+          "-368208067/2500000000",
+          "141533241/1562500000"
+        ],
+        "P2": [
+          "-97987/500000",
+          "-1473475549/10000000000",
+          "283125701/3125000000"
+        ],
+        "M_midpoint": [
+          "-49/250",
+          "-2946307817/20000000000",
+          "566192183/6250000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "999/1000",
+          "dist_sq": "12659062531613409/156250000000000000000",
+          "r_sq": "81018001/1000000000000",
+          "margin_r2_minus_dist2": "124636591/156250000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "202499998407083681/2500000000000000000000",
+          "r_sq": "81/1000000",
+          "margin_r2_minus_dist2": "1592916319/2500000000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "810080994800842409/10000000000000000000000",
+          "r_sq": "81/1000000",
+          "margin_r2_minus_dist2": "-80994800842409/10000000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    },
+    {
+      "side_s": -1,
+      "segment": "thumb_seg1",
+      "A": [
+        "-49/250",
+        "-3/20",
+        "41/500"
+      ],
+      "B": [
+        "-93/500",
+        "-9/50",
+        "11/125"
+      ],
+      "rA": "9/1000",
+      "rB": "1/125",
+      "slope_rB_minus_rA": "-1/1000",
+      "L_sq": "259/250000",
+      "a_quadratic_coeff": "0 (linear radius)",
+      "convex": false,
+      "nonconvexity_midpoint_witness": {
+        "h": "1/100",
+        "eta": "1/100",
+        "mu1": "261815039/1000000000",
+        "mu2": "261276451/1000000000",
+        "P1": [
+          "-1861/10000",
+          "-89064554883/500000000000",
+          "9579445117/100000000000"
+        ],
+        "P2": [
+          "-1859/10000",
+          "-89366170647/500000000000",
+          "9589829353/100000000000"
+        ],
+        "M_midpoint": [
+          "-93/500",
+          "-17843072553/100000000000",
+          "1916927447/20000000000"
+        ],
+        "P1_in_segment": true,
+        "P2_in_segment": true,
+        "M_in_segment": false,
+        "P1_detail": {
+          "t_clamped": "99/100",
+          "dist_sq": "8020012413648867957/125000000000000000000000",
+          "r_sq": "641601/10000000000",
+          "margin_r2_minus_dist2": "86351132043/125000000000000000000000"
+        },
+        "P2_detail": {
+          "t_clamped": "1",
+          "dist_sq": "7999999910117181917/125000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "89882818083/125000000000000000000000"
+        },
+        "M_detail": {
+          "t_clamped": "1",
+          "dist_sq": "320140907085191517/5000000000000000000000",
+          "r_sq": "1/15625",
+          "margin_r2_minus_dist2": "-140907085191517/5000000000000000000000"
+        }
+      },
+      "crease_at_t0_type": "convex ridge (left profile slope 0 from sphere cap, right slope (rB-rA)/L < 0; r'<0 so interior dihedral angle < pi)",
+      "crease_at_t1_type": "reentrant crease (left profile slope (rB-rA)/L < 0, right profile tangent slope 0 from sphere cap => radial profile R_max(s) not concave at s=L)"
+    }
+  ]
+}

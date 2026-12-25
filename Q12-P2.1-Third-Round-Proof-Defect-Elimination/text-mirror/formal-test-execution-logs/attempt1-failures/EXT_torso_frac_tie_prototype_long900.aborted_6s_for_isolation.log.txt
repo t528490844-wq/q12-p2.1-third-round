@@ -1,0 +1,4 @@
+=== COMMAND: C:/Users/SHAONVDEMENG/AppData/Local/Programs/WorkBuddyAI/versions/5.12.5/resources/vendor/python/python -X utf8 -u -B C:\Users\SHAONVDEMENG\AppData\Local/Temp/q12t3sbx/fakeJ/deliver/v035/s151/Q12-P2.1-Second-Round-Full-Proof-Attack/research/torso_frac_tie_prototype.py
+=== CWD: C:\Users\SHAONVDEMENG\AppData\Local/Temp/q12t3sbx/fakeJ/deliver/v035/s151/Q12-P2.1-Second-Round-Full-Proof-Attack/research
+=== START_UTC: 2026-12-25T06:55:53.163594+00:00
+

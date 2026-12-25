@@ -1,0 +1,29 @@
+{
+ "id": "T3_spec_verify_unified_comparator_final",
+ "command": [
+  "python",
+  "-B",
+  "-X",
+  "utf8",
+  "-I",
+  "C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/strict-iff-comparator-unified-spec/scripts/unified_comparator_spec_verify.py"
+ ],
+ "cwd": "C:/Users/SHAONVDEMENG/Desktop/Jarvis",
+ "timeout_s": 120,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T16:13:11.102527+00:00",
+ "end_utc": "2026-12-25T16:13:11.243985+00:00",
+ "duration_s": 0.1415,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "T3_spec_verify_unified_comparator_final.log",
+ "log_sha256": "6d23bd46d93602d83ac3c93bb068d0853274dab03f057184f5df3109d3e85bb3",
+ "log_bytes": 554,
+ "files_created": [],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {},
+ "saved_artifacts": {}
+}

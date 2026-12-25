@@ -1,0 +1,11 @@
+[B] R2_verify_kfield: exit=0 timeout=False dur=0.185s created=0 modified=1 unchanged_json=21
+[B] R2_verify_palm_exact: exit=0 timeout=False dur=9.103s created=0 modified=1 unchanged_json=21
+[B] R2_run_cross_validation: exit=0 timeout=False dur=28.7144s created=1 modified=0 unchanged_json=22
+[B] R2_run_determinism_check: exit=0 timeout=False dur=2.6999s created=1 modified=0 unchanged_json=23
+[B] R2_run_prototype_suite: exit=None timeout=True dur=300.0137s created=0 modified=0 unchanged_json=24
+[B] R2_run_tv_near_research: exit=0 timeout=False dur=0.1674s created=1 modified=0 unchanged_json=24
+[B] R2_verify_torso_sign_engine: exit=0 timeout=False dur=23.0603s created=1 modified=0 unchanged_json=25
+[B] R2_verify_torso_symmetry: exit=0 timeout=False dur=0.6337s created=0 modified=1 unchanged_json=25
+[B] R2_check_certificates_144: exit=1 timeout=False dur=0.2588s created=0 modified=1 unchanged_json=25
+[B] R2_check_node_production_facts: exit=0 timeout=False dur=0.0617s created=1 modified=0 unchanged_json=26
+[B] R2_make_validation_summary_AFTER_FRESH_RUNS: exit=0 timeout=False dur=0.1249s created=0 modified=1 unchanged_json=26

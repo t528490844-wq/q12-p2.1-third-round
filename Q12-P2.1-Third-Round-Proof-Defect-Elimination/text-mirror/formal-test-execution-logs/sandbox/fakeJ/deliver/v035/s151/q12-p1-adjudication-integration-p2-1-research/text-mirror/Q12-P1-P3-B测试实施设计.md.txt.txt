@@ -1,0 +1,362 @@
+# Q12-P1-P3-B测试实施设计
+
+- **文档编号**：DOC-10（包 `Q12-P1-ADJUDICATION-INTEGRATION-P2-1-RESEARCH` 固定交付第 10 份）
+- **文档状态**：纯测试实施设计（`【拟议设计】`）；运行器 `tests/q12/run_phase1_tests.mjs` 本轮**未修改**
+- **对应裁定**：`OD-07`（`C-7-A` 不新增 Phase 1 `verdict`）、`OD-11`（P3-B 形态②：`results=43`、`notes.vector_assertion_index`）、`OD-05`（真实 `regionContains`）、`OD-06`（`iii+i` 期望来源）
+- **当前测试状态**：本文件描述的全部新增、修改测试断言一律 **`NOT-RUN`**（与 DOC-04 `test_plan.all_new_tests_status` 一致）
+
+---
+
+## 1. 只读源码基线与 T-05 现状问题清单
+
+### 1.1 运行器结构事实（`tests/q12/run_phase1_tests.mjs`）
+
+当前文件大小 73,695 B，SHA-256 `e25b9d429a87fe24bc2cf51d17164b4b40644bd02da7b309d428d198e43a01d4`。关键行号（本轮重新读取核实）：
+
+- L151–158：`const REQUIRED_TV = [...]`，共 **33** 个 ID（`TV-GRID-01..08` 8 个、`TV-BOUND-01..11` 11 个、`TV-PELVIS-01..05` 5 个、`TV-CLAV-01` 1 个、`TV-SUB-01/02` 2 个、`TV-DEG-01..06` 6 个）。
+- L159：`const REQUIRED_T = ["T-01","T-02","T-03","T-04","T-05","T-07","T-11","T-13","T-18","T-19"]`，共 **10** 个。
+- L162–194：`class TestCtx`，字段 `total`（断言总数计数器）、`failures`、`notes = {}`；方法 `ok(cond,label,actual,expected)`（`this.total++`）、`eq(actual,expected,label)`（委托 `this.ok`）、`throws(fn,code,label)`（自行 `this.total++`）。**因此断言序号（从 1 开始）严格等于每次 `c.eq`/`c.ok`/`c.throws` 执行前的 `this.total + 1`，或执行后的 `this.total` 值。**
+- L196–229：`results` 数组与 `runTest(...)`：每次 `runTest` 执行一次 `results.push({ id, kind, title, required_in_phase1: required, status, input_sha256, assertions_total: ctx.total, assertions_passed, failures, notes: ctx.notes, duration_ms })`。
+- L231–232：`const RULE = DEFAULT_RULE_VERSION;` 与 `runDense` 辅助函数。
+- L1115–1120：`outOfScopeT`（`!REQUIRED_T.includes(t.id)`）与 `outOfScopeTV`（`!REQUIRED_TV.includes(v.id) && !["TV-GUARD-01","TV-NEAR-01","TV-NEAR-02"].includes(v.id)`）——因为 GUARD/NEAR 已被显式排除出 `outOfScopeTV` 过滤条件，它们不会落入范围外清单，而是在 T-05 内覆盖（P3-B 形态②的既有基础）。
+- 末尾汇总逻辑（L1145–1194 区域）：`requiredTVResults`、`missingCount`、结果落盘 `phase1-test-results.json`（其中包含 `results`、`required_vectors` 等顶层键）。`results.length` 等于 33 个必需向量测试 + 10 个必需 T 测试 = **43**（当前 Phase 1 历史实测即 `results = 43`，`required_in_phase1=true` 为 43 条，非必需 `results` 条目为 0——范围外项写入独立的 `out_of_scope_*` 列表而非 `results`）。
+
+### 1.2 当前 T-05（L839–890）的问题
+
+1. **L840–848 重复但口径不全**：对 `TV-BOUND-01..11` 只断言 `mapParticleToGrid` 的 5 个键（且仅当 `exp[k] !== undefined`），未在 T-05 内系统断言 E1 点级 `attributeDense` 的 `domainValid`、状态四元组、`nearBoundaryMask` mode=0/1 规则（P3-B 设计要求把 BOUND 向量在 T-05 内的覆盖扩展为可审计的完整条目检查）。
+2. **L851–858 `TV-GUARD-01` 断言期望硬编码**：`"E_GUARDED_DISABLED"` 字面量直接写死在 L854–855 的 `c.throws` 第二个参数里，而非读 `exp.error`；且未直接断言 `validateRuleVersion` 单独调用时的拒绝行为。
+3. **L860–878 `TV-NEAR-01/02` 比较器错位**：
+   - L866–873 使用预计算区间 `innerX = rad - band, outerX = rad + band` 判断 `near`（坐标空间近似），未断言被测函数 `nearBoundaryDiagnostic` 的返回值 `nearRaw`（`nearRaw` 仅写进 L876 的 `notes`）。
+   - L875 断言 `p[0] === innerX`（这是冻结输入的构造性质，不应作为基线修订后的近带正确性判据——若保留它应作为输入完整性核对而非替代 near 断言，本设计用精确 Sterbenz 对照替代之）。
+   - **L876 `c.notes = { ... }` 整体覆盖 `c.notes`**：若前面或后面其他代码向 `c.notes` 写入了诊断字段，会被直接抹掉。本设计禁止整体覆盖 `notes`。
+4. **缺少 `notes.vector_assertion_index`**：当前 `T-05` 的 `notes` 无固定 schema，外部审查无法从 `phase1-test-results.json` 机器核验“哪一段断言序号覆盖了哪条向量、共享隔离断言被哪些向量引用”。
+
+---
+
+## 2. 共享断言辅助函数（`assertFullAttributeEntry` 等）
+
+### 2.1 名称、作用域与导出纪律（与 DOC-04 严格对齐）
+
+- `test_plan.public_shared_assertion_helper_name` = **`"assertFullAttributeEntry"`**。
+- `test_plan.public_shared_assertion_helper_scope`：定义于 `tests/q12/run_phase1_tests.mjs` **顶层的非导出普通函数**（`function assertFullAttributeEntry(...) { ... }`，**绝不加 `export` 关键字**）。
+- 它只在测试运行器内部被各测试体（如 T-05 及其他需要复核完整条目字段的 T 测试）共享调用，**不**进入 `q12/*.js` 生产模块，**不**改变任何模块导出计数（`regions.js` 34→37、`ruleVersion.js` 32、`denseGrid.js` 18、`hash.js` 8），也**不**新增外部测试辅助文件（符合 DOC-04 `g1_test_helper_file_allowed_proposal` 默认方案）。
+
+### 2.2 `assertFullAttributeEntry` 行为契约
+
+**原则：只断言传入 `expected` 对象中明确存在的键（`Object.prototype.hasOwnProperty.call(exp, key)`），绝不硬编码非冻结键的期望值；同时提供调用方显式传入的局部断言标签前缀与精确目标映射。**
+
+为满足 DOC-10 静态清单对单条断言粒度的精确控制，`assertFullAttributeEntry` 采用“**键到检查器注册表**”模式，避免在一个 `for` 循环里隐式跑出不固定数量的断言：
+
+```text
+function assertFullAttributeEntry(c, entryOrPoints, exp, keysToCheck, labelPrefix)
+```
+
+- `keysToCheck`：调用方显式传入的字段名数组（**调用顺序即断言执行顺序**，长度固定决定 `c.total` 增量）。
+- 内部白名单映射表 `CHECKERS`（仅允许下列已知键，传入未知键立即抛测试配置错误，而不是静默跳过导致断言数不足）：
+  - 对 `mapParticleToGrid` 结果对象 `m`：`"ix"`, `"iy"`, `"iz"`, `"domain_valid"`, `"linear_index"` → 每项执行一次 `c.eq(m[k], exp[k], labelPrefix + " " + k)`（前提 `exp` 含该键；若 `exp` 不含而 `keysToCheck` 要求该键，立即抛配置错误 `expected 缺少已请求键`，**绝不**用 `if (exp[k] !== undefined)` 悄悄少跑断言！这是修复旧 T-05 L846 条件跳过隐患的关键设计）。
+  - 对 `attributeDense` 结果（E1 单点，取索引 `0`）：键 `"E1_domainValid"`、`"E1_status_quadruple"`、`"E1_near_mask_rule"` 各自执行恰好一次 `c.eq(...)` 或 `c.ok(...)`，期望值从 `exp` 对应字段或本文件 §5 指定的纯规则派生（派生逻辑对所有点公开固定，不含特定测试的硬编码私有常数）。
+- 返回：`undefined`；纯副作用为按 `keysToCheck.length` 恰好调用那么多次 `c.ok`/`c.eq`（每个 checker 每次调用恰好增加 `c.total` 1——禁止在单个 checker 内写多个 `c.eq`，也禁止写 0 个）。
+
+---
+
+## 3. GUARD、NEAR 与真实身体专用测试函数
+
+### 3.1 `assertGuardedVector(c, vec, exp, voxBeforeSnapshot)`（固定 4 次断言）
+
+对应静态清单组 `C_GUARD_OWN`（`seq_planned` 62–65，`own_assertion_count = 4`）：
+
+| 组内序号（即 T-05 序号） | 断言调用（每次恰好 1 次 `c.*`） | 期望来源 |
+| ---: | :--- | :--- |
+| 62 | `c.throws(() => runDense([[0,0.9,0.01]], [1], { voxelMask: voxGuard }), exp.error, "TV-GUARD-01 attributeDense guarded throws")` | `exp.error`（冻结为 `"E_GUARDED_DISABLED"`），不硬编码字符串字面量于断言参数（可在 message label 里不带期望值） |
+| 63 | `c.eq(voxelMaskUnchanged(voxGuard, voxBeforeSnapshot), exp.no_output, "TV-GUARD-01 no_output external voxelMask unchanged")` | `exp.no_output`（`true`）；`voxelMaskUnchanged` 是纯布尔比较函数（不调用 `c.eq`，内部用循环比较返回布尔值，不增加 `c.total`） |
+| 64 | `c.throws(() => buildRuleVersion({ boundary_guard_enabled: true }), exp.error, "TV-GUARD-01 buildRuleVersion throws")` | `exp.error` |
+| 65 | `c.throws(() => validateRuleVersion(Object.assign({}, RULE, { boundary_guard_enabled: true })), exp.error, "TV-GUARD-01 validateRuleVersion throws")` | `exp.error` |
+
+补充约束：`voxGuard = allocateVoxelMask()` 必须在调用前预先用非零测试模式填充（或先跑一次合法写入再取快照），否则“全零不变”检查很弱。建议预填充确定性的非零模式（例如对前 1024 个槽写入 `0x12345678` 及全数组抽样非零槽），快照 `voxBeforeSnapshot = voxGuard.slice()` 深拷贝，断言 `voxGuard` 逐元素相等（内部循环，返回单个布尔值给 `c.eq`）。
+
+### 3.2 `assertNearVectorPureFixture(c, id, vec, exp, band)`（每个向量固定 4 次断言）
+
+对应 `D_NEAR_PURE_OWN`：`TV-NEAR-01` 占 `seq_planned` **66–69**，`TV-NEAR-02` 占 **70–73**。每个向量恰好执行 **4** 次断言，区间长度恰为 `own_assertion_count = 4`。
+
+先定义测试文件内部非导出的精确二进有理数工具（用 `DataView` 读取 double 的 IEEE-754 位模式得到精确 `BigInt` 分数，不依赖第三方库、不引入浮点误差）：
+
+- `exactDoubleFrac(x)` → 返回 `[numBigInt, denPow2BigInt]`（既约或公分母形式均可）。
+- `exactSphereCmpToDelta(x, r, delta)` → 纯精确整数比较：计算 `sdf = (x - r)`（在精确有理数域），判 `|sdf|` 与 `delta` 的大小，返回整数 `-1 / 0 / +1`。对 NEAR-01/02（`y=z=0, r=1`），`d = |sdf|` 的精确值就是 `|x - 1|`（由 §DOC-09 Sterbenz 证明，与 `Math.hypot` 结果精确一致）。
+
+四个断言按固定顺序：
+
+| 序号（NEAR-01 / NEAR-02） | target（与 DOC-04 checklist 对应） | 精确断言表达式（逻辑） | 期望来源 |
+| ---: | :--- | :--- | :--- |
+| 66 / 70 | `member` | `c.eq(sdf <= 0, exp.member, ...)`，其中 `sdf = sphereSdf(p[0], p[1], p[2], [0,0,0], rad)` | `exp.member`（批准新基线 JSON） |
+| 67 / 71 | `nearBoundaryDiagnostic` | `c.eq(nearBoundaryDiagnostic(sdf, band), exp.near_boundary, ...)`（**直接断言 `nearRaw` 等于 `exp.near_boundary`，绝不硬编码 `false`**） | `exp.near_boundary` |
+| 68 / 72 | Sterbenz 精确对照 | `c.eq(exactSphereCmpToDelta(p[0], rad, band) <= 0, exp.near_boundary, ...)` | 精确 BigInt 有理数 oracle 计算结果须等于批准 JSON 的 `exp.near_boundary`（两侧同时校验，若基线被篡改与精确数学不符，此断言独立失败） |
+| 69 / 73 | 点级精确球比较器一致性 | `c.eq(exactSphereCmpToDelta(p[0], rad, band), exactCmpFromSphereSdfOrIndependentRadicand(...), ...)` —— 见下方**术语澄清** | `synthetic_dyadic_sphere_exact_comparator` |
+
+**对 seq 69/73 与 DOC-04 `target` 字符串的术语澄清（重要，避免误用接口）**：
+
+DOC-04 checklist seq 69/73 的 `target` 文字写了 `"point mask compareBoundaryDistanceToDelta consistency for synthetic dyadic sphere radius R=1 fixture"`，`oracle` 字段写的是 **`"synthetic_dyadic_sphere_exact_comparator"`**。这里必须明确：
+
+- 生产导出函数 `compareBoundaryDistanceToDelta(partId, x, y, z, delta)` 的第一个参数 `partId` 是**真实身体部件 ID（1..18）**（DOC-11 §3.2），对合成单位球并不存在合法 `partId`。若为了测试 seq 69/73 而传入虚构 `partId`（如把合成球硬塞给 part 4），就会偏离合成球心 `(0,0,0)`、半径 `1.0` 的几何（真实 DELT 半轴也不是 1），属于错误测试。
+- 因此 seq 69/73 中由 `synthetic_dyadic_sphere_exact_comparator` 命名的是一个**测试内部的纯精确球距离比较器**（如私有函数 `compareSyntheticSphereToDelta(p, center, radius, delta)`，内部同样执行精确二进有理数运算或精确有理平方比较 `|x-r|²` vs `δ²`——注意 `|x-r|` 平方后与 `δ²` 比较无需开方：`a=|x-r| >= 0`，比较 `a²` 与 `δ²` 是有理数严格判号，与 `|a|` vs `δ` 完全等价）。
+- seq 69/73 的**单条断言**（保持计数 = 1、区间 `[66,69]`/`[70,73]` 不变）断言：
+  `c.eq(compareSyntheticSphereToDelta(p, [0,0,0], rad, band) <= 0, nearBoundaryDiagnostic(sdf, band), label)`。
+  这把“生产纯函数 `nearBoundaryDiagnostic` 的布尔输出”与“完全独立的精确平方有理数比较器（`synthetic_dyadic_sphere_exact_comparator`）”做一致性断言，同时 seq 67/71 已把生产函数输出锚定到 `exp.near_boundary`，两条链条合起来既满足 `expected` 溯源又满足独立 oracle 交叉验证。`compareSyntheticSphereToDelta` 的精确平方逻辑与 `exactSphereCmpToDelta`（线性 BigInt 分数比较）实现方法不同（一个平方消绝对值、一个直接分子分母相减），构成两个不同算法的独立核对。
+
+**关于 `expected.mask_unchanged`（值为 `true`）的归属说明**：
+
+纯函数 `sphereSdf` / `nearBoundaryDiagnostic` 本身不接收也不产生 `voxelMask`。“near 开关不改变归属掩码”这一向量意图由共享隔离断言组 `F_SHARED_ISOLATION`（序号 76–89，其中包含 `rNear0` 与 `rNear1` 的 `geomMask` 逐元素相等断言）覆盖。每个 NEAR entry 的 `shared_isolation_assertion_ordinals` 明确引用 `[76..89]`，并在 `count_basis` 中声明共享隔离断言**绝不重复计入** `own_assertion_count`（4）。因此 `D_NEAR_PURE_OWN` 的 4 个自有断言 + 共享隔离引用恰好完整覆盖 `expected` 的三个键（`member`、`near_boundary`、`mask_unchanged`）。
+
+### 3.3 真实身体测试点断言（`G_REAL_BODY_AUDIT`，序号 90–103）
+
+组 `G_REAL_BODY_AUDIT` 共 **14** 条断言，每条 `seq_planned` 对应恰好 **1** 次 `c.ok(cond, label)`（或 `c.eq`），绝不拆成多次：
+
+- 7 个部件：`[1, 2, 3, 6, 7, 16, 17]`（HEAD、NECK、CLAV、TORSO_SHELL、TORSO_INNER、HAND_L、HAND_R——正是 6 个复杂部件加上覆盖测试所需的部件 2 NECK；涵盖 HEAD/CLAV/TORSO×2/HAND×2 六个复杂部件与 1 个已证圆台代表部件 NECK）。
+- 每部件 2 个点：`lt_delta`（精确距离严格 `< δ_f64`，期望 near 位为 `1`）与 `gt_delta`（精确距离严格 `> δ_f64`，期望 near 位为 `0`）。
+- 序号分配：`partIds[k]`（`k=0..6`）对应序号 `90 + 2k`（`lt_delta`）与 `91 + 2k`（`gt_delta`）。核对：part 1 → 90/91；part 2 → 92/93；part 3 → 94/95；part 6 → 96/97；part 7 → 98/99；part 16 → 100/101；part 17 → 102/103。与 DOC-04 checklist 逐条一致。
+- 每个点的单条断言 `cond` 是一个总布尔合取（内部纯函数计算，不调用 `c.*`）：
+  1. `domainValid[0] === 1`（点在网格域内）；
+  2. 从 E1（`attributeDense` `near_boundary_mode:1`）得到的 `nearBoundaryMask[0]` 中第 `partId - 1` 位（`(nearBoundaryMask[0] >>> (partId - 1)) & 1`）等于独立 Oracle 证明的 `(d_exact <= δ_f64)` 对应的 `1` 或 `0`；
+  3. E3 点级一致性：`nearBoundaryMaskExactAt(x, y, z, ruleMode1)` 与 `nearBoundaryMask[0]` 完全相等（对单粒子输入 `E1 == E3`，`uint32` 整数相等；对 `lt_delta`/`gt_delta` 点要求测试点在网格内是整数单点，若同一位置邻域体素无干扰不影响 `nearBoundaryMask` 点级计算）；
+  4. 高 14 位（bit 18..31）为 0：`(nearBoundaryMask[0] >>> 18) === 0`（OD-03 `high_bits_18_to_31: 0`）。
+- 同时，这 14 个点的构造参数（解析边界点、法向、偏移量、FIA 区间界与 `p_f32` 精确值）必须随测试证据归档，证明它们确实满足 `lt_delta`（`d < δ`）或 `gt_delta`（`d > δ`），绝不允许拿未证明方向的点直接期望 `1`/`0`。
+
+---
+
+## 4. T-05 重写设计：精确 109 项静态清单与顺序保证
+
+### 4.1 清单分组与序号区间（严格对齐 DOC-04 `test_plan.t05_static_assertion_checklist`）
+
+已程序化读取 DOC-04 的 `test_plan.t05_static_assertion_checklist`（是 `test_plan` 下的直接数组，长度 **109**，每项含 `seq_planned`、`group`、`vector_id`、`target`、`oracle`、`run_status_now="NOT-RUN"`、`note`）。`seq_planned` 恰为 `1..109` 连续整数。分组区间如下：
+
+| 组名 | 序号区间（1-based 闭区间） | 数量 | `vector_id` 字段特征 | 内容 |
+| :--- | :--- | ---: | :--- | :--- |
+| `A_BOUND_GRID_FIELDS` | 1 – 26 | 26 | `TV-BOUND-01`..`TV-BOUND-11`（交替或按组分布，见注） | `mapParticleToGrid` 字段核对（`ix` 等；11 条向量覆盖 26 个计划字段槽） |
+| `A_BOUND_E1_DOMAIN_VALID` | 27 – 37 | 11 | `TV-BOUND-01`..`11` 各 1 次 | `attributeDense.domainValid[0]` 核对 |
+| `A_BOUND_E1_STATUS_QUAD` | 38 – 48 | 11 | `TV-BOUND-01`..`11` 各 1 次 | E1 `status/geomMask/primaryGeom` 一致四元组 |
+| `A_BOUND_E1_NEAR_OD_RULE` | 49 – 59 | 11 | `TV-BOUND-01`..`11` 各 1 次 | mode=0 `nearBoundaryMask===null` 与 mode=1 低 18 位（含域外 OD-02 为 0）规则 |
+| `B_FLOAT32_NO_SNAP` | 60 – 61 | 2 | `TV-BOUND-04`（60）、`TV-BOUND-05`（61） | float32 无吸附（`ix=98`、`ix=99` 期望读自批准 JSON `expected`） |
+| `C_GUARD_OWN` | 62 – 65 | 4 | `TV-GUARD-01` | 见 §3.1（GUARD 自有区间 `[62,65]`） |
+| `D_NEAR_PURE_OWN` | 66 – 73 | 8 | `TV-NEAR-01`（66–69）、`TV-NEAR-02`（70–73） | 见 §3.2（NEAR-01 `[66,69]`，NEAR-02 `[70,73]`） |
+| `E_SHARED_ISOLATION_AND_UNIT` | 74 – 75 | 2 | 共享（非特定向量自有） | `nearBoundaryDiagnostic(-0.004, band) === true`、`-0.005 → false`（期望值用精确带比较派生，见注 2） |
+| `F_SHARED_ISOLATION` | 76 – 89 | 14 | 共享（非特定向量自有） | `rNear0`/`rNear1` 隔离：near mask 类型与 null、`geomMask`/`particleStatus`/语义哈希一致、无 `verdict` 键等（见注 3） |
+| `G_REAL_BODY_AUDIT` | 90 – 103 | 14 | `NONE_REAL_BODY_PART_1` 等审计标记（非向量 ID） | 见 §3.3 |
+| `H_RULE_VERSION` | 104 – 109 | 6 | 共享规则不变量 | 见 §4.2（H 组） |
+| **合计** | **1 – 109** | **109** | — | — |
+
+注 1（A 组 26 项精确映射）：`A_BOUND_GRID_FIELDS` 的 26 项不是每条向量固定 5 项（`11×5=55 ≠ 26`），而是严格按 DOC-04 `t05_static_assertion_checklist` 数组前 26 项的 `(vector_id, target)` 对逐一映射（例如 `seq=1` 为 `TV-BOUND-01` 的 `ix`，`seq=26` 为某条向量的 `domain_valid`）。实现方式：在 runner 顶部放一个与 DOC-04 完全一致的只读常量数组 `T05_PLAN_MAP`（或直接在代码中按固定顺序写出这 26 个显式 `c.eq(m[target], exp[target], label)` 调用——**显式展开或按固定字面量表执行均可，但执行顺序与目标字段必须与 DOC-04 的 `seq_planned=1..26` 一一对应**）。自检脚本会从 DOC-04 读出这 26 项的 `(vector_id, target)` 序列并在 DOC-10 附表核对（见本节末附表）。
+
+注 2（seq 74–75 期望不硬编码说明）：DOC-04 对 seq 74/75 的 `oracle` 写的是 `exact_binary64_rule_band_oracle`，`target` 文字写了 `=== true` / `=== false`。为避免把布尔字面量当盲信期望，实现时用精确有理数比较判定：`-0.004` 的精确 binary64 绝对值为 `0.004000000000000000083...` 严格小于 `δ_f64`（真值确为 `true`），`-0.005` 严格大于 `δ_f64`（真值确为 `false`）；代码写 `c.eq(nearBoundaryDiagnostic(-0.004, band), exactAbsCmpToBand(-0.004, band) <= 0, ...)`，其中 `exactAbsCmpToBand(...) <= 0` 在数学上恒等于 `true`/`false`，既精确又避免凭空写常量。
+
+注 3（`F_SHARED_ISOLATION` 14 项序号 76–89）：直接复用并细化当前 L883–889 的检查项（固定为 14 个 `c.eq`/`c.ok` 槽位，每次恰好 1 个断言）：
+- 76：`rNear0.nearBoundaryMask === null`（期望 `null`）
+- 77：`rNear1.nearBoundaryMask instanceof Uint32Array`
+- 78：`Array.from(rNear1.geomMask)` 与 `Array.from(rNear0.geomMask)` 深相等（或循环比较布尔值）
+- 79：`particleStatus` 完全一致
+- 80：`domainValid` 完全一致
+- 81：`primaryGeom` 完全一致
+- 82：`semanticHashVoxelMask(rNear1.voxelMask) === semanticHashVoxelMask(rNear0.voxelMask)`（语义哈希完全一致，`mask_unchanged` 核心判据）
+- 83：`rNear1.voxelMask` 与 `rNear0.voxelMask` 的 `EVALUATED`/状态位不受 near 模式写入影响（直接比较整个 `Uint32Array` 逐元素相等返回布尔值）
+- 84：`summary` 深相等（19 键完全一致，near 不进 `summary`）
+- 85：`stats` 中 `arrays_bytes` 差值恰为 `n * 4`（`Uint32Array` 分配字节数，且其余 `stats` 计数键相等——用单个布尔合取 `c.ok`）
+- 86：顶层无 `verdict` 键（`!("verdict" in rNear0) && !("verdict" in rNear1)`）
+- 87：`summary` 无 `verdict` 键
+- 88：`run_metadata` 键集合恰为 9 键（键列表排序后比对固定列表，验证未新增 `near` 相关元数据键）
+- 89：`nearBoundaryMask` 所有元素 `(v & 0xFFFC0000) === 0`（高 14 位为 0）且非负整数（OD-03）。
+
+### 4.2 H 组（序号 104–109）规则版本不变量
+
+对齐 DOC-04 checklist seq 104–109 的 `target`：
+
+- 104：`c.eq(RULE.region_versions.near_sdf_rule, "q12-p2-1-exact-sdf-strict-iff-v1", ...)`（与 G1 锁定 `near_sdf_rule` 常量比较）
+- 105：`c.eq(Object.keys(ruleCachePayload(RULE)).length, 14, ...)`（`ruleCachePayload` 为 `ruleVersion.js` 既有导出，遍历内部 `RULE_FIELD_NAMES` 14 字段；验证未把 `form_id` 或 `near_sdf_rule` 平铺进 14 字段）
+- 106：`c.ok(typeof DEFAULT_RULE_VERSION.id === "string" && DEFAULT_RULE_VERSION.id.startsWith("q12-r12-") && DEFAULT_RULE_VERSION.id !== "q12-r12-580b327dce6321feb979bef2", ...)`（`near_sdf_rule` 进入 `region_versions` → 进入 `canonicalRuleKey` → 派生 `id` 改变；同时 `overrides.id` 未参与时由 `sha256` 派生。此处比较的 `"q12-r12-580b327dce6321feb979bef2"` 是**当前 Phase 1 未加 `near_sdf_rule` 时的已知 rule_version.id**（见长期记忆基线记录），仅用于断言“新 id 必须不同于旧 id”，属于反向不等式断言而非固定新 id 硬编码——避免 `BigInt` 实现或键序细节导致具体 24 位 hex 在未运行前预测错误。若 G1 决定锁死具体派生 id hex，须在正式 G1 签署前用实测值替换并在 G1 锁定）。
+- 107：`c.throws(() => validateRuleVersion(Object.assign({}, RULE, { region_versions: Object.assign({}, RULE.region_versions, { near_sdf_rule: "unknown-near-sdf-rule" }) })), "E_RULE_VERSION_MISMATCH", ...)`
+- 108：`c.throws(() => validateRuleVersion(Object.assign({}, RULE, { form_constants_sha256: "0".repeat(64) })), "E_RULE_VERSION_MISMATCH", ...)`（假设全零哈希不等于真实 `FORM_CONSTANTS_SHA256`——已核实真实值为 `82da3b38…d8` 非全零）
+- 109：`c.throws(() => buildRuleVersion({ id: "q12-r12-forged-manual-id" }), "E_RULE_VERSION_MISMATCH", ...)`（M-VER-2 拒绝 `overrides.id`）
+
+### 4.3 动态序号记录（不消耗断言计数的纯 JS 记账）
+
+为保证 `c.notes.vector_assertion_index` 中的序号**反映真实执行情况**而不是盲写静态常量，T-05 内部用一个不触碰 `c.total` 的辅助函数包装每个区段的执行：
+
+```js
+function runTracked(c, fn) {
+  const start = c.total + 1;
+  fn();
+  const end = c.total;
+  return { start, end, count: end - start + 1 };
+}
+```
+
+T-05 执行流程（严格顺序）：
+
+1. `const trA1 = runTracked(c, () => { ... seq 1..26 ... });`（期望长度 26）
+2. 依次执行 A_BOUND_E1_DOMAIN_VALID（27–37）、A_BOUND_E1_STATUS_QUAD（38–48）、A_BOUND_E1_NEAR_OD_RULE（49–59）、B_FLOAT32_NO_SNAP（60–61），用局部变量累计记录但不写入 `notes` 中间态。
+3. 执行 `trGuard = runTracked(c, () => assertGuardedVector(...))` → 应得到 `{start:62, end:65, count:4}`。
+4. 执行 `trNear01 = runTracked(c, () => assertNearVectorPureFixture(c, "TV-NEAR-01", ...))` → 应得 `{start:66, end:69, count:4}`。
+5. 执行 `trNear02 = runTracked(c, ... "TV-NEAR-02")` → 应得 `{start:70, end:73, count:4}`。
+6. 记录共享隔离序号：先执行 `E_SHARED_ISOLATION_AND_UNIT`（74–75），再执行 `const sharedOrdinals = []; for (let s = c.total + 1; ...)`——更简单且零断言开销的写法是记录 `F_SHARED_ISOLATION` 前后的 `c.total`：`fStart = c.total + 1`，执行完 14 个断言后 `fEnd = c.total`，`sharedOrdinals = Array.from({length: fEnd - fStart + 1}, (_, i) => fStart + i)`（当实现严格按 14 次断言执行时，该数组精确等于 `[76,77,...,89]`）。
+7. 执行 `G_REAL_BODY_AUDIT`（90–103）与 `H_RULE_VERSION`（104–109）。
+8. **最后一次性写入 `notes.vector_assertion_index`**（用属性赋值 `c.notes.vector_assertion_index = {...}`，**绝不写 `c.notes = {...}`**；若原有关于 NEAR 的调试说明需要保留，写为 `c.notes.near_debug_info = {...}` 独立键，但 G1 固定模板建议保持 `notes` 干净，只写 `vector_assertion_index` 一个键或显式白名单内的键）。
+
+**自引用禁令（DOC-04 `p3b.self_reference_rule` 严格执行）**：T-05 内部**严禁**出现 `c.eq(c.total, 109, ...)`、`c.ok(trNear01.count === 4, ...)` 等任何用来断言“本次测试断言总数/区间长度等于预期值”的断言调用！因为这类断言本身又会增加 `c.total`（把 109 变成 110，或形成永远自洽的恒真偏移）。`tr*` 变量仅用于填充 `notes.vector_assertion_index` 的数据字段，总数核验完全交给 §7 的**外部后验核验脚本**读取落盘的 `phase1-test-results.json` 执行。
+
+---
+
+## 5. `notes.vector_assertion_index` 固定 Schema（P3-B 形态②核心）
+
+### 5.1 顶层与 entry 精确字段（严格复制 DOC-04 `vector_assertion_index_static_template`）
+
+写入 `c.notes.vector_assertion_index` 的对象结构：
+
+- 顶层 **5 个固定键**（不多不少）：
+  1. `"schema"`: `"q12-p3b-notes-vector-assertion-index/v1"`
+  2. `"host_test_id"`: `"T-05"`
+  3. `"ordinals_base"`: `1`（整数，表示断言序号从 1 起算）
+  4. `"own_ranges_pairwise_disjoint"`: `true`
+  5. `"entries"`: 普通对象（非数组），**恰好包含 3 个键**：`"TV-GUARD-01"`、`"TV-NEAR-01"`、`"TV-NEAR-02"`（键的插入顺序也固定为这个顺序，便于 JSON 序列化稳定比对）。
+- 每个 entry（`entries[k]`）**恰好 13 个字段**（字段集合与 DOC-04 模板 entry 完全一致，顺序如下）：
+  1. `entry_schema`: `"q12-p3b-vector-assertion-index-entry/v1"`
+  2. `vector_id`: `"TV-GUARD-01"` / `"TV-NEAR-01"` / `"TV-NEAR-02"`（字符串，与键名一致）
+  3. `covered_inside_test_id`: `"T-05"`
+  4. `required_in_phase1_standalone`: `false`（布尔 `false`：它们不单独作为第 44 条 `results` 出现）
+  5. `fixture_kind`：
+     - `TV-GUARD-01` → `"guarded_closed_rejection_fixture"`
+     - `TV-NEAR-01` / `TV-NEAR-02` → `"synthetic_sphere_pure_sdf"`
+  6. `expected_source`: `"approved_baseline_json_expected_fields_only"`
+  7. `expected_source_sha256`：
+     - 在**正式运行（G5 后）**时：填 runner 启动时实测的批准新基线 `q12-test-vectors.json` 的 64 位小写 hex SHA-256（字符串，且已核对等于 G1 锁定 SHA）。
+     - 在 **DRAFT 静态模板（DOC-04）**中：为 `null`（显式 `null` 语义见字段 8）。**测试代码运行时绝不写 `null`**——因为运行时必须已有批准新基线，否则测试根本不应启动。外部核验脚本在正式验收时断言运行结果里的 `expected_source_sha256` 是 64 位 hex 而非 `null`。
+  8. `expected_source_sha256_null_semantics`：
+     - DRAFT 模板中为 DOC-04 原文（说明 DRAFT 阶段为 `null`、正式 G1 前必须填实测 SHA）。
+     - 正式运行输出中填固定规则说明字符串：`"正式运行值为批准新基线 q12-test-vectors.json 的实测 SHA-256；null 仅允许出现在未签署 DRAFT 静态模板中"`（保留该字段以维持 13 字段固定 schema 不变，其值始终解释何时允许 null）。
+  9. `own_assertion_start`: 整数（计划值：GUARD 62，NEAR-01 66，NEAR-02 70；运行时取 `tr*.start` 实测值，外部核验其等于计划值）
+  10. `own_assertion_end`: 整数（65 / 69 / 73）
+  11. `own_assertion_count`: 整数（均为 `4`；运行时填 `tr*.count` 实测值，外部核验 `count === end - start + 1` 且等于 4）
+  12. `shared_isolation_assertion_ordinals`: 整数数组 `[76,77,78,79,80,81,82,83,84,85,86,87,88,89]`（运行时由 `sharedOrdinals` 实测生成；3 个 entry 引用同一组共享隔离序号）
+  13. `count_basis`: 固定说明字符串（与 DOC-04 模板逐字一致：`"own_assertion_count counts assertions directly checking this vector's expected fields or its dedicated fixture cross-check; shared isolation assertions are referenced once by ordinal and never double-counted into own_assertion_count"`）
+
+已用程序直接读取 DOC-04 验证：模板顶层恰为 **5** 个键，每个 entry 恰为 **13** 个键（上方 13 项顺序即 DOC-04 键顺序），`entries` 恰含 `TV-GUARD-01`、`TV-NEAR-01`、`TV-NEAR-02` 三个键。包自检脚本会断言测试输出的 entry 键集合与 DOC-04 模板键集合完全相等且长度均为 13，防止后续维护时增减字段破坏固定 schema。
+
+### 5.3 闭包与防重复计数不变量（供外部后验脚本断言）
+
+外部后验核验脚本对落盘的 `phase1-test-results.json` 执行以下纯读取断言（全部在测试进程之外完成）：
+
+1. 找到 `results` 中 `id === "T-05"` 的唯一元素 `r05`；断言 `r05.assertions_total === 109`（静态计划数与 G1 最终锁定整数一致）、`r05.assertions_passed === 109`、`r05.failures.length === 0`。
+2. 断言 `r05.notes` 包含键 `vector_assertion_index`；其 `schema === "q12-p3b-notes-vector-assertion-index/v1"`、`host_test_id === "T-05"`、`ordinals_base === 1`。
+3. 三个 entry 的 `[own_assertion_start, own_assertion_end]` 分别为 `[62,65]`、`[66,69]`、`[70,73]`：两两交集为空（`own_ranges_pairwise_disjoint` 成立），且全部落在 `[1, r05.assertions_total]` 内。
+4. 对每个 entry：`own_assertion_count === own_assertion_end - own_assertion_start + 1`；`shared_isolation_assertion_ordinals` 为严格递增整数数组，每个序号都在 `[1, r05.assertions_total]` 内，且**不与任何 entry 的 `own` 闭区间相交**（共享隔离序号属于 `F_SHARED_ISOLATION` 的 `[76,89]`，落在 `[70,73]` 之后、`[90,...]` 之前，天然满足不相交）。
+5. 计算所有 entry 的 `own` 序号并集与共享序号并集，验证各自内部无重复计数；特别验证：把 3 个 `own` 区间大小相加得到 `12`，共享隔离被引用 3 次但**去重后**只占 14 个断言位置（`76..89`），绝不被算成 `3 × 14 = 42` 个位置。
+
+---
+
+## 6. `results = 43` 与非必需审计分离
+
+### 6.1 计数结构锁定
+
+| 指标 | 锁定值 | 依据 |
+| :--- | ---: | :--- |
+| `results.length`（`E_RESULTS_LEN` 或对应外部核验项） | **43** | `33 REQUIRED_TV + 10 REQUIRED_T`；DOC-04 `test_plan.results_length_expected = 43`、`p3b.planned_E_RESULTS_LEN = 43` |
+| `REQUIRED_TV.length` | **33** | L151–158，不加入 `TV-GUARD-01`/`TV-NEAR-01`/`TV-NEAR-02`（它们由 T-05 覆盖） |
+| `REQUIRED_T.length` | **10** | L159 数组不变（T-05 保留在其中） |
+| `required_in_phase1 === true` 的 `results` 条目数 | **43** | 所有 43 条均 `required=true` |
+| `required_in_phase1 === false`（非必需）出现在 `results` 中的条目数 | **0** | `runTest` 仅对 43 个必需项调用且第四参 `required=true`；范围外项走 `outOfScopeT` / `outOfScopeTV` 独立列表，不 `results.push` |
+| `out_of_scope` TV 列表 | `TV-THRESH-01`～`TV-THRESH-06` 共 **6** 条（外加任何非 42 内/非必需项按源码过滤规则） | L1118–1120 过滤排除 `REQUIRED_TV`（33）与 `GUARD/NEAR`（3）后：`42 - 33 - 3 = 6`；DOC-04 `out_of_scope_tv_vector_ids_expected` 恰为 `TV-THRESH-01..06`、`out_of_scope_tv_count_expected = 6` |
+
+### 6.2 禁止事项
+
+- 禁止为 `TV-GUARD-01`、`TV-NEAR-01`、`TV-NEAR-02` 新增独立 `runTest(...)` 调用（否则 `results` 变成 44/45/46 条，违反 `OD-11` P3-B 形态②）。
+- 禁止修改 `REQUIRED_TV` 或 `REQUIRED_T` 数组内容（保持 33 与 10）。
+- 禁止把非必需审计测试（如 6 个复杂部件的额外压力测试或未来扩展测试）以 `runTest(..., false, ...)` 形式塞进 `results` 而不更新 G1 计数规则——若未来需要额外审计测试，必须像 `outOfScopeT` 一样放入独立的 `audit_tests`（且不得命名成 `verdict` 或混入 43 条 `results`）或经 Owner/G1 显式批准新的计数结构。本设计当前 G5 阶段**不新增任何额外 `runTest` 块**，真实身体 `G_REAL_BODY_AUDIT` 已作为 T-05 的序号 90–103 内嵌完成。
+
+### 6.3 历史参考值 vs 计划值（绝不混淆）
+
+| 指标 | 历史参考值（旧代码/FPL-05 记录，仅供追溯） | 本 P3-B 计划值 | 锁定方式 |
+| :--- | ---: | ---: | :--- |
+| T-05 `assertions_total` | **42**（`historical_reference_T05_assert_total_before_P3B`） | **109**（`planned_T05_assertion_total_static`） | 由 109 项静态清单精确计数得出；G1 正式签署前以静态计数脚本（或明确标记 `NOT-ACCEPTED` 的干跑）复核代码执行路径无条件分支导致计数漂移 |
+| `TV33` 断言总数 | **240**（FPL-05 历史参考） | 由 G5 代码写完后静态计数脚本实测（不在此虚报整数） | 按 DOC-04 `p3b.planned_E_TV_ASSERT_TOTAL_lock_rule`：正式签署 G1 前锁定为非空整数且等于静态清单计数；当前 DRAFT 不虚填未证数字 |
+| `T10` 断言总数 | **416**（FPL-05 历史参考） | 同上，按锁定规则在 G5 代码完成后实测并写入 G1 | 历史 240/416 绝不直接当作 P3-B 后的事实断言 |
+
+---
+
+## 7. 独立 Oracle、Run Fixed-A / Fixed-B 协议与外部后验核验
+
+### 7.1 独立 Oracle 分层
+
+1. **向量字段断言 Oracle**：唯一来自批准新基线 JSON 的 `expected`（且启动时校验文件 SHA-256 等于 G1 锁定值），测试代码中不内嵌第二份期望表。
+2. **精确数学交叉 Oracle**：纯球 Sterbenz 精确 BigInt 分数比较器（`exactSphereCmpToDelta`）与平方比较器（`compareSyntheticSphereToDelta`）不调用 `sphereSdf` 或 `Math.hypot`，与被测浮点函数实现独立；真实身体 Oracle 来自 §DOC-09 §7.2 解析法向偏移 + 外部 Python Sturm/有理脚本预先证明的构造证书，不调用被测 JS 模块求距离。
+3. **结构/隔离 Oracle**：`hash.js` 的 `semanticHashVoxelMask` 已在 T-11/T-04 等处与 Node 原生 `crypto.createHash("sha256")` 做过流式交叉核对（L1122–1135），T-05 中使用它比对 `rNear0` 与 `rNear1` 是跨模块独立验证。
+
+### 7.2 Run Fixed-A / Run Fixed-B 差异核验协议（mode=0 vs mode=1）
+
+本测试计划要求 G5 验收运行时执行成对固定运行（沿用 Phase 1 Run A / Run B 隔离纪律，此处命名为 **Run Fixed-A（`near_boundary_mode: 0`）** 与 **Run Fixed-B（`near_boundary_mode: 1`）**）：
+
+- **输入固定**：同一批固定粒子坐标序列（包含 `probePts` 以及一组覆盖真实部件内外的固定点集，坐标全部先转为 `p_f32` 记录）、同一 `originPart`、同一外部预热/清空 `voxelMask` 协议（两组均从新分配零 `voxelMask` 开始，避免缓存命中状态差异——注意 `voxelMask` 不依赖 `near_boundary_mode`，但测试必须从干净状态证明这一点）、相同 `exactMask` 选项。
+- **唯一允许差异**：返回对象的 `nearBoundaryMask`（Fixed-A 为 `null`，Fixed-B 为 `Uint32Array(n)`）以及 `run_metadata` 中随规则变化的字段（`rule_id`、`rule_cache_key`、`near_boundary_mode`）与 `run_metadata.arrays_bytes`（Fixed-B 比 Fixed-A 恰多 `4*n` 字节）。
+- **必须逐项相等的内容**：
+  - `voxelMask`（全 `7,200,000` 项逐元素相等，含 `EVALUATED` 位）；
+  - `geomMask`、`domainValid`、`particleStatus`、`primaryGeom`、`originPart`（以及 `exactMask` 若开启）；
+  - `summary` 全部 19 个键值、`stats` 全部 6 个计数键（若 `customEvaluator` 或体素访问序列一致，`region_evaluator_cells` 等 6 键也必须相等——因为 L370–391 中 `nearBoundaryMask` 计算在 `readOrComputeVoxel` **之后**且不触碰体素缓存或 evaluator）；
+  - `semanticHashVoxelMask(voxelMask)`、`voxelMaskStateSha256`（若调用，仅对语义部分）完全一致；
+  - 两者均不含 `verdict` 字段，且 Fixed-B 中 `nearBoundaryMask` 每位掩码仅含低 18 位。
+- **模式 1 精确性独立核验**：Fixed-B 中每个网格域内粒子 `i` 的 `nearBoundaryMask[i]` 都等于 `nearBoundaryMaskExactAt(pos_f32[i], ruleMode1)`（E1 与 E3 逐位一致，在抽样子集或全量子集上用独立断言核对；全量核对在测试辅助审计函数中用单次布尔循环完成，不逐粒子调用 `c.eq` 撑爆断言计数）。
+
+### 7.3 外部后验核验脚本（与 runner 分离，读取 JSON 落盘结果）
+
+位置建议：G5 阶段在测试证据归档目录放置只读核验脚本（不修改被测 `q12` 模块，是否放入仓库测试目录由 G1 文件白名单决定；若 G1 严格限制仓库新增文件，则由 GPT 审查侧在审查工作区持有该核验脚本对交付的 `phase1-test-results.json` 运行）。核验项清单：
+
+1. `results.length === 43`；`REQUIRED_TV` 33 个 ID 在 `results` 中各出现且仅出现 1 次；`REQUIRED_T` 10 个 ID 各 1 次；无重复 `id`。
+2. `required_in_phase1` 为 `true` 的条目数 = 43，为 `false` 的条目数 = 0；43 条 `status` 均为 `"PASS"`（正式验收运行；若含负向注入测试须另列报告，不与主验收混跑）。
+3. `T-05` 的 `assertions_total === 109`（且等于 G1 正式签署文件中的静态清单整数）、`assertions_passed === assertions_total`。
+4. `T-05` 的 `notes.vector_assertion_index` 通过 §5.3 的全部结构、区间互不重叠、共享序号引用不重复计数、`expected_source_sha256` 等于批准新基线实测 SHA 的断言。
+5. `T-05` 的 `notes` 除白名单键外无异常键（验证已消除 L876 整体覆盖隐患且不残留旧 `sdf_raw` 临时结构，除非 G1 明确允许 `near_debug_info` 键——本设计默认 `notes` 仅含 `vector_assertion_index` 1 个键，最干净可证）。
+6. 输出机器可读 JSON 核验报告（含每项布尔值与总 `all_post_run_checks_ok`），作为 GPT 独立审查附件。核验脚本自身退出码非 0 即视为验收不通过。
+
+---
+
+## 8. 附：DOC-04 静态清单 26 项 `A_BOUND_GRID_FIELDS` 与 H 组精确核对
+
+以下内容由本设计核对脚本直接从 DOC-04 `test_plan.t05_static_assertion_checklist` 读出并核对：
+
+- 组区间汇总（实测 `Counter(group)`）：`A_BOUND_GRID_FIELDS:26, A_BOUND_E1_DOMAIN_VALID:11, A_BOUND_E1_STATUS_QUAD:11, A_BOUND_E1_NEAR_OD_RULE:11, B_FLOAT32_NO_SNAP:2, C_GUARD_OWN:4, D_NEAR_PURE_OWN:8, E_SHARED_ISOLATION_AND_UNIT:2, F_SHARED_ISOLATION:14, G_REAL_BODY_AUDIT:14, H_RULE_VERSION:6`，总和 **109**。
+- 前 26 项 `(seq_planned, vector_id, target)` 精确表（在 runner 中按此顺序展开为 26 次 `c.eq`，每个目标字段必须在对应 `exp` 中存在，缺失则测试配置抛错而非静默跳过）：
+
+| seq | vector_id | target（`mapParticleToGrid` 键） |
+| ---: | :--- | :--- |
+| 1 | TV-BOUND-01 | ix |
+| 2 | TV-BOUND-01 | domain_valid |
+| 3 | TV-BOUND-02 | ix |
+| 4 | TV-BOUND-02 | domain_valid |
+| 5 | TV-BOUND-03 | ix |
+| 6 | TV-BOUND-03 | domain_valid |
+| 7 | TV-BOUND-04 | ix |
+| 8 | TV-BOUND-04 | domain_valid |
+| 9 | TV-BOUND-05 | ix |
+| 10 | TV-BOUND-05 | domain_valid |
+| 11 | TV-BOUND-06 | domain_valid |
+| 12 | TV-BOUND-06 | linear_index |
+| 13 | TV-BOUND-06 | ix_ieee_double_floor |
+| 14 | TV-BOUND-07 | ix |
+| 15 | TV-BOUND-07 | domain_valid |
+| 16 | TV-BOUND-07 | linear_index |
+| 17 | TV-BOUND-08 | iy |
+| 18 | TV-BOUND-08 | domain_valid |
+| 19 | TV-BOUND-08 | linear_index |
+| 20 | TV-BOUND-09 | iz |
+| 21 | TV-BOUND-09 | domain_valid |
+| 22 | TV-BOUND-09 | linear_index |
+| 23 | TV-BOUND-10 | ix |
+| 24 | TV-BOUND-10 | domain_valid |
+| 25 | TV-BOUND-11 | ix |
+| 26 | TV-BOUND-11 | domain_valid |
+
+（上表由脚本直接从 DOC-04 `t05_static_assertion_checklist` 前 26 项提取生成，包自检脚本会逐行重算比对。注意 seq 13 的 `ix_ieee_double_floor` 是 `mapParticleToGrid` 返回对象上的既有诊断字段（denseGrid.js L128），且冻结 JSON 的 `TV-BOUND-06.expected` 确实包含该键；这 26 项的每个 `target` 在对应向量冻结/新基线 `expected` 中均真实存在，因此 `assertFullAttributeEntry` 的“exp 缺键即配置报错”规则不会误触发。若未来重制基线误删其中某个键，测试会在配置校验阶段立即失败而非静默少断言。）
+
+- `B_FLOAT32_NO_SNAP`（60、61）：60 为 `mapParticleToGrid(...tvInput("TV-BOUND-04").p).ix` 与批准 JSON 中对应 `expected.ix`（源码当前断言为 `98`，G5 改读 `tvExpected("TV-BOUND-04").ix`）比对；61 为 `TV-BOUND-05` 的 `ix`（当前为 `99`，同样改读 `expected.ix`）。
+
+---
+
+## 9. 状态与签署边界声明
+
+1. 本文件所有断言函数、序号区间、`vector_assertion_index` 结构与后验核验步骤均为**设计文档**；当前 `tests/q12/run_phase1_tests.mjs` 仍为 SHA `e25b9d42…` 的原始文件。
+2. 所有拟议测试当前状态统一为 **`NOT-RUN`**（`real_body` 测试为 `DESIGN_ONLY_NOT_RUN`）。只有 G1 正式签署（Owner + GPT 流程完成）、D-20 书面实施授权下达、且 `OD-P2F-03` 硬门满足（或 Owner 对允许先行实施的部分给出明确书面豁免——本设计不假设存在豁免）后，G5 代码编写与测试运行才可开始。
+3. `OD-07`：任何测试输出、summary、notes 中均不得新增 `verdict` 字段（`seq 86/87` 专门断言无 `verdict`）。

@@ -1,0 +1,161 @@
+{
+  "schema": "q12-t3-g2-readiness-final-package/v1",
+  "task": "Q12-P2.1-THIRD-ROUND-PROOF-DEFECT-ELIMINATION-AND-G2-READINESS-04",
+  "preparation_only": true,
+  "is_g2_implementation_authorization": false,
+  "explicit_statement": "本包仅为 G2 准入准备材料，不转化为 G2 实施授权；当前 G-P2F-PROOF=NOT PASS，禁止进入 G2 全量内核实现。",
+  "prerequisite_gates": [
+    {
+      "gate": "G-P2F-PROOF",
+      "current_status": "NOT PASS",
+      "close_condition": "14 项门禁全部 PASS 且证据支持"
+    },
+    {
+      "gate": "GPT 独立技术审查",
+      "current_status": "NOT RUN",
+      "close_condition": "GPT 对本包及其证据链完成独立审查并出具意见"
+    },
+    {
+      "gate": "Owner 签署 G1 规格锁",
+      "current_status": "BLOCKED",
+      "close_condition": "G1 DRAFT draft_only=true/approved=false/effective=false，须 Owner/GPT/D-20 三签名生效"
+    },
+    {
+      "gate": "D-20 书面实施授权",
+      "current_status": "BLOCKED",
+      "close_condition": "Owner 明确书面授权 G2 全量内核实施范围与白名单"
+    },
+    {
+      "gate": "新基线重制专项授权",
+      "current_status": "BLOCKED",
+      "close_condition": "Owner 单独授权 TV-NEAR-01 near_boundary=false 新基线重制，不得覆盖 r1.2 冻结包"
+    },
+    {
+      "gate": "OD-P2F-03 生产软件证书门槛",
+      "current_status": "BLOCKED",
+      "close_condition": "18 部件生产软件证书 PROVEN（当前 0/18），不得提前进入 G2 全量内核"
+    }
+  ],
+  "whitelist_by_phase": [
+    {
+      "phase": "G2",
+      "allowed_files": [
+        "q12/regions.js",
+        "q12/ruleVersion.js"
+      ],
+      "prohibited": [
+        "q12/denseGrid.js",
+        "q12/hash.js",
+        "tests/q12/run_phase1_tests.mjs",
+        "新基线替换"
+      ],
+      "status": "BLOCKED — 待 G-P2F-PROOF PASS + G1 签署 + D-20"
+    },
+    {
+      "phase": "G4",
+      "allowed_files": [
+        "q12/denseGrid.js"
+      ],
+      "scope": "将精确 near 掩码接入 attributeDense L391；现仅 part 1/6/7 近似诊断",
+      "status": "NOT AUTHORIZED"
+    },
+    {
+      "phase": "G5",
+      "allowed_files": [
+        "tests/q12/run_phase1_tests.mjs",
+        "新基线 JSON"
+      ],
+      "scope": "P3-B 形态②（results=43、notes.vector_assertion_index）、runner 读批准 JSON、TV-NEAR-01/02",
+      "status": "NOT AUTHORIZED"
+    }
+  ],
+  "unified_interface_contract": {
+    "authoritative_spec": "DOC-11 标准（本包 mathematical-to-software-semantic-mapping/数学到软件语义映射与接口规格报告.md）",
+    "interfaces": [
+      {
+        "signature": "partExactSdf(partId, x, y, z)",
+        "params": 5,
+        "returns": "9 字段深冻结证书对象（schema=q12-part-exact-sdf-certificate/v1，additionalProperties:false）",
+        "coord_semantics": "纯原语坐标口径不 fround；distance_sign 为内外侧向 -1/0/+1（非 sign(d)）",
+        "export_status": "NOT IMPLEMENTED（regions.js 导出数仍 34）"
+      },
+      {
+        "signature": "compareBoundaryDistanceToDelta(partId, x, y, z, delta)",
+        "params": 5,
+        "returns": "精确整数 -1|0|+1 = sign_exact(d_P(p)-δ)；near ⇔ cmp<=0",
+        "validation_order": "partId 1..18 → x,y,z 有限 number → delta 有限 number 且 >0 → 精确边界短路 cmp=-1 → 私有精确候选符号聚合",
+        "export_status": "NOT IMPLEMENTED"
+      },
+      {
+        "signature": "nearBoundaryMaskExactAt(x, y, z, rule)",
+        "params": 4,
+        "returns": "uint32 低 18 位精确 near 掩码；不查网格域",
+        "validation_order": "validateRuleVersion(rule) → Math.fround 坐标（溢出抛 E_INVALID_COORD）→ 逐部件 cmp_b<=0 置位 1<<(b-1)",
+        "export_status": "NOT IMPLEMENTED"
+      }
+    ],
+    "error_codes": [
+      "E_INVALID_PART_ID",
+      "E_INVALID_COORD",
+      "E_INVALID_GEOMETRY",
+      "E_RULE_VERSION_MISMATCH",
+      "E_GUARDED_DISABLED",
+      "E_NEAR_SDF_INVARIANT_VIOLATION(proposed_new_unfrozen)"
+    ],
+    "retired_codes": [
+      "E_SDF_UNAVAILABLE",
+      "E_SDF_PART_NOT_CERTIFIED"
+    ],
+    "doc11_performance_constraint": "禁止在 attributeDense E1 逐粒子循环内调用 partExactSdf（对象分配开销）；G4 应用零分配位掩码私有核。"
+  },
+  "r2_g2_prep_conflicts_impact_analysis": [
+    {
+      "item": "partExactSdf(partId, p) 2 参向量形式",
+      "conflict_with": "DOC-11 partExactSdf(partId,x,y,z) 5 参",
+      "disposition": "须回归 DOC-11，不擅自改冻结/已批接口"
+    },
+    {
+      "item": "nearBoundaryMaskExactAt(p, delta)",
+      "conflict_with": "DOC-11 nearBoundaryMaskExactAt(x,y,z,rule) 4 参",
+      "disposition": "须回归 DOC-11"
+    },
+    {
+      "item": "3 键返回 {distance_sign,cmp,proof_kind}",
+      "conflict_with": "DOC-11 9 字段深冻结证书对象（additionalProperties:false）",
+      "disposition": "20 变异规格已验证拒绝 3 键对象"
+    },
+    {
+      "item": "delta ∈ {δ_dec, δ_f64} 限定",
+      "conflict_with": "统一比较器合法域放宽为任意有限 binary64 delta>0",
+      "disposition": "须回归统一规格"
+    },
+    {
+      "item": "E_UNRESOLVED_FAIL_CLOSED",
+      "conflict_with": "DOC-11 无此码（仅复用 5 码 + 拟议新增 1 码）",
+      "disposition": "需 G1/Owner 裁定，不得自行加入"
+    },
+    {
+      "item": "distance_sign: signExact(min_k dist2)",
+      "conflict_with": "distance_sign 为内外侧向 -1/0/+1，非负 dist2 只能产生 0/+1",
+      "disposition": "与 2.3 已修复缺陷同源，禁止复用"
+    }
+  ],
+  "budget_d15": {
+    "status": "PENDING",
+    "content": "256MB / 2s 仍待实测与 Owner 裁定，不得自行冻结"
+  },
+  "rollback_discipline": [
+    "所有生产改动须在 Owner 授权白名单内进行，逐文件 SHA 记录前后值；",
+    "q12/hash.js 永不修改；r1.2 冻结 ZIP 与 42 向量永不覆盖；",
+    "任何新基线重制需 Owner 单独授权并保留旧文件历史；",
+    "G-P2F-PROOF 未 PASS 前不得启动 G2 全量内核、Phase 2/3/5 或 S1.6。"
+  ],
+  "evidence_sha256": {
+    "semantic_mapping_json": "fd3b13e44dee4712daba2ab5a153de84bc1caa094b78eb7615dd48c22481d16d",
+    "unified_comparator_verification": "2d0c2a472bfdf481e1cc6bfc92e98f675d5337286d19cfea5507ec4e94532ac0",
+    "144_preparation": "432417fa862050633e47b354ab6f9313fd113d7c156eea68b237a898717138c7",
+    "complex6_extra72": "be7c6361e038b9eb06db85b9e9695e5fc75047ffd25ef97e5e7bc53aea38940b",
+    "g1_draft": "839af8678e2607df6b03901416f8310293f5851b98e34495b8142b288190308c",
+    "frozen_baseline_zip": "4f06165a4b8e01afc0288687c3a0cfc756671b465f7e5d2858dae1b2bd5f4a67"
+  }
+}

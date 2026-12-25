@@ -1,0 +1,14 @@
+=== COMMAND: python -X utf8 -B -I scripts/head_symmetry_axis_drift_verify.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/HEAD-resultant-degree-proof
+=== START_UTC: 2026-12-25T08:21:14.374218+00:00
+
+WROTE C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\head-symmetry-axis-drift-verification.json
+deg_tau E_theta = 4 coeffs = ['-18972/359375', '2101809411/24414062500', '0', '2032565589/24414062500', '18972/359375']
+Traceback (most recent call last):
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts\head_symmetry_axis_drift_verify.py", line 243, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts\head_symmetry_axis_drift_verify.py", line 237, in main
+    print("tangent dot cross-check identical =", cross_relation["dot_numerator_equals_direct_E_theta_expansion_identically"])
+                                                 ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'dot_numerator_equals_direct_E_theta_expansion_identically'

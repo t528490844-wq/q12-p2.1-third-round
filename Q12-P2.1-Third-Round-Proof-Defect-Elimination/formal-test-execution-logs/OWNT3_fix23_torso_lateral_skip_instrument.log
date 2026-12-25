@@ -1,0 +1,25 @@
+=== COMMAND: python -X utf8 -u -B -I scripts/torso_lateral_skip_instrument.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/TORSO-proof-closure
+=== START_UTC: 2026-12-25T15:35:36.311230+00:00
+
+seg 1 case sample_round2 status OK cand 2 n_iso None silent False exc None
+seg 2 case sample_round2 status None cand None n_iso None silent None exc TypeError: main.<locals>.iso_wrap() got an unexpected keyword argument 'max_depth'
+seg 3 case sample_round2 status OK cand 0 n_iso None silent False exc None
+seg 4 case sample_round2 status OK cand 0 n_iso None silent False exc None
+seg 5 case sample_round2 status None cand None n_iso None silent None exc TypeError: main.<locals>.iso_wrap() got an unexpected keyword argument 'max_depth'
+seg 1 case near_knot_018 status OK cand 0 n_iso None silent False exc None
+seg 2 case near_knot_018 status None cand None n_iso None silent None exc TypeError: main.<locals>.iso_wrap() got an unexpected keyword argument 'max_depth'
+seg 3 case near_knot_018 status OK cand 1 n_iso None silent False exc None
+seg 4 case near_knot_018 status OK cand 0 n_iso None silent False exc None
+seg 5 case near_knot_018 status None cand None n_iso None silent None exc TypeError: main.<locals>.iso_wrap() got an unexpected keyword argument 'max_depth'
+seg 1 case caustic_probe_1 status OK cand 0 n_iso None silent False exc None
+seg 2 case caustic_probe_1 status None cand None n_iso None silent None exc TypeError: main.<locals>.iso_wrap() got an unexpected keyword argument 'max_depth'
+seg 3 case caustic_probe_1 status OK cand 2 n_iso None silent False exc None
+seg 4 case caustic_probe_1 status OK cand 0 n_iso None silent False exc None
+seg 5 case caustic_probe_1 status None cand None n_iso None silent None exc TypeError: main.<locals>.iso_wrap() got an unexpected keyword argument 'max_depth'
+seg 1 case caustic_probe_2 status OK cand 0 n_iso None silent False exc None
+seg 2 case caustic_probe_2 status None cand None n_iso None silent None exc TypeError: main.<locals>.iso_wrap() got an unexpected keyword argument 'max_depth'
+seg 3 case caustic_probe_2 status OK cand 2 n_iso None silent False exc None
+seg 4 case caustic_probe_2 status OK cand 0 n_iso None silent False exc None
+seg 5 case caustic_probe_2 status None cand None n_iso None silent None exc TypeError: main.<locals>.iso_wrap() got an unexpected keyword argument 'max_depth'
+WROTE C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\data\torso-lateral-skip-instrument.json silent_drop_count = 0

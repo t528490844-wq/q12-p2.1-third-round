@@ -1,0 +1,11 @@
+=== COMMAND: C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe -X utf8 -u -B head_modular_3prime_check.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/HEAD-resultant-degree-proof/scripts
+=== START_UTC: 2026-12-25T07:31:04.093928+00:00
+
+sample_general I degR_mod= 128 same3= True
+sample_general II degR_mod= 32 same3= True
+dz_zero_degree_drop I degR_mod= 112 same3= True
+dz_zero_degree_drop II degR_mod= 28 same3= True
+axis_px_dz_zero I degR_mod= 112 same3= True
+axis_px_dz_zero II degR_mod= 28 same3= True
+DONE modular True

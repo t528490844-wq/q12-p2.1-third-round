@@ -1,0 +1,47 @@
+{
+  "schema": "q12-t3-head-lagrange36-erratum/v1",
+  "target_file": "head-lagrange36-corrected-verification.json",
+  "target_bytes": 15250,
+  "target_sha256": "52fe703ee36d3c81293b71a1127ba6e36d6bb4380ce828f38f8c4615ba870faf",
+  "policy": "原文件与原脚本保留原字节不覆盖；本勘误声明其部分字段失效并给出替代正确产物。",
+  "valid_and_retained_claims": [
+    "J_piece_I 系数 [612/625, 96/625, -144/625, -128/625]、G_piece_I 8 次及首项 -16384/390625 正确",
+    "上游 L_up 与修正 L_corr 的 λ·dG 系数差 2 倍缺陷定位正确",
+    "Piece I deg_v R_corr <= 1·8 + 4·7 = 36、Piece II deg_v R_corr <= 1·2 + 4·1 = 6 的 Sylvester 次数上界正确，且测试点实测 deg R=36 / 6",
+    "R_corr 的结式插值、根计数（开区间各 1 根）、λ 线性恢复恒等式 K = c·R（c=1）与曲面约束整除验证正确（因为根多项式与 λ 恢复公式本身不依赖 d² 计算）"
+  ],
+  "defect_description": "生成脚本 head_lagrange36_corrected.py 第 358–359 行计算 d2_iv = interval_sq(xp_iv) + interval_sq(ydiff_iv) + interval_sq(zp_iv)，其中 xp_iv 为边界点局部坐标 x' 而非 (x' - pu)，zp_iv 未减查询偏移 pv，导致算成了局部原点到 q' 的距离平方（例：upstream 查询 II 根算得约 0.016553，而正确 (xp-pu)²+(zp-pv)²+yd² 为 0.04885888…）。",
+  "affected_and_invalid_fields": [
+    "all_core_checks_ok（因包含下述失效字段而整体不可再引用）",
+    "at_upstream_test_params_pu_3_17_pv_neg5_23_pyoff_4_19.corrected_L_corr.candidates_interior_algebraic[*].d2_interval_exact / d2_interval_float 等全部距离平方字段",
+    "at_upstream_test_params_pu_3_17_pv_neg5_23_pyoff_4_19.corrected_L_corr.candidate_d2_intervals_pairwise_disjoint_tie_excluded",
+    "at_upstream_test_params_pu_3_17_pv_neg5_23_pyoff_4_19.corrected_L_corr.unique_global_min_among_interior_stationary_proved",
+    "at_upstream_test_params_pu_3_17_pv_neg5_23_pyoff_4_19.corrected_L_corr.best_interior_candidate_index",
+    "round3_test_params_pu_3_17_pv_neg5_19_pyoff_2_23.piece_I.*（同名字段）与 .piece_II.*（同名字段）"
+  ],
+  "additional_semantic_caveat": "即使 d² 公式正确，unique_global_min_among_interior_stationary_proved 也只在该 piece 内部驻点集合内比较（对单根样本平凡为 true），从未把接缝圆 v=1/4 与两极点 v=±1 的候选纳入全局比较，不能解释为全边界全局最小。",
+  "corrective_verification": {
+    "script": "scripts/head_full_boundary_exact_verify.py",
+    "output": "head-full-boundary-exact-verification.json",
+    "schema": "q12-t3-head-full-boundary-exact/v2",
+    "summary": {
+      "round3_pu_3_17_pv_neg5_19_pyoff_2_23": "全局唯一最小在内部 II 根，d²≈0.041582464633812495（精确区间宽 ~1.22e-31），接缝圆最小候选 d²≈0.04160271607443276，极点与 I 根均更大；各恢复点截面残差区间含 0 且宽 <6e-24，独立表面网格最小 d² 差 6.76e-8。",
+      "upstream_pu_3_17_pv_neg5_23_pyoff_4_19": "全局唯一最小在内部 II 根，d²≈0.04885888197453829（精确区间宽 ~5.85e-32），接缝圆最小候选 d²≈0.05657533066424748；独立表面网格差 1.08e-8。"
+    },
+    "note": "接缝圆半轴平方须为 a²=rx²G(1/4)=rx²·15/16, b²=rz²·15/16；v1 曾漏乘 G(1/4) 使 round3 接缝候选误算为 0.04007 并误判接缝胜出，该 v1 版本已原样归档于 history_superseded/，仅历史追溯。",
+    "sha256": "3d55d07b751b72430e9ba21af24d0aaa4e6c256c1d495ddc48afd8a157efd9a0",
+    "bytes": 10380
+  },
+  "target_script_line_numbers": {
+    "script": "scripts/head_lagrange36_corrected.py",
+    "d2_bug_lines": [
+      358,
+      359
+    ],
+    "boolean_fields_lines": [
+      382,
+      384,
+      395
+    ]
+  }
+}

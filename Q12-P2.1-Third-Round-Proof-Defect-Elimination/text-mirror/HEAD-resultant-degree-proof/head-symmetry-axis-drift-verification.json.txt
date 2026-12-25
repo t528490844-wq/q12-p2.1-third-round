@@ -1,0 +1,172 @@
+{
+  "schema": "q12-t3-head-symmetry-axis-drift/v2",
+  "supersedes": "history_superseded/superseded_crossproduct_form__head-symmetry-axis-drift-verification.json",
+  "source_constants": {
+    "file": "q12/ruleVersion.js L110 / regions.js L155-163",
+    "rx": "49/400",
+    "rz": "31/250",
+    "ry": "7/50",
+    "rx_lt_rz_proved": true,
+    "rz_minus_rx": "3/2000",
+    "A_equals_rx_J_s_lt_B_equals_rz_J_s_on_open_slices": "J(v) >= 4/5 > 0 and s(v)=sqrt(1-v²) > 0 for v in (-1,1) => A < B"
+  },
+  "v0_constants": {
+    "J0": "612/625",
+    "A0_semi_x": "7497/62500",
+    "B0_semi_z": "9486/78125",
+    "A_lt_B_proved": true
+  },
+  "D-H-SYM-1_root_cause": {
+    "R2_lines": "02-HEAD L64, L65 (asserts a>b because rx>rz)",
+    "truth": "rx=49/400 < rz=31/250, so on every open slice A = rx·J·s < rz·J·s = B",
+    "is_proof_counterexample": true
+  },
+  "R2_L64_axis_counterexample": {
+    "R2_line": 64,
+    "query_point": "fixed slice v=0, query on symmetry axis (px=c_x, pz=c_z); slice term in R2 is b(jy)²",
+    "slice_true_min_d2": {
+      "exact": "56205009/3906250000",
+      "float": 0.014388482304
+    },
+    "slice_R2_value_d2": {
+      "exact": "89984196/6103515625",
+      "float": 0.01474301067264
+    },
+    "R2_overestimate_exact": {
+      "value": "34621911/97656250000",
+      "strictly_positive": true
+    },
+    "poles_d2_at_py_eq_cy": {
+      "exact": "49/2500",
+      "float": 0.0196
+    },
+    "corrected_slice_min_formula": "on axis (Δx=0, Δz=0), min_θ f = A(v)² = rx²·J(v)²·(1-v²) (attained at cosθ=±1 since A<B), NOT B(v)²",
+    "is_proof_counterexample": true
+  },
+  "R2_L66_yz_symmetry_counterexample": {
+    "R2_line": 66,
+    "conditions": "px = c_x (Δx=0), Δz = 1/1000, fixed slice v=0",
+    "f_u": "f(u) = A² + (B²−A²)u² − 2BΔz u + Δz² on u = sinθ ∈ [−1,1]",
+    "convexity_exact_coeff": "34621911/97656250000",
+    "strictly_convex_not_concave": true,
+    "u_star_exact": {
+      "value": "77500/226287",
+      "float": 0.34248542779744306,
+      "in_open_minus1_1": true
+    },
+    "f_at_u_star_exact": "331570942619/23109375000000",
+    "f_at_1_R2_value_exact": "5664519169/390625000000",
+    "f_1_minus_f_star_exact": {
+      "value": "22137571369/144433593750000",
+      "float": 0.00015327162327150777,
+      "strictly_positive": true
+    },
+    "exact_completing_square_identity_verified": "f(u) - f(u*) = (B²−A²)(u−u*)² (checked at 5 rational points + symbolic quadratic identity)",
+    "corrected_slice_min_formula": "min_{u∈[-1,1]} f(u) = f(u_c) with u_c = max(-1, min(1, B·Δz/(B²−A²))) (equivalently A² − (B²Δz²)/(B²−A²) + Δz² when |u*|≤1)",
+    "is_proof_counterexample": true
+  },
+  "R2_L67_xy_symmetry_defect": {
+    "R2_line": 67,
+    "f_u": "f_xy(u) = (A²−B²)u² − 2AΔx u + B² + Δx² on u = cosθ ∈ [−1,1]",
+    "u2_coeff_exact": "-34621911/97656250000",
+    "strictly_concave_not_convex": true,
+    "r2_switch_rhs_(A²-B²)/A_exact": "-226287/76562500",
+    "r2_switch_rhs_negative": true,
+    "honest_classification": "推理/凸性/阈值证明错误，但 else 分支公式 (a−ax)² 数值上偶然等于真实最小值；不将其列为新的数值错误见证，列为证明推理缺陷。",
+    "test_rows": [
+      {
+        "dx": "0",
+        "vertex_u_maximizer": "0",
+        "vertex_is_in_open_interval": true,
+        "r2_switch_rhs_(A²-B²)/A": "-226287/76562500",
+        "r2_branch_predicate_true": false,
+        "r2_L67_formula_value": "56205009/3906250000",
+        "true_min_value": "56205009/3906250000",
+        "values_coincide_accidentally": true
+      },
+      {
+        "dx": "1/1000",
+        "vertex_u_maximizer": "-153125/452574",
+        "vertex_is_in_open_interval": true,
+        "r2_switch_rhs_(A²-B²)/A": "-226287/76562500",
+        "r2_branch_predicate_true": false,
+        "r2_L67_formula_value": "221087161/15625000000",
+        "true_min_value": "221087161/15625000000",
+        "values_coincide_accidentally": true
+      },
+      {
+        "dx": "1/50",
+        "vertex_u_maximizer": "-1531250/226287",
+        "vertex_is_in_open_interval": false,
+        "r2_switch_rhs_(A²-B²)/A": "-226287/76562500",
+        "r2_branch_predicate_true": false,
+        "r2_L67_formula_value": "39025009/3906250000",
+        "true_min_value": "39025009/3906250000",
+        "values_coincide_accidentally": true
+      },
+      {
+        "dx": "3/10",
+        "vertex_u_maximizer": "-7656250/75429",
+        "vertex_is_in_open_interval": false,
+        "r2_switch_rhs_(A²-B²)/A": "-226287/76562500",
+        "r2_branch_predicate_true": false,
+        "r2_L67_formula_value": "126630009/3906250000",
+        "true_min_value": "126630009/3906250000",
+        "values_coincide_accidentally": true
+      }
+    ],
+    "corrected_slice_min_formula": "min_{u∈[-1,1]} f_xy(u) = (A − |Δx|)² = (A − ax)² (attained at cosθ = sign(Δx))",
+    "is_proof_counterexample": true,
+    "is_numeric_value_counterexample": false
+  },
+  "R2_L49_L51_deg_tau_E_theta_defect": {
+    "R2_lines": [
+      48,
+      49,
+      51
+    ],
+    "R2_claim": "E_θ(θ) = 2a sinθ(Δx − a cosθ) − 2b cosθ(Δz − b sinθ)，代入 Weierstrass 并乘 (1+τ²)² 后为二次多项式，deg_τ E_θ ≤ 2",
+    "exact_closed_form_coeffs_ascending_tau": {
+      "c0": "-2*b*Δz",
+      "c1": "4*a*(Δx-a) + 4*b²",
+      "c2": "0 (identically zero)",
+      "c3": "4*a*(Δx+a) - 4*b²",
+      "c4": "2*b*Δz"
+    },
+    "test_point": {
+      "A": "7497/62500",
+      "B": "9486/78125",
+      "dx": "3/17",
+      "dz": "5/23"
+    },
+    "exact_coeffs_at_test_point": [
+      "-18972/359375",
+      "2101809411/24414062500",
+      "0",
+      "2032565589/24414062500",
+      "18972/359375"
+    ],
+    "direct_expansion_equals_closed_form": true,
+    "symbolic_expansion_deg_tau_E_theta_at_generic_test_point": 4,
+    "deg_when_dz_eq_0": 3,
+    "deg_3_coeff_when_dz_eq_0": "4a(Δx+a) − 4b² (generically nonzero; only vanishes on measure-zero algebraic subset)",
+    "r2_claimed_upper_bound": 2,
+    "r2_bound_false": true,
+    "cross_product_consistency_check": {
+      "method": "independent gradient-tangent identity E_theta = dF/dθ = 2(q-p)·q_θ, times (1+τ²)²",
+      "dot_numerator_degree_after_factor2": 4,
+      "2_times_tangent_dot_equals_direct_E_theta_expansion_identically": true,
+      "coeffs_ascending": [
+        "-18972/359375",
+        "2101809411/24414062500",
+        "0",
+        "2032565589/24414062500",
+        "18972/359375"
+      ]
+    },
+    "impact_on_R2_H2_chain": "R2 L55 deg R ≤ 2·(deg_τ E_y) + … 既有省略号跳跃，又建立在错误的 deg_τ E_θ≤2 上；即使改用 deg_τ E_θ=4 也不能自动保住 R2 的 36（须重算，且 s=√(1−jy²) 仍在 E_y 中）。本包独立 (λ,v) 拉格朗日轨道（deg_v R ≤ 36 / ≤6）不依赖 R2 τ 链，故 T3 的 deg R ≤ 36 结论不受影响且已被独立证明。",
+    "is_proof_counterexample": true
+  },
+  "auxiliary_grid_crosscheck_passed_not_a_proof": true,
+  "all_ok": true
+}

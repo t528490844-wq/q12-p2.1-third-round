@@ -1,0 +1,346 @@
+{
+ "schema": "q12-t3-head-full-boundary-exact/v2",
+ "supersedes": "history_superseded/superseded_seam_no_G_factor__head-full-boundary-exact-verification.json",
+ "correction_note": "v1 接缝圆漏乘 G(1/4)=15/16；v2 修正 a2=rx²G_seam, b2=rz²G_seam，加入所有恢复点的截面隐式方程残差区间断言，并附独立表面网格数值交叉核验。",
+ "queries": [
+  {
+   "query": "round3_pu_3_17_pv_neg5_19_pyoff_2_23",
+   "pu": "3/17",
+   "pv": "-5/19",
+   "py_off": "2/23",
+   "exception_branch": {
+    "v0_from_P0_zero": "100/161",
+    "dG_piece_I_at_v0": "-1659544122034398252416/1095320376210437890625",
+    "dG_piece_II_at_v0": "-200/161",
+    "exception_set_I_empty_exact": true,
+    "exception_set_II_empty_exact": true,
+    "meaning": "dG(v0)!=0 时 P1=-dG 的零点不满足 L_corr=0（除非 λ 无穷），故形式结式在该处的额外根全为 Sylvester 首项消失伪根。"
+   },
+   "piece_I": {
+    "deg_R": 36,
+    "open_interior_root_count_sturm": 1,
+    "isolated_count": 1
+   },
+   "piece_II": {
+    "deg_R": 6,
+    "open_interior_root_count_sturm": 1,
+    "isolated_count": 1
+   },
+   "seam_circle": {
+    "J_at_seam": "1",
+    "G_seam": "15/16",
+    "a2_semi_axis_sq": "7203/512000",
+    "b2_semi_axis_sq": "2883/200000",
+    "a2_float": 0.014068359375,
+    "b2_float": 0.014415,
+    "C_seam_coeffs_asc": [
+     "270743063682811621671/1093968855040000000000000000",
+     "1994187104464298373/68373053440000000000000",
+     "3751819755769599/17093263360000000000",
+     "-364587/6400000",
+     "-1"
+    ],
+    "deg_C_seam": 4,
+    "C_seam_at_minus_a2": "4416080067/83886080000000000000",
+    "C_seam_at_minus_b2": "56757531627/473169920000000000000",
+    "real_root_count_sturm": 2,
+    "recovered_nonpole_candidate_count": 2
+   },
+   "boundary_candidates_summary": [
+    {
+     "name": "interior_I",
+     "d2_lo_float": 0.1995169626677741,
+     "d2_hi_float": 0.1995169626677741,
+     "d2_width_float": 3.1536858269614095e-31,
+     "d2_exact_rational": null,
+     "meta": {
+      "v_iv_float": [
+       -0.07123562581733074,
+       -0.07123562581733074
+      ],
+      "qx_iv_float": [
+       -0.0648539916286688,
+       -0.0648539916286688
+      ],
+      "qz_iv_float": [
+       0.1000005831178469,
+       0.1000005831178469
+      ],
+      "surface_residual_width_float": 5.651962955470151e-30,
+      "surface_residual_contains_zero": true
+     }
+    },
+    {
+     "name": "interior_II",
+     "d2_lo_float": 0.041582464633812495,
+     "d2_hi_float": 0.041582464633812495,
+     "d2_width_float": 1.2206262031765215e-31,
+     "d2_exact_rational": null,
+     "meta": {
+      "v_iv_float": [
+       0.2705506924340502,
+       0.2705506924340502
+      ],
+      "qx_iv_float": [
+       0.06554362442802825,
+       0.06554362442802825
+      ],
+      "qz_iv_float": [
+       -0.09924058815887331,
+       -0.09924058815887331
+      ],
+      "surface_residual_width_float": 4.806222127694156e-30,
+      "surface_residual_contains_zero": true
+     }
+    },
+    {
+     "name": "seam_circle_v_quarter",
+     "d2_lo_float": 0.19320267212794606,
+     "d2_hi_float": 0.19320267212794606,
+     "d2_width_float": 2.8488504143339328e-25,
+     "d2_exact_rational": null,
+     "meta": {
+      "lambda_iv_float": [
+       -0.05220992655521638,
+       -0.05220992655521638
+      ],
+      "qx_iv_float": [
+       -0.0650904469310713,
+       -0.0650904469310713
+      ],
+      "qz_iv_float": [
+       0.10036852557682821,
+       0.10036852557682821
+      ],
+      "surface_residual_width_float": 5.115497070491891e-24,
+      "surface_residual_contains_zero": true
+     }
+    },
+    {
+     "name": "seam_circle_v_quarter",
+     "d2_lo_float": 0.04160271607443276,
+     "d2_hi_float": 0.04160271607443276,
+     "d2_width_float": 1.287272278683584e-25,
+     "d2_exact_rational": null,
+     "meta": {
+      "lambda_iv_float": [
+       0.02359139559795717,
+       0.02359139559795717
+      ],
+      "qx_iv_float": [
+       0.06592320253263768,
+       0.06592320253263768
+      ],
+      "qz_iv_float": [
+       -0.0998100712511521,
+       -0.0998100712511521
+      ],
+      "surface_residual_width_float": 5.1154996585719626e-24,
+      "surface_residual_contains_zero": true
+     }
+    },
+    {
+     "name": "pole_v_minus1",
+     "d2_lo_float": 0.15190320883436198,
+     "d2_hi_float": 0.15190320883436198,
+     "d2_width_float": 0.0,
+     "d2_exact_rational": "20958860809/137975102500",
+     "meta": {
+      "d2_exact": "20958860809/137975102500"
+     }
+    },
+    {
+     "name": "pole_v_plus1",
+     "d2_lo_float": 0.10320755666044894,
+     "d2_hi_float": 0.10320755666044894,
+     "d2_width_float": 0.0,
+     "d2_exact_rational": "14240073209/137975102500",
+     "meta": {
+      "d2_exact": "14240073209/137975102500"
+     }
+    }
+   ],
+   "unique_global_minimizer_name": "interior_II",
+   "unique_global_min_proved_exact_intervals": true,
+   "independent_surface_grid_crosscheck_auxiliary_only": {
+    "grid_best_d2_float": 0.04158253221905982,
+    "grid_best_v_float": 0.270625,
+    "grid_best_theta_float": 5.300347633542818,
+    "note": "仅作数值交叉核验，不充当全域证明；若全局最小候选 d² 区间显著偏离 grid_best_d²（超出局部细化网格误差量级）则报警。",
+    "abs_diff_between_exact_min_and_grid_min": 6.75852473222549e-08,
+    "consistent_within_1e_minus4": true
+   },
+   "elapsed_s": 1.17
+  },
+  {
+   "query": "upstream_pu_3_17_pv_neg5_23_pyoff_4_19",
+   "pu": "3/17",
+   "pv": "-5/23",
+   "py_off": "4/19",
+   "exception_branch": {
+    "v0_from_P0_zero": "200/133",
+    "dG_piece_I_at_v0": "-10166275354182625792/287555395918467578125",
+    "dG_piece_II_at_v0": "-400/133",
+    "exception_set_I_empty_exact": true,
+    "exception_set_II_empty_exact": true,
+    "meaning": "dG(v0)!=0 时 P1=-dG 的零点不满足 L_corr=0（除非 λ 无穷），故形式结式在该处的额外根全为 Sylvester 首项消失伪根。"
+   },
+   "piece_I": {
+    "deg_R": 36,
+    "open_interior_root_count_sturm": 1,
+    "isolated_count": 1
+   },
+   "piece_II": {
+    "deg_R": 6,
+    "open_interior_root_count_sturm": 1,
+    "isolated_count": 1
+   },
+   "seam_circle": {
+    "J_at_seam": "1",
+    "G_seam": "15/16",
+    "a2_semi_axis_sq": "7203/512000",
+    "b2_semi_axis_sq": "2883/200000",
+    "a2_float": 0.014068359375,
+    "b2_float": 0.014415,
+    "C_seam_coeffs_asc": [
+     "296152941474397861119/1603073474560000000000000000",
+     "2028496519108736397/100192092160000000000000",
+     "-2443168611850089/25048023040000000000",
+     "-364587/6400000",
+     "-1"
+    ],
+    "deg_C_seam": 4,
+    "C_seam_at_minus_a2": "4416080067/83886080000000000000",
+    "C_seam_at_minus_b2": "56757531627/693370880000000000000",
+    "real_root_count_sturm": 2,
+    "recovered_nonpole_candidate_count": 2
+   },
+   "boundary_candidates_summary": [
+    {
+     "name": "interior_I",
+     "d2_lo_float": 0.21996654527826837,
+     "d2_hi_float": 0.21996654527826837,
+     "d2_width_float": 1.515437162070597e-31,
+     "d2_exact_rational": null,
+     "meta": {
+      "v_iv_float": [
+       -0.7494273672654501,
+       -0.7494273672654501
+      ],
+      "qx_iv_float": [
+       -0.041505494376114144,
+       -0.041505494376114144
+      ],
+      "qz_iv_float": [
+       0.05269516495439898,
+       0.05269516495439898
+      ],
+      "surface_residual_width_float": 2.4255908501355725e-30,
+      "surface_residual_contains_zero": true
+     }
+    },
+    {
+     "name": "interior_II",
+     "d2_lo_float": 0.04885888197453829,
+     "d2_hi_float": 0.04885888197453829,
+     "d2_width_float": 5.845914393212631e-32,
+     "d2_exact_rational": null,
+     "meta": {
+      "v_iv_float": [
+       0.6128072328056482,
+       0.6128072328056482
+      ],
+      "qx_iv_float": [
+       0.060873887717321426,
+       0.060873887717321426
+      ],
+      "qz_iv_float": [
+       -0.076189718388104,
+       -0.076189718388104
+      ],
+      "surface_residual_width_float": 2.0514733267543092e-30,
+      "surface_residual_contains_zero": true
+     }
+    },
+    {
+     "name": "seam_circle_v_quarter",
+     "d2_lo_float": 0.19040398560966196,
+     "d2_hi_float": 0.19040398560966196,
+     "d2_width_float": 2.9507441824992453e-25,
+     "d2_exact_rational": null,
+     "meta": {
+      "lambda_iv_float": [
+       -0.04773734016571874,
+       -0.04773734016571874
+      ],
+      "qx_iv_float": [
+       -0.07373705993191625,
+       -0.07373705993191625
+      ],
+      "qz_iv_float": [
+       0.09404188411106214,
+       0.09404188411106214
+      ],
+      "surface_residual_width_float": 5.7948822902361895e-24,
+      "surface_residual_contains_zero": true
+     }
+    },
+    {
+     "name": "seam_circle_v_quarter",
+     "d2_lo_float": 0.05657533066424748,
+     "d2_hi_float": 0.05657533066424748,
+     "d2_width_float": 1.1854757330309613e-25,
+     "d2_exact_rational": null,
+     "meta": {
+      "lambda_iv_float": [
+       0.019178698247098686,
+       0.019178698247098686
+      ],
+      "qx_iv_float": [
+       0.07467282316019429,
+       0.07467282316019429
+      ],
+      "qz_iv_float": [
+       -0.0932822468405828,
+       -0.0932822468405828
+      ],
+      "surface_residual_width_float": 5.794884957244969e-24,
+      "surface_residual_contains_zero": true
+     }
+    },
+    {
+     "name": "pole_v_minus1",
+     "d2_lo_float": 0.2012695457791017,
+     "d2_hi_float": 0.2012695457791017,
+     "d2_width_float": 0.0,
+     "d2_exact_rational": "27770186209/137975102500",
+     "meta": {
+      "d2_exact": "27770186209/137975102500"
+     }
+    },
+    {
+     "name": "pole_v_plus1",
+     "d2_lo_float": 0.08337480893699645,
+     "d2_hi_float": 0.08337480893699645,
+     "d2_width_float": 0.0,
+     "d2_exact_rational": "11503647809/137975102500",
+     "meta": {
+      "d2_exact": "11503647809/137975102500"
+     }
+    }
+   ],
+   "unique_global_minimizer_name": "interior_II",
+   "unique_global_min_proved_exact_intervals": true,
+   "independent_surface_grid_crosscheck_auxiliary_only": {
+    "grid_best_d2_float": 0.04885889273838227,
+    "grid_best_v_float": 0.612875,
+    "grid_best_theta_float": 5.393067388662478,
+    "note": "仅作数值交叉核验，不充当全域证明；若全局最小候选 d² 区间显著偏离 grid_best_d²（超出局部细化网格误差量级）则报警。",
+    "abs_diff_between_exact_min_and_grid_min": 1.0763843982797283e-08,
+    "consistent_within_1e_minus4": true
+   },
+   "elapsed_s": 1.147
+  }
+ ],
+ "all_ok": true
+}

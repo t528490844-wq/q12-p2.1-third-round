@@ -1,0 +1,16 @@
+=== COMMAND: python -X utf8 -u -B -I scripts/torso_lateral_skip_instrument.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/TORSO-proof-closure
+=== START_UTC: 2026-12-25T15:41:41.773918+00:00
+
+seg 1 sample_round2 status OK cand 2 n_iv None n_pt_root None skip_cont 0 OK_masked False
+seg 2 sample_round2 status OK cand 1 n_iv 1 n_pt_root 0 skip_cont 0 OK_masked False
+seg 3 sample_round2 status OK cand 0 n_iv None n_pt_root None skip_cont 0 OK_masked False
+seg 4 sample_round2 status OK cand 0 n_iv None n_pt_root None skip_cont 0 OK_masked False
+seg 5 sample_round2 status OK cand 1 n_iv 1 n_pt_root 0 skip_cont 0 OK_masked False
+seg 2 near_knot_018 status OK cand 1 n_iv 1 n_pt_root 0 skip_cont 0 OK_masked False
+seg 5 near_knot_018 status OK cand 1 n_iv 1 n_pt_root 0 skip_cont 0 OK_masked False
+seg 2 frac_cand_probe status OK cand 1 n_iv 1 n_pt_root 0 skip_cont 0 OK_masked False
+seg 5 frac_cand_probe status OK cand 1 n_iv 1 n_pt_root 0 skip_cont 0 OK_masked False
+seg 2 inner_near status OK cand 0 n_iv 0 n_pt_root 0 skip_cont 0 OK_masked False
+seg 5 inner_near status OK cand 1 n_iv 1 n_pt_root 0 skip_cont 0 OK_masked False
+WROTE C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\data\torso-lateral-skip-instrument-v2.json status_OK_masked = 0

@@ -1,0 +1,157 @@
+{
+  "source_file": "q12/regions.js",
+  "source_lines": "torsoR L41-56, torsoTop L58-60, torsoRho L63-69, torsoSolidDiagnostic L71-76, torsoShellContains L78-82, torsoInnerContains L84-88",
+  "source_sha256": "655421d7960ae5afc32559d4a121eeb3ed0bd84b2be0ad91a3ad3dca2970b1d2",
+  "model": "R-DEC exact decimal rational interpretation (PEM-1 analytic closure)",
+  "correction_history": [
+    "2026-12-25: corrected segment 2 coef from mistaken 0.030 to exact (0.224-0.170)=0.054 (fraction 27/500); R coefficients of polynomial segments 1/3/4 were already correct and unchanged; filled exact endpoint values and joint C1 non-C2 notes."
+  ],
+  "joint_continuity_and_c1": {
+    "y=0.34": {
+      "R_value": "28/125 (0.224)",
+      "R_prime_left": "0",
+      "R_prime_right": "0 (s=1 analytic)"
+    },
+    "y=0.18": {
+      "R_value": "17/100 (0.170)",
+      "R_prime_left": "0",
+      "R_prime_right": "0 (s~t^2 so s^0.9~t^1.8 derivative 0)"
+    },
+    "y=0.02": {
+      "R_value": "7/50 (0.140)",
+      "R_prime_left": "0",
+      "R_prime_right": "0"
+    },
+    "y=-0.12": {
+      "R_value": "79/500 (0.158)",
+      "R_prime_left": "0",
+      "R_prime_right": "0 (t=1 analytic)"
+    }
+  },
+  "R_global_range_bounds": "R(y) in [17/200, 28/125] = [0.085, 0.224] (strictly positive everywhere; polynomial segments monotone or interior critical points only, endpoints and critical values verified)",
+  "torsoTop": {
+    "formula": "0.5 - 0.075 * smoothstep(0.035, 0.260, abs(x)) = 1/2 - 3/40 * smoothstep(7/200, 13/50, |x|)",
+    "middle_branch_coeffs_in_u_asc": [
+      "600199/1215000",
+      "728/2025",
+      "-472/81",
+      "3200/243"
+    ],
+    "value_at_0.035": "1/2",
+    "value_at_0.26": "17/40",
+    "flat_center_region": "|x| <= 7/200 gives exact 1/2 (C-infinity at x=0)",
+    "inner_top_switch_cubic": "torsoTop(x)=47/100 <=> 10u^3-15u^2+2=0, u=(|x|-7/200)/(9/40) = (|x|-0.035)/0.225 (0.26-0.035 = 0.225 = 9/40)"
+  },
+  "segments": [
+    {
+      "segment_index_1based": 1,
+      "interval": "y in [0.34,0.50]",
+      "type": "polynomial",
+      "y_branch_low_inclusive": "17/50",
+      "y_branch_high": "1/2",
+      "base_coeff_r0": "28/125",
+      "delta_coeff_r0_to_r1": "-7/250",
+      "R_at_e0": "28/125",
+      "R_at_e1": "49/250",
+      "smoothstep_e0": "0.34",
+      "smoothstep_e1": "0.50",
+      "R_coeffs_asc": [
+        "-44331/64000",
+        "1785/256",
+        "-2205/128",
+        "875/64"
+      ],
+      "deg_R": 3,
+      "deg_R2": 6
+    },
+    {
+      "segment_index_1based": 2,
+      "interval": "y in [0.18,0.34]",
+      "type": "rational_power_aux",
+      "y_branch_low_inclusive": "9/50",
+      "y_branch_high": "17/50",
+      "base_coeff_r0": "17/100",
+      "delta_coeff_r0_to_r1": "27/500",
+      "R_at_e0": "17/100",
+      "R_at_e1": "28/125",
+      "smoothstep_e0": "0.18",
+      "smoothstep_e1": "0.34",
+      "aux_symbol": "w",
+      "aux_power_b": 10,
+      "power_exponent_num_a": 9,
+      "aux_equation": "w^10 = s(y)^9",
+      "base": "17/100",
+      "coef": "0.054",
+      "coef_fraction": "27/500",
+      "deg_auxpow_in_y": 27,
+      "deg_R2_in_aux": 2,
+      "singularity_note": "s(y)=0 at y=e0: (s(y))^alpha ~ C*(y-e0)^(2*alpha), 2*alpha<2 so R_prime(y)->0 (C1) while R_second(y) diverges to +inf; s(y)=1 end is analytic in s. C1 non-C2 confirmed."
+    },
+    {
+      "segment_index_1based": 3,
+      "interval": "y in [0.02,0.18]",
+      "type": "polynomial",
+      "y_branch_low_inclusive": "1/50",
+      "y_branch_high": "9/50",
+      "base_coeff_r0": "7/50",
+      "delta_coeff_r0_to_r1": "3/100",
+      "R_at_e0": "7/50",
+      "R_at_e1": "17/100",
+      "smoothstep_e0": "0.02",
+      "smoothstep_e1": "0.18",
+      "R_coeffs_asc": [
+        "3623/25600",
+        "-81/512",
+        "1125/256",
+        "-1875/128"
+      ],
+      "deg_R": 3,
+      "deg_R2": 6
+    },
+    {
+      "segment_index_1based": 4,
+      "interval": "y in [-0.12,0.02]",
+      "type": "polynomial",
+      "y_branch_low_inclusive": "1/50",
+      "y_branch_high": "-3/25",
+      "base_coeff_r0": "7/50",
+      "delta_coeff_r0_to_r1": "9/500",
+      "R_at_e0": "7/50",
+      "R_at_e1": "79/500",
+      "smoothstep_e0": "0.02",
+      "smoothstep_e1": "-0.12",
+      "R_coeffs_asc": [
+        "24181/171500",
+        "-162/1715",
+        "675/343",
+        "4500/343"
+      ],
+      "deg_R": 3,
+      "deg_R2": 6
+    },
+    {
+      "segment_index_1based": 5,
+      "interval": "y in [-0.30,-0.12]",
+      "type": "rational_power_aux",
+      "y_branch_low_inclusive": "-3/10",
+      "y_branch_high": "-3/25",
+      "base_coeff_r0": "17/200",
+      "delta_coeff_r0_to_r1": "73/1000",
+      "R_at_e0": "17/200",
+      "R_at_e1": "79/500",
+      "smoothstep_e0": "-0.30",
+      "smoothstep_e1": "-0.12",
+      "aux_symbol": "w",
+      "aux_power_b": 20,
+      "power_exponent_num_a": 17,
+      "aux_equation": "w^20 = s(y)^17",
+      "base": "17/200",
+      "coef": "0.073",
+      "coef_fraction": "73/1000",
+      "deg_auxpow_in_y": 51,
+      "deg_R2_in_aux": 2,
+      "singularity_note": "s(y)=0 at y=e0: (s(y))^alpha ~ C*(y-e0)^(2*alpha), 2*alpha<2 so R_prime(y)->0 (C1) while R_second(y) diverges to +inf; s(y)=1 end is analytic in s. C1 non-C2 confirmed."
+    }
+  ],
+  "all_checked": true
+}

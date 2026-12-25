@@ -1,0 +1,7 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -B C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts\head_numeric_pattern.py
+=== CWD: C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts
+=== START_UTC: 2026-12-25T06:50:04.296059+00:00
+
+I exact domain roots: 1 numeric local minima: 0 all bracketed: True
+II exact domain roots: 1 numeric local minima: 1 all bracketed: True
+    {'v': 0.2705506929, 'theta': -0.9814986451, 'd2': 0.0415824646, 'grad_inf_norm_est': 3e-10, 'pattern_iters': 36, 'd2_dv2_numeric_est': 0.0964159134, 'bracketed_by_exact_domain_root_interval': True}

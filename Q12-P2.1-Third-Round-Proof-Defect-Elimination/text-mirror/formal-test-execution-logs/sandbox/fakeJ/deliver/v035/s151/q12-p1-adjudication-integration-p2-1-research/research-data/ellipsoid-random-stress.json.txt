@@ -1,0 +1,15 @@
+{
+  "kind": "research_random_stress_ellipsoid_exact_vs_independent_fibonacci_brute_force_oracle",
+  "seed": 20261224,
+  "total_cases": 150,
+  "non_ambiguous_checked": 150,
+  "mismatches": 0,
+  "fibonacci_surface_samples_per_case": 40000,
+  "ambiguous_margin_skipped_abs_d_minus_delta": 1e-07,
+  "repeated_semi_axis_cases": 50,
+  "cases_with_feasible_singular_branch": 26,
+  "max_bisections_per_case": 14,
+  "avg_bisections_per_case": 3.867,
+  "max_exact_call_seconds_py_ref": 0.2602,
+  "note": "An earlier 4000-point secular-equation sampler oracle reported 35 mismatches due to non-uniform initial step and missing narrow sign-bracket intervals; independent 40,000-direction surface brute-force confirmed exact algorithm 0 mismatches. Recorded as Oracle design lesson. Research evidence only, not production test run."
+}

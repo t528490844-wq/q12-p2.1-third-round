@@ -1,0 +1,78 @@
+{
+  "schema": "q12-t3-head-symmetry-axis-drift/v1",
+  "source_constants": {
+    "rx": "49/400",
+    "rz": "31/250",
+    "ry": "7/50",
+    "rx_lt_rz_proved": true,
+    "rz_minus_rx": "3/2000"
+  },
+  "v0_constants": {
+    "J0": "612/625",
+    "A0_semi_x": "7497/62500",
+    "B0_semi_z": "9486/78125",
+    "A_lt_B_proved": true
+  },
+  "R2_L64_axis_counterexample": {
+    "query_point": "(c_x, c_y, c_z) = (0, 9/10, 1/100)",
+    "r2_L64_formula": "min_v ((ry*v - py_off)^2 + b(v)^2) with b = rz*J*s (wrongly treated as short semi-axis)",
+    "slice_min_true_d2_at_v0": {
+      "exact": "56205009/3906250000",
+      "float": 0.014388482304
+    },
+    "slice_min_r2_d2_at_v0": {
+      "exact": "89984196/6103515625",
+      "float": 0.01474301067264
+    },
+    "r2_overestimate_exact": {
+      "value": "34621911/97656250000",
+      "strictly_positive": true
+    },
+    "poles_d2_at_py_eq_cy": {
+      "exact": "49/2500",
+      "float": 0.0196
+    },
+    "true_axis_global_min_candidate_at_v0_lower_bound_note": "全局最小必 <= 截面最小 a²，且 a² < ry² 与接缝/其他候选比较；R2 用 b² 替代 a² 使侧曲面距离平方被系统性高估。",
+    "is_proof_counterexample": true
+  },
+  "R2_L66_yz_symmetry_counterexample": {
+    "conditions": "px = c_x (Δx=0), Δz = 1/1000, fixed slice v=0 (J(0)=612/625)",
+    "f_u": "f(u) = A² + (B²-A²)u² - 2 B Δz u + Δz² on u=sinθ ∈ [-1,1]",
+    "convexity": "B²-A² = 34621911/97656250000 > 0（严格凸，R2 L66 误写 b²-a²<0 严格凹）",
+    "u_star_exact": {
+      "value": "77500/226287",
+      "float": 0.34248542779744306,
+      "in_open_minus1_1": true
+    },
+    "f_at_u_star_exact": "331570942619/23109375000000",
+    "f_at_1_r2_formula_exact": "5664519169/390625000000",
+    "f_1_minus_f_star_exact": {
+      "value": "22137571369/144433593750000",
+      "float": 0.00015327162327150777,
+      "strictly_positive": true
+    },
+    "conclusion": "端点 u=1（R2 L66 所取极值点）处的目标值严格大于内点 u* 处的目标值，直接证伪 L66 min_θ f = (b-az)²。",
+    "is_proof_counterexample": true
+  },
+  "R2_L67_xy_symmetry_defect": {
+    "f_u_coeff_u2_sign": "-34621911/97656250000",
+    "strictly_concave_not_convex": true,
+    "switch_rhs_(A²-B²)/A": "-226287/76562500",
+    "switch_rhs_negative_for_all_slices_with_s_gt_0": true,
+    "consequence": "对非负 ax=|Δx|，R2 的 `ax ≤ (A²−B²)/A`（内点分支）永远不成立；其括号内公式分母 A²−B² 为负。正确最小化在端点 u=±1 取得 min=(A-|Δx|)²。"
+  },
+  "R2_L51_deg_tau_E_theta_bound": {
+    "symbolic_expansion_deg_tau_E_theta_at_generic_test_point": 4,
+    "E_theta_coeffs_ascending_tau_test": [
+      "-11377/850000",
+      "-49/460",
+      "1519/25000",
+      "-49/460",
+      "63023/850000"
+    ],
+    "r2_claimed_upper_bound": 2,
+    "r2_bound_false": true,
+    "note": "本脚本采用显式 Lagrange 截面笛卡尔坐标 (x',z') 消元轨道（deg_λ C=4, deg_λ L_corr=1 -> Sylvester deg_v R<=36/6），不依赖 R2 的 τ 图卡展开；但 R2 H-2 自身的 τ 推导链存在此额外次数算术错误。"
+  },
+  "all_ok": true
+}

@@ -1,0 +1,32 @@
+{
+  "records": [
+    {
+      "original": "data/torso-pseudo-root-residual-check.json",
+      "archived": "superseded_bad_b_iv_eval__torso-pseudo-root-residual-check.json",
+      "bytes": 5133,
+      "sha256": "293f39bd2b8b12a6a2d5568743ef0be90efe2278d36779a1ce9f78fe1768c4d7",
+      "reason": "由含 Horner 末步未乘 t 缺陷的 b_iv_eval 生成（算的是 E1/t），E1_residual_nonzero_proved_exact_interval=true 及伪根结论全部作废，仅历史追溯。"
+    },
+    {
+      "original": "data/torso-pseudo-root-branch-origin.json",
+      "archived": "superseded_bad_b_iv_eval__torso-pseudo-root-branch-origin.json",
+      "bytes": 5200,
+      "sha256": "0f64c41a74e206d1c9240d74ed1d6df8c440759b4cf9b394f15b0aa176c8e5f7",
+      "reason": "同样使用有缺陷 b_iv_eval 生成的三分支结果，结论作废，仅历史追溯。"
+    },
+    {
+      "original": "scripts/torso_pseudo_root_residual_verify.py",
+      "archived": "superseded_bad_b_iv_eval__torso_pseudo_root_residual_verify.py",
+      "bytes": 11052,
+      "sha256": "db06d9f1af35bdf8d51e3f047f729b92a5e5cb00375a7a7f52ffa9907a81360c",
+      "reason": "含 b_iv_eval Horner `if k>0` 漏乘末次 t 的脚本版本，已被修正版替换，仅历史追溯。"
+    },
+    {
+      "original": "scripts/torso_pseudo_root_branch_origin_verify.py",
+      "archived": "superseded_bad_b_iv_eval__torso_pseudo_root_branch_origin_verify.py",
+      "bytes": 9488,
+      "sha256": "c8dc61758409f852f97450df1f86a29346b131798e73ee6c5ea18ead35c1d496",
+      "reason": "含同一缺陷 b_iv_eval 的脚本版本，已被修正版替换，仅历史追溯。"
+    }
+  ]
+}

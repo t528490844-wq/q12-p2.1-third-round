@@ -1,0 +1,34 @@
+{
+ "candidates_checked": [
+  {
+   "type": "algebraic_interior_root_piece_I",
+   "v": -0.9361934708974317,
+   "min_d2_on_cross_section": 0.12708518070937344
+  },
+  {
+   "type": "algebraic_interior_root_piece_II",
+   "v": 0.2705506924340502,
+   "min_d2_on_cross_section": 0.04158246463381248
+  },
+  {
+   "type": "seam_v=1/4",
+   "v": 0.25,
+   "min_d2_on_cross_section": 0.04160271607443275
+  },
+  {
+   "type": "pole_jy=-1",
+   "v": -1.0,
+   "min_d2_on_cross_section": 0.151903208834362
+  },
+  {
+   "type": "pole_jy=+1",
+   "v": 1.0,
+   "min_d2_on_cross_section": 0.10320755666044892
+  }
+ ],
+ "global_min_from_algebraic_candidates": {
+  "type": "algebraic_interior_root_piece_II",
+  "v": 0.2705506924340502,
+  "min_d2_on_cross_section": 0.04158246463381248
+ }
+}

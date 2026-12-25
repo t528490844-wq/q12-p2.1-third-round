@@ -1,0 +1,8 @@
+[A] UP_verify_ellipsoid_exact: exit=1 timeout=False dur=0.2073s created=0 modified=0 unchanged_json=12
+[A] UP_verify_frusta_exact: exit=0 timeout=False dur=20.831s created=0 modified=1 unchanged_json=11
+[A] UP_verify_complex_algebra_and_comparator: exit=0 timeout=False dur=0.2427s created=0 modified=1 unchanged_json=11
+[A] UP_verify_hand_capsule_nonconvexity: exit=0 timeout=False dur=0.1451s created=0 modified=1 unchanged_json=11
+[A] UP_verify_head_spurious_point: exit=0 timeout=False dur=0.1379s created=0 modified=0 unchanged_json=12
+[A] UP_verify_sturm_tarski_and_budget: exit=0 timeout=False dur=4.9833s created=0 modified=0 unchanged_json=12
+[A] UP_check_math_hypot_rounding: exit=0 timeout=False dur=2.6341s created=0 modified=0 unchanged_json=12
+[A] UP_verify_node_facts: exit=1 timeout=False dur=1.5162s created=0 modified=0 unchanged_json=12

@@ -1,0 +1,9 @@
+=== COMMAND: C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe -X utf8 -u -B torso_pseudo_root_residual_verify.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/TORSO-proof-closure/scripts
+=== START_UTC: 2026-12-25T07:46:45.212524+00:00
+
+Traceback (most recent call last):
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\scripts\torso_pseudo_root_residual_verify.py", line 135, in <module>
+    ip_dec = [Decimal(int(c)) / scale_d for c in cur]
+              ~~~~~~~~~~~~~~~~^~~~~~~~~
+decimal.InvalidOperation: [<class 'decimal.DivisionUndefined'>]

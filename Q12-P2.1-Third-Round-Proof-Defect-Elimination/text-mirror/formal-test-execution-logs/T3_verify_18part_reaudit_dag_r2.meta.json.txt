@@ -1,0 +1,40 @@
+{
+ "id": "T3_verify_18part_reaudit_dag_r2",
+ "command": [
+  "python",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "-I",
+  "scripts/verify_reaudit_dag_and_matrix.py"
+ ],
+ "cwd": "C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/18-part-proof-reaudit",
+ "timeout_s": 60,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T16:08:49.428350+00:00",
+ "end_utc": "2026-12-25T16:08:49.509287+00:00",
+ "duration_s": 0.0809,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "T3_verify_18part_reaudit_dag_r2.log",
+ "log_sha256": "0b30f0f3c9d48c2ad5b2a3e3c77dd7ab8c9a9be2a4921bd18c178232f4164e86",
+ "log_bytes": 304,
+ "files_created": [],
+ "files_modified": [
+  "reaudit-dag-verification.json"
+ ],
+ "files_deleted": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {
+  "reaudit-dag-verification.json": "dfcce7f6ba614024f9069c2709ae339a7c36c94bbfffb09efe35eb708237539c"
+ },
+ "saved_artifacts": {
+  "reaudit-dag-verification.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/T3_verify_18part_reaudit_dag_r2/f000_reaudit-dag-verification.json",
+   "sha256": "dfcce7f6ba614024f9069c2709ae339a7c36c94bbfffb09efe35eb708237539c",
+   "bytes": 1776
+  }
+ }
+}

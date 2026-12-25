@@ -1,0 +1,30 @@
+{
+ "id": "OWNT3_fix21_torso_lateral_skip_instrument",
+ "command": [
+  "python",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "-I",
+  "scripts/torso_lateral_skip_instrument.py"
+ ],
+ "cwd": "C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/TORSO-proof-closure",
+ "timeout_s": 900,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T15:34:10.783376+00:00",
+ "end_utc": "2026-12-25T15:34:10.869079+00:00",
+ "duration_s": 0.0857,
+ "exit_code": 1,
+ "timed_out": false,
+ "log_file": "OWNT3_fix21_torso_lateral_skip_instrument.log",
+ "log_sha256": "ecd6b4ab33a655102a0072325e4409bd45e9ced3931e7802e9c7bd0499996a66",
+ "log_bytes": 613,
+ "files_created": [],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {},
+ "saved_artifacts": {}
+}

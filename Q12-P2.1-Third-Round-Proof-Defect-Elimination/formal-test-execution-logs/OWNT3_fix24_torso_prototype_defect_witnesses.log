@@ -1,0 +1,6 @@
+=== COMMAND: python -X utf8 -u -B -I scripts/torso_prototype_defect_witnesses.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/TORSO-proof-closure
+=== START_UTC: 2026-12-25T15:38:51.306174+00:00
+
+WROTE C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\data\torso-prototype-defect-witnesses.json
+seam defect = True certified_pool = 0 full runs = 0 certified mismatches = 0

@@ -1,0 +1,12 @@
+=== COMMAND: python -X utf8 -B -I scripts/unified_comparator_spec_verify.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/strict-iff-comparator-unified-spec
+=== START_UTC: 2026-12-25T15:34:36.828688+00:00
+
+Traceback (most recent call last):
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\strict-iff-comparator-unified-spec\scripts\unified_comparator_spec_verify.py", line 831, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\strict-iff-comparator-unified-spec\scripts\unified_comparator_spec_verify.py", line 575, in main
+    assert cmp_v == exp_cmp, (tag, label, pt, cmp_v, exp_cmp)
+           ^^^^^^^^^^^^^^^^
+AssertionError: ('r_in', 'nextUp_radial_out', (0.011294872981077808, 0.0, 0.0), -1, 1)

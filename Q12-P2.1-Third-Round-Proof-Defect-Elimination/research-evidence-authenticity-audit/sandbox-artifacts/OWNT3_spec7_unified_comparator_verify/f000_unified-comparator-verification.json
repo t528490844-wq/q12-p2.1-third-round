@@ -1,0 +1,959 @@
+{
+  "schema": "q12-t3-unified-comparator-verification/v1",
+  "research_only": true,
+  "production_files_modified": false,
+  "schema_file_sha256": "2accc38306b81163902e7e84b7c44e86e389cbd04bdfffa0f18fce984b451899",
+  "ruleVersion_js_sha256": "8e32cc76d3146259cbb9158588113364f8c01d19439e7ff2528fb879ea6e73e4",
+  "delta_constants": {
+    "delta_f64_exact": "624037069724317/144115188075855872",
+    "delta_f64_den_pow2_exp": 57,
+    "delta_dec_exact": "4330127018922193/1000000000000000000",
+    "delta_f64_minus_delta_dec_exact": "143209886741/549755813888000000000000000000",
+    "delta_f64_minus_delta_dec_float": 2.6049726646488124e-19,
+    "r2_L9_claimed_abs_diff_approx": "1.7e-18",
+    "true_abs_diff_float": 2.6049726646488124e-19,
+    "r2_overstatement_ratio_float": 6.525980188084563,
+    "delta_dec_is_not_binary64_dyadic": true,
+    "arbitrary_positive_binary64_delta_supported": true,
+    "example_non_default_delta_2^-10_cmp_on_unit_sphere_tested_below": true
+  },
+  "checks": {
+    "node_readonly_ruleVersion_probe": {
+      "raw": {
+        "export_count": 32,
+        "default_band_float": 0.004330127018922193,
+        "default_band_hex": "0.011bc779ef0d4e8",
+        "valid_default": {
+          "threw": false,
+          "id": "q12-r12-580b327dce6321feb979bef2"
+        },
+        "band_zero": {
+          "threw": true,
+          "code": "E_RULE_VERSION_MISMATCH"
+        },
+        "band_neg": {
+          "threw": true,
+          "code": "E_RULE_VERSION_MISMATCH"
+        },
+        "band_nan": {
+          "threw": true,
+          "code": "E_RULE_VERSION_MISMATCH"
+        },
+        "guarded_true": {
+          "threw": true,
+          "code": "E_GUARDED_DISABLED"
+        },
+        "fround_1e300": null,
+        "fround_1_23456789": 1.2345678806304932,
+        "fround_max_float64": 3.4028234663852886e+38,
+        "isfinite_fround_1e300": false,
+        "rule_fields_len": 14,
+        "ruleVersion_sha256": "8e32cc76d3146259cbb9158588113364f8c01d19439e7ff2528fb879ea6e73e4"
+      },
+      "assertions_ok": true,
+      "guarded_true_code": "E_GUARDED_DISABLED"
+    },
+    "delta_semantics": {
+      "delta_f64_exact": "624037069724317/144115188075855872",
+      "delta_f64_den_pow2_exp": 57,
+      "delta_dec_exact": "4330127018922193/1000000000000000000",
+      "delta_f64_minus_delta_dec_exact": "143209886741/549755813888000000000000000000",
+      "delta_f64_minus_delta_dec_float": 2.6049726646488124e-19,
+      "r2_L9_claimed_abs_diff_approx": "1.7e-18",
+      "true_abs_diff_float": 2.6049726646488124e-19,
+      "r2_overstatement_ratio_float": 6.525980188084563,
+      "delta_dec_is_not_binary64_dyadic": true,
+      "arbitrary_positive_binary64_delta_supported": true,
+      "example_non_default_delta_2^-10_cmp_on_unit_sphere_tested_below": true
+    },
+    "coordinate_regime_separation": {
+      "primitive_compare_x_1e300_result_cmp": 1,
+      "primitive_accepts_finite_1e300_without_fround": true,
+      "e3_near_mask_x_1e300_error": "E_INVALID_COORD",
+      "fround_py_matches_node_sample": true,
+      "rule_validation_precedes_coord_check_in_E3": true,
+      "high_14_bits_mask_invariant": true
+    },
+    "doc08_36_point_exact_tie_family": {
+      "count": 36,
+      "all_cmp_exact": true,
+      "records": [
+        {
+          "kind": "r_in",
+          "case": "tie",
+          "coord": [
+            0.011294872981077807,
+            0.0,
+            0.0
+          ],
+          "coord_hex": [
+            "0x1.721c43087958cp-7",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": 0,
+          "actual_cmp": 0
+        },
+        {
+          "kind": "r_in",
+          "case": "nextUp_radial_outward",
+          "coord": [
+            0.011294872981077808,
+            0.0,
+            0.0
+          ],
+          "coord_hex": [
+            "0x1.721c43087958dp-7",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": -1,
+          "actual_cmp": -1
+        },
+        {
+          "kind": "r_in",
+          "case": "nextDown_radial_inward",
+          "coord": [
+            0.011294872981077805,
+            0.0,
+            0.0
+          ],
+          "coord_hex": [
+            "0x1.721c43087958bp-7",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": 1,
+          "actual_cmp": 1
+        },
+        {
+          "kind": "r_in",
+          "case": "tie",
+          "coord": [
+            -0.011294872981077807,
+            0.0,
+            0.0
+          ],
+          "coord_hex": [
+            "-0x1.721c43087958cp-7",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": 0,
+          "actual_cmp": 0
+        },
+        {
+          "kind": "r_in",
+          "case": "nextUp_radial_outward",
+          "coord": [
+            -0.011294872981077808,
+            0.0,
+            0.0
+          ],
+          "coord_hex": [
+            "-0x1.721c43087958dp-7",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": -1,
+          "actual_cmp": -1
+        },
+        {
+          "kind": "r_in",
+          "case": "nextDown_radial_inward",
+          "coord": [
+            -0.011294872981077805,
+            0.0,
+            0.0
+          ],
+          "coord_hex": [
+            "-0x1.721c43087958bp-7",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": 1,
+          "actual_cmp": 1
+        },
+        {
+          "kind": "r_in",
+          "case": "tie",
+          "coord": [
+            0.0,
+            0.011294872981077807,
+            0.0
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x1.721c43087958cp-7",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": 0,
+          "actual_cmp": 0
+        },
+        {
+          "kind": "r_in",
+          "case": "nextUp_radial_outward",
+          "coord": [
+            0.0,
+            0.011294872981077808,
+            0.0
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x1.721c43087958dp-7",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": -1,
+          "actual_cmp": -1
+        },
+        {
+          "kind": "r_in",
+          "case": "nextDown_radial_inward",
+          "coord": [
+            0.0,
+            0.011294872981077805,
+            0.0
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x1.721c43087958bp-7",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": 1,
+          "actual_cmp": 1
+        },
+        {
+          "kind": "r_in",
+          "case": "tie",
+          "coord": [
+            0.0,
+            -0.011294872981077807,
+            0.0
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "-0x1.721c43087958cp-7",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": 0,
+          "actual_cmp": 0
+        },
+        {
+          "kind": "r_in",
+          "case": "nextUp_radial_outward",
+          "coord": [
+            0.0,
+            -0.011294872981077808,
+            0.0
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "-0x1.721c43087958dp-7",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": -1,
+          "actual_cmp": -1
+        },
+        {
+          "kind": "r_in",
+          "case": "nextDown_radial_inward",
+          "coord": [
+            0.0,
+            -0.011294872981077805,
+            0.0
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "-0x1.721c43087958bp-7",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": 1,
+          "actual_cmp": 1
+        },
+        {
+          "kind": "r_in",
+          "case": "tie",
+          "coord": [
+            0.0,
+            0.0,
+            0.011294872981077807
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.721c43087958cp-7"
+          ],
+          "expected_cmp": 0,
+          "actual_cmp": 0
+        },
+        {
+          "kind": "r_in",
+          "case": "nextUp_radial_outward",
+          "coord": [
+            0.0,
+            0.0,
+            0.011294872981077808
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.721c43087958dp-7"
+          ],
+          "expected_cmp": -1,
+          "actual_cmp": -1
+        },
+        {
+          "kind": "r_in",
+          "case": "nextDown_radial_inward",
+          "coord": [
+            0.0,
+            0.0,
+            0.011294872981077805
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.721c43087958bp-7"
+          ],
+          "expected_cmp": 1,
+          "actual_cmp": 1
+        },
+        {
+          "kind": "r_in",
+          "case": "tie",
+          "coord": [
+            0.0,
+            0.0,
+            -0.011294872981077807
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "-0x1.721c43087958cp-7"
+          ],
+          "expected_cmp": 0,
+          "actual_cmp": 0
+        },
+        {
+          "kind": "r_in",
+          "case": "nextUp_radial_outward",
+          "coord": [
+            0.0,
+            0.0,
+            -0.011294872981077808
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "-0x1.721c43087958dp-7"
+          ],
+          "expected_cmp": -1,
+          "actual_cmp": -1
+        },
+        {
+          "kind": "r_in",
+          "case": "nextDown_radial_inward",
+          "coord": [
+            0.0,
+            0.0,
+            -0.011294872981077805
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "-0x1.721c43087958bp-7"
+          ],
+          "expected_cmp": 1,
+          "actual_cmp": 1
+        },
+        {
+          "kind": "r_out",
+          "case": "tie",
+          "coord": [
+            0.019955127018922193,
+            0.0,
+            0.0
+          ],
+          "coord_hex": [
+            "0x1.46f1de7bc353ap-6",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": 0,
+          "actual_cmp": 0
+        },
+        {
+          "kind": "r_out",
+          "case": "nextUp_radial_outward",
+          "coord": [
+            0.019955127018922197,
+            0.0,
+            0.0
+          ],
+          "coord_hex": [
+            "0x1.46f1de7bc353bp-6",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": 1,
+          "actual_cmp": 1
+        },
+        {
+          "kind": "r_out",
+          "case": "nextDown_radial_inward",
+          "coord": [
+            0.01995512701892219,
+            0.0,
+            0.0
+          ],
+          "coord_hex": [
+            "0x1.46f1de7bc3539p-6",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": -1,
+          "actual_cmp": -1
+        },
+        {
+          "kind": "r_out",
+          "case": "tie",
+          "coord": [
+            -0.019955127018922193,
+            0.0,
+            0.0
+          ],
+          "coord_hex": [
+            "-0x1.46f1de7bc353ap-6",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": 0,
+          "actual_cmp": 0
+        },
+        {
+          "kind": "r_out",
+          "case": "nextUp_radial_outward",
+          "coord": [
+            -0.019955127018922197,
+            0.0,
+            0.0
+          ],
+          "coord_hex": [
+            "-0x1.46f1de7bc353bp-6",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": 1,
+          "actual_cmp": 1
+        },
+        {
+          "kind": "r_out",
+          "case": "nextDown_radial_inward",
+          "coord": [
+            -0.01995512701892219,
+            0.0,
+            0.0
+          ],
+          "coord_hex": [
+            "-0x1.46f1de7bc3539p-6",
+            "0x0.0p+0",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": -1,
+          "actual_cmp": -1
+        },
+        {
+          "kind": "r_out",
+          "case": "tie",
+          "coord": [
+            0.0,
+            0.019955127018922193,
+            0.0
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x1.46f1de7bc353ap-6",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": 0,
+          "actual_cmp": 0
+        },
+        {
+          "kind": "r_out",
+          "case": "nextUp_radial_outward",
+          "coord": [
+            0.0,
+            0.019955127018922197,
+            0.0
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x1.46f1de7bc353bp-6",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": 1,
+          "actual_cmp": 1
+        },
+        {
+          "kind": "r_out",
+          "case": "nextDown_radial_inward",
+          "coord": [
+            0.0,
+            0.01995512701892219,
+            0.0
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x1.46f1de7bc3539p-6",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": -1,
+          "actual_cmp": -1
+        },
+        {
+          "kind": "r_out",
+          "case": "tie",
+          "coord": [
+            0.0,
+            -0.019955127018922193,
+            0.0
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "-0x1.46f1de7bc353ap-6",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": 0,
+          "actual_cmp": 0
+        },
+        {
+          "kind": "r_out",
+          "case": "nextUp_radial_outward",
+          "coord": [
+            0.0,
+            -0.019955127018922197,
+            0.0
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "-0x1.46f1de7bc353bp-6",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": 1,
+          "actual_cmp": 1
+        },
+        {
+          "kind": "r_out",
+          "case": "nextDown_radial_inward",
+          "coord": [
+            0.0,
+            -0.01995512701892219,
+            0.0
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "-0x1.46f1de7bc3539p-6",
+            "0x0.0p+0"
+          ],
+          "expected_cmp": -1,
+          "actual_cmp": -1
+        },
+        {
+          "kind": "r_out",
+          "case": "tie",
+          "coord": [
+            0.0,
+            0.0,
+            0.019955127018922193
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.46f1de7bc353ap-6"
+          ],
+          "expected_cmp": 0,
+          "actual_cmp": 0
+        },
+        {
+          "kind": "r_out",
+          "case": "nextUp_radial_outward",
+          "coord": [
+            0.0,
+            0.0,
+            0.019955127018922197
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.46f1de7bc353bp-6"
+          ],
+          "expected_cmp": 1,
+          "actual_cmp": 1
+        },
+        {
+          "kind": "r_out",
+          "case": "nextDown_radial_inward",
+          "coord": [
+            0.0,
+            0.0,
+            0.01995512701892219
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "0x1.46f1de7bc3539p-6"
+          ],
+          "expected_cmp": -1,
+          "actual_cmp": -1
+        },
+        {
+          "kind": "r_out",
+          "case": "tie",
+          "coord": [
+            0.0,
+            0.0,
+            -0.019955127018922193
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "-0x1.46f1de7bc353ap-6"
+          ],
+          "expected_cmp": 0,
+          "actual_cmp": 0
+        },
+        {
+          "kind": "r_out",
+          "case": "nextUp_radial_outward",
+          "coord": [
+            0.0,
+            0.0,
+            -0.019955127018922197
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "-0x1.46f1de7bc353bp-6"
+          ],
+          "expected_cmp": 1,
+          "actual_cmp": 1
+        },
+        {
+          "kind": "r_out",
+          "case": "nextDown_radial_inward",
+          "coord": [
+            0.0,
+            0.0,
+            -0.01995512701892219
+          ],
+          "coord_hex": [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "-0x1.46f1de7bc3539p-6"
+          ],
+          "expected_cmp": -1,
+          "actual_cmp": -1
+        }
+      ]
+    },
+    "R_CMP_ROUND_01": {
+      "d_exact_plus_exact": "5112111675181604865/1180591620717411303424",
+      "d_exact_plus_minus_delta": "2^70",
+      "fl_of_d_plus_hex": "0x1.1bc779ef0d4e8p-8",
+      "fl_equals_delta_f64": true,
+      "naive_fl_le_delta_near": true,
+      "true_d_le_delta_near": false,
+      "misjudgment_reproduced": true,
+      "d_exact_minus_fl_equals_delta": true,
+      "note": "证明先转 binary64 距离再比较必然丢失 2^-70 差值；生产比较必须在精确 d² 或代数域直接比较 d_k² 与 δ²。"
+    },
+    "distance_sign_vs_cmp_orthogonality": {
+      "reachable_7_pairs_witnesses": {
+        "-1,-1": {
+          "name": "interior_same_point_large_delta_cmp_minus1",
+          "point": [
+            0.01556396484375,
+            0.0,
+            0.0
+          ],
+          "delta_float": 0.000244140625
+        },
+        "-1,0": {
+          "name": "interior_exact_tie_r_minus_delta_f64",
+          "point": [
+            0.011294872981077807,
+            0.0,
+            0.0
+          ],
+          "delta_float": 0.004330127018922193
+        },
+        "-1,1": {
+          "name": "interior_near_small_delta_cmp_plus1",
+          "point": [
+            0.01556396484375,
+            0.0,
+            0.0
+          ],
+          "delta_float": 1.52587890625e-05
+        },
+        "0,-1": {
+          "name": "offaxis_pythagorean_boundary_R5_64",
+          "point": [
+            0.046875,
+            0.0625,
+            0.0
+          ],
+          "delta_float": 0.004330127018922193
+        },
+        "1,-1": {
+          "name": "exterior_close_cmp_minus1",
+          "point": [
+            0.01568603515625,
+            0.0,
+            0.0
+          ],
+          "delta_float": 0.00390625
+        },
+        "1,0": {
+          "name": "exterior_dyadic_tie_2^-12",
+          "point": [
+            0.015869140625,
+            0.0,
+            0.0
+          ],
+          "delta_float": 0.000244140625
+        },
+        "1,1": {
+          "name": "far_exterior",
+          "point": [
+            0.046875,
+            0.0,
+            0.0
+          ],
+          "delta_float": 0.004330127018922193
+        }
+      },
+      "unreachable_pairs": {
+        "(0,0)": "p∈∂Ω ⇒ d_P=0 and δ>0 ⇒ d_P-δ = -δ < 0 ⇒ cmp=-1 (disproves DOC-07 L193 cmp=0 confusion)",
+        "(0,+1)": "same reason, cmp=+1 impossible on boundary when δ>0"
+      },
+      "boundary_cmp_always_minus1_for_positive_delta": true
+    },
+    "candidate_sign_aggregation_exhaustive_363": {
+      "vectors_tested": 363,
+      "all_pass": true
+    },
+    "squared_distance_monotonicity_500_dyadic_pairs": {
+      "checked": 500,
+      "all_ok": true
+    },
+    "T_TIE_1_mod5_non_dyadic_lemma": {
+      "fractions_with_5_dividing_den_checked": 228,
+      "c_plus_minus_delta_f64_all_non_dyadic": true
+    },
+    "schema_validation_and_negative_mutations": {
+      "positive_rational_certs_accepted": 9,
+      "positive_algebraic_sq_cert_accepted": true,
+      "negative_mutants_count": 20,
+      "all_negative_mutants_rejected": true,
+      "negative_mutant_details": [
+        {
+          "mutation": "missing_schema",
+          "accepted": false,
+          "reject_reason": "schema: missing required schema"
+        },
+        {
+          "mutation": "extra_proof_kind_field",
+          "accepted": false,
+          "reject_reason": "schema: additionalProperties violation"
+        },
+        {
+          "mutation": "wrong_schema_const",
+          "accepted": false,
+          "reject_reason": "schema: prop schema: const mismatch"
+        },
+        {
+          "mutation": "part_id_zero",
+          "accepted": false,
+          "reject_reason": "schema: prop part_id: minimum"
+        },
+        {
+          "mutation": "part_id_bool",
+          "accepted": false,
+          "reject_reason": "schema: prop part_id: type mismatch expected ['integer']"
+        },
+        {
+          "mutation": "part_id_19",
+          "accepted": false,
+          "reject_reason": "schema: prop part_id: maximum"
+        },
+        {
+          "mutation": "input_coord_len2",
+          "accepted": false,
+          "reject_reason": "schema: prop input_coord: minItems"
+        },
+        {
+          "mutation": "geometry_model_wrong",
+          "accepted": false,
+          "reject_reason": "schema: prop geometry_model: const mismatch"
+        },
+        {
+          "mutation": "near_sdf_rule_empty",
+          "accepted": false,
+          "reject_reason": "schema: prop near_sdf_rule: minLength"
+        },
+        {
+          "mutation": "distance_sign_minus2",
+          "accepted": false,
+          "reject_reason": "schema: prop distance_sign: enum mismatch"
+        },
+        {
+          "mutation": "distance_sign_vs_inside_mismatch",
+          "accepted": false,
+          "reject_reason": "invariant inside_or_on === (distance_sign <= 0)"
+        },
+        {
+          "mutation": "inside_or_on_non_bool",
+          "accepted": false,
+          "reject_reason": "schema: prop inside_or_on: type mismatch expected ['boolean']"
+        },
+        {
+          "mutation": "rational_not_reduced",
+          "accepted": false,
+          "reject_reason": "fraction not reduced"
+        },
+        {
+          "mutation": "rational_negative_n",
+          "accepted": false,
+          "reject_reason": "schema: prop boundary_distance_sq: oneOf matched 0 branches (need exactly 1)"
+        },
+        {
+          "mutation": "rational_d_zero",
+          "accepted": false,
+          "reject_reason": "schema: prop boundary_distance_sq: oneOf matched 0 branches (need exactly 1)"
+        },
+        {
+          "mutation": "rational_leading_zero_string",
+          "accepted": false,
+          "reject_reason": "schema: prop boundary_distance_sq: oneOf matched 0 branches (need exactly 1)"
+        },
+        {
+          "mutation": "alg_leading_coeff_zero",
+          "accepted": false,
+          "reject_reason": "polynomial leading coefficient zero"
+        },
+        {
+          "mutation": "alg_interval_lo_eq_hi",
+          "accepted": false,
+          "reject_reason": "interval must have lo < hi"
+        },
+        {
+          "mutation": "alg_interval_two_roots",
+          "accepted": false,
+          "reject_reason": "interval must isolate exactly 1 root, got 2"
+        },
+        {
+          "mutation": "alg_interval_endpoint_is_root",
+          "accepted": false,
+          "reject_reason": "interval must isolate exactly 1 root, got 0"
+        }
+      ],
+      "r2_G2_3key_object_accepted_by_DOC11_schema": false,
+      "r2_G2_3key_reject_reason": "schema: missing required schema",
+      "note": "本校验器为自包含 Python 精确子集+DOC-11 算术不变量校验（环境无 jsonschema 包，未声称运行官方 jsonschema 库）；未修改任何冻结 Schema 文件。"
+    },
+    "input_validation_and_error_precedence": {
+      "cases_passed": 14,
+      "records": [
+        {
+          "label": "partId_0",
+          "expected_code": "E_INVALID_PART_ID",
+          "actual_code": "E_INVALID_PART_ID",
+          "ok": true
+        },
+        {
+          "label": "partId_19_float",
+          "expected_code": "E_INVALID_PART_ID",
+          "actual_code": "E_INVALID_PART_ID",
+          "ok": true
+        },
+        {
+          "label": "partId_bool_True",
+          "expected_code": "E_INVALID_PART_ID",
+          "actual_code": "E_INVALID_PART_ID",
+          "ok": true
+        },
+        {
+          "label": "precedence_partId_before_NaN_coord_before_bad_delta",
+          "expected_code": "E_INVALID_PART_ID",
+          "actual_code": "E_INVALID_PART_ID",
+          "ok": true
+        },
+        {
+          "label": "precedence_coord_before_delta",
+          "expected_code": "E_INVALID_COORD",
+          "actual_code": "E_INVALID_COORD",
+          "ok": true
+        },
+        {
+          "label": "x_NaN",
+          "expected_code": "E_INVALID_COORD",
+          "actual_code": "E_INVALID_COORD",
+          "ok": true
+        },
+        {
+          "label": "y_posInf",
+          "expected_code": "E_INVALID_COORD",
+          "actual_code": "E_INVALID_COORD",
+          "ok": true
+        },
+        {
+          "label": "z_negInf",
+          "expected_code": "E_INVALID_COORD",
+          "actual_code": "E_INVALID_COORD",
+          "ok": true
+        },
+        {
+          "label": "delta_zero",
+          "expected_code": "E_INVALID_GEOMETRY",
+          "actual_code": "E_INVALID_GEOMETRY",
+          "ok": true
+        },
+        {
+          "label": "delta_neg_zero",
+          "expected_code": "E_INVALID_GEOMETRY",
+          "actual_code": "E_INVALID_GEOMETRY",
+          "ok": true
+        },
+        {
+          "label": "delta_negative",
+          "expected_code": "E_INVALID_GEOMETRY",
+          "actual_code": "E_INVALID_GEOMETRY",
+          "ok": true
+        },
+        {
+          "label": "delta_NaN",
+          "expected_code": "E_INVALID_GEOMETRY",
+          "actual_code": "E_INVALID_GEOMETRY",
+          "ok": true
+        },
+        {
+          "label": "delta_Inf",
+          "expected_code": "E_INVALID_GEOMETRY",
+          "actual_code": "E_INVALID_GEOMETRY",
+          "ok": true
+        },
+        {
+          "label": "E3_invalid_rule_before_NaN_coord",
+          "expected_code": "E_RULE_VERSION_MISMATCH",
+          "actual_code": "E_RULE_VERSION_MISMATCH",
+          "ok": true
+        }
+      ],
+      "delta_f64_and_delta_dec_are_distinct_rationals": true,
+      "interval_between_them_width_exact": "143209886741/549755813888000000000000000000",
+      "consequence": "若真距离 d 落在 (δ_dec, δ_f64) 区间（宽度约 2.605e-19 > 0，实数稠密性保证存在无穷多这样的 d），用 δ_dec 替换 binary64 δ_f64 会把 cmp=+1 错判为 cmp=-1；故禁止以 δ_dec 替代 binary64 δ，输入必须取 δ 的精确 binary64 dyadic 值。"
+    }
+  },
+  "all_ok": true
+}

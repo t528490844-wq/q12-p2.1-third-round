@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="480" viewBox="0 0 920 480">
+  <title>CLAV 一般闭集并集边界分解与 I_0 关系示意</title>
+  <defs>
+    <style>
+      .t { font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; font-size: 15px; fill: #1e293b; }
+      .s { font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #334155; }
+      .b { font-weight: bold; }
+    </style>
+  </defs>
+  <rect width="920" height="480" fill="#ffffff"/>
+  <text x="30" y="34" class="t b">闭集 A, B 的 int(A∪B)、∂(A∪B) 与 I₀ = (∂A∩∂B) ∩ int(A∪B)</text>
+  <!-- Overlapping disks schematic (general set identity illustration, not to scale) -->
+  <circle cx="300" cy="240" r="150" fill="#3b82f6" fill-opacity="0.18" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="450" cy="240" r="150" fill="#f59e0b" fill-opacity="0.18" stroke="#b45309" stroke-width="3"/>
+  <!-- intersection boundary arcs inside union highlighted in red dashed -->
+  <path d="M 360 122 A 150 150 0 0 1 360 358" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4"/>
+  <path d="M 390 122 A 150 150 0 0 0 390 358" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4"/>
+  <!-- I0 points (boundary pieces inside int(A∪B)) -->
+  <circle cx="360" cy="122" r="5" fill="#dc2626"/>
+  <circle cx="390" cy="358" r="5" fill="#dc2626"/>
+  <text x="105" y="245" class="t b">int A</text>
+  <text x="555" y="245" class="t b">int B</text>
+  <text x="350" y="235" class="t b">A∩B</text>
+  <text x="575" y="130" class="s b">外边界（实线）：(∂A\int B) ∪ (∂B\int A) 中的外部部分</text>
+  <text x="575" y="158" class="s">红色虚线弧示例（两边界交点之间落在 int(A∪B) 内的弧）= I₀ 组成部分</text>
+  <text x="575" y="186" class="s">注意：一般公式中 I₀ ⊆ ∂A∩∂B，但 ∂A\int B 仍含 P\I₀ 与共享外边界点</text>
+  <text x="575" y="214" class="s">因此精确并集边界恒等式必须写：</text>
+  <text x="575" y="242" class="s b">∂(A∪B) = [(∂A\int B) ∪ (∂B\int A)] \ I₀</text>
+  <text x="575" y="270" class="s">且 int(A∪B) = int A ∪ int B ∪ I₀（精确三分并）</text>
+  <text x="30" y="425" class="s">CLAV 实际几何补充：左右圆台起点 a 相同、轴线方向 L_L 与 L_R 不共线，两端盖平面交线为直线 a + s·(0,4,107)；</text>
+  <text x="30" y="450" class="s">I₀ 是 ∂Ω_L∩∂Ω_R 中落在 int(Ω_L∪Ω_R) 的部分（低维交结构），不是 R2 虚构的二维开圆盘 int(D₀)。</text>
+</svg>

@@ -1,0 +1,327 @@
+{
+  "schema": "q12-t3-head-closure-summary/v1",
+  "unified_lagrange_pieceI_deg_bound": 36,
+  "unified_lagrange_pieceII_deg_bound": 6,
+  "unified_lagrange_overall_deg_bound": 36,
+  "piece_I_tight": true,
+  "piece_II_tight_bound_is_6": true,
+  "why_piece_II_below_36": "Piece II 的 J(v)=1，故 G(v)=1-v² 次数为 2（Piece I 为 8），dG/dv 次数为 1（Piece I 为 7）；通分约束 C 的 deg_v C ≤ 2（而非 ≤8），λ 线性修正方程 L_corr 的 deg_v L_corr ≤ 1（而非 ≤7），故 5×5 Sylvester 每行列式项 ≤ 1·2+4·1 = 6。36 是覆盖两段统一上界，在 Piece I 紧、在 Piece II 不采用更紧 6 时统一保留 36 亦成立。",
+  "weierstrass_track2_bounds": {
+    "piece_I": 128,
+    "piece_II": 32,
+    "formal_check_nodes": 142,
+    "all_ok": true
+  },
+  "deg_tau_E_theta_cleared_correct_bound": 4,
+  "deg_tau_E_theta_closed_form_coeffs_asc": {
+    "c0": "-2*b*Δz",
+    "c1": "4*a*(Δx-a) + 4*b²",
+    "c2": "0 (identically zero)",
+    "c3": "4*a*(Δx+a) - 4*b²",
+    "c4": "2*b*Δz"
+  },
+  "r2_E_theta_bound_2_false": true,
+  "D_H_SYM_status": "R2 §4 L64/L66/L67 因 rx<rz 颠倒 a,b 大小导致的轴线/对称面公式错误：L64 与 L66 数值公式反例成立；L67 为凸性/阈值证明错误但 else 分支数值偶然与真实最小值一致（如实分类，不夸大为数值反例）。T3 已给出修正后的精确 1D 公式与证明。",
+  "erratum_policy": "head-lagrange36-corrected-verification.json 的 all_core_checks_ok 因 L358-359 漏减 pu/pv 而失效（整体不可引用）；仅保留次数/结式/根数/λ 恢复恒等式。全局最小与 tie 排除以 head-full-boundary-exact-verification.json (v2) 为准（v1 接缝漏 G_seam 已归档 history_superseded）。",
+  "full_boundary_all_ok": true,
+  "full_boundary_queries_summary": [
+    {
+      "query": "round3_pu_3_17_pv_neg5_19_pyoff_2_23",
+      "unique_global_minimizer_name": "interior_II",
+      "unique_global_min_proved_exact_intervals": true,
+      "boundary_candidates_summary": [
+        {
+          "name": "interior_I",
+          "d2_lo_float": 0.1995169626677741,
+          "d2_hi_float": 0.1995169626677741,
+          "d2_width_float": 3.1536858269614095e-31,
+          "d2_exact_rational": null,
+          "meta": {
+            "v_iv_float": [
+              -0.07123562581733074,
+              -0.07123562581733074
+            ],
+            "qx_iv_float": [
+              -0.0648539916286688,
+              -0.0648539916286688
+            ],
+            "qz_iv_float": [
+              0.1000005831178469,
+              0.1000005831178469
+            ],
+            "surface_residual_width_float": 5.651962955470151e-30,
+            "surface_residual_contains_zero": true
+          }
+        },
+        {
+          "name": "interior_II",
+          "d2_lo_float": 0.041582464633812495,
+          "d2_hi_float": 0.041582464633812495,
+          "d2_width_float": 1.2206262031765215e-31,
+          "d2_exact_rational": null,
+          "meta": {
+            "v_iv_float": [
+              0.2705506924340502,
+              0.2705506924340502
+            ],
+            "qx_iv_float": [
+              0.06554362442802825,
+              0.06554362442802825
+            ],
+            "qz_iv_float": [
+              -0.09924058815887331,
+              -0.09924058815887331
+            ],
+            "surface_residual_width_float": 4.806222127694156e-30,
+            "surface_residual_contains_zero": true
+          }
+        },
+        {
+          "name": "seam_circle_v_quarter",
+          "d2_lo_float": 0.19320267212794606,
+          "d2_hi_float": 0.19320267212794606,
+          "d2_width_float": 2.8488504143339328e-25,
+          "d2_exact_rational": null,
+          "meta": {
+            "lambda_iv_float": [
+              -0.05220992655521638,
+              -0.05220992655521638
+            ],
+            "qx_iv_float": [
+              -0.0650904469310713,
+              -0.0650904469310713
+            ],
+            "qz_iv_float": [
+              0.10036852557682821,
+              0.10036852557682821
+            ],
+            "surface_residual_width_float": 5.115497070491891e-24,
+            "surface_residual_contains_zero": true
+          }
+        },
+        {
+          "name": "seam_circle_v_quarter",
+          "d2_lo_float": 0.04160271607443276,
+          "d2_hi_float": 0.04160271607443276,
+          "d2_width_float": 1.287272278683584e-25,
+          "d2_exact_rational": null,
+          "meta": {
+            "lambda_iv_float": [
+              0.02359139559795717,
+              0.02359139559795717
+            ],
+            "qx_iv_float": [
+              0.06592320253263768,
+              0.06592320253263768
+            ],
+            "qz_iv_float": [
+              -0.0998100712511521,
+              -0.0998100712511521
+            ],
+            "surface_residual_width_float": 5.1154996585719626e-24,
+            "surface_residual_contains_zero": true
+          }
+        },
+        {
+          "name": "pole_v_minus1",
+          "d2_lo_float": 0.15190320883436198,
+          "d2_hi_float": 0.15190320883436198,
+          "d2_width_float": 0.0,
+          "d2_exact_rational": "20958860809/137975102500",
+          "meta": {
+            "d2_exact": "20958860809/137975102500"
+          }
+        },
+        {
+          "name": "pole_v_plus1",
+          "d2_lo_float": 0.10320755666044894,
+          "d2_hi_float": 0.10320755666044894,
+          "d2_width_float": 0.0,
+          "d2_exact_rational": "14240073209/137975102500",
+          "meta": {
+            "d2_exact": "14240073209/137975102500"
+          }
+        }
+      ],
+      "exception_branch": {
+        "v0_from_P0_zero": "100/161",
+        "dG_piece_I_at_v0": "-1659544122034398252416/1095320376210437890625",
+        "dG_piece_II_at_v0": "-200/161",
+        "exception_set_I_empty_exact": true,
+        "exception_set_II_empty_exact": true,
+        "meaning": "dG(v0)!=0 时 P1=-dG 的零点不满足 L_corr=0（除非 λ 无穷），故形式结式在该处的额外根全为 Sylvester 首项消失伪根。"
+      },
+      "seam_C_seam_coeffs_asc": [
+        "270743063682811621671/1093968855040000000000000000",
+        "1994187104464298373/68373053440000000000000",
+        "3751819755769599/17093263360000000000",
+        "-364587/6400000",
+        "-1"
+      ],
+      "grid_diff": 6.75852473222549e-08
+    },
+    {
+      "query": "upstream_pu_3_17_pv_neg5_23_pyoff_4_19",
+      "unique_global_minimizer_name": "interior_II",
+      "unique_global_min_proved_exact_intervals": true,
+      "boundary_candidates_summary": [
+        {
+          "name": "interior_I",
+          "d2_lo_float": 0.21996654527826837,
+          "d2_hi_float": 0.21996654527826837,
+          "d2_width_float": 1.515437162070597e-31,
+          "d2_exact_rational": null,
+          "meta": {
+            "v_iv_float": [
+              -0.7494273672654501,
+              -0.7494273672654501
+            ],
+            "qx_iv_float": [
+              -0.041505494376114144,
+              -0.041505494376114144
+            ],
+            "qz_iv_float": [
+              0.05269516495439898,
+              0.05269516495439898
+            ],
+            "surface_residual_width_float": 2.4255908501355725e-30,
+            "surface_residual_contains_zero": true
+          }
+        },
+        {
+          "name": "interior_II",
+          "d2_lo_float": 0.04885888197453829,
+          "d2_hi_float": 0.04885888197453829,
+          "d2_width_float": 5.845914393212631e-32,
+          "d2_exact_rational": null,
+          "meta": {
+            "v_iv_float": [
+              0.6128072328056482,
+              0.6128072328056482
+            ],
+            "qx_iv_float": [
+              0.060873887717321426,
+              0.060873887717321426
+            ],
+            "qz_iv_float": [
+              -0.076189718388104,
+              -0.076189718388104
+            ],
+            "surface_residual_width_float": 2.0514733267543092e-30,
+            "surface_residual_contains_zero": true
+          }
+        },
+        {
+          "name": "seam_circle_v_quarter",
+          "d2_lo_float": 0.19040398560966196,
+          "d2_hi_float": 0.19040398560966196,
+          "d2_width_float": 2.9507441824992453e-25,
+          "d2_exact_rational": null,
+          "meta": {
+            "lambda_iv_float": [
+              -0.04773734016571874,
+              -0.04773734016571874
+            ],
+            "qx_iv_float": [
+              -0.07373705993191625,
+              -0.07373705993191625
+            ],
+            "qz_iv_float": [
+              0.09404188411106214,
+              0.09404188411106214
+            ],
+            "surface_residual_width_float": 5.7948822902361895e-24,
+            "surface_residual_contains_zero": true
+          }
+        },
+        {
+          "name": "seam_circle_v_quarter",
+          "d2_lo_float": 0.05657533066424748,
+          "d2_hi_float": 0.05657533066424748,
+          "d2_width_float": 1.1854757330309613e-25,
+          "d2_exact_rational": null,
+          "meta": {
+            "lambda_iv_float": [
+              0.019178698247098686,
+              0.019178698247098686
+            ],
+            "qx_iv_float": [
+              0.07467282316019429,
+              0.07467282316019429
+            ],
+            "qz_iv_float": [
+              -0.0932822468405828,
+              -0.0932822468405828
+            ],
+            "surface_residual_width_float": 5.794884957244969e-24,
+            "surface_residual_contains_zero": true
+          }
+        },
+        {
+          "name": "pole_v_minus1",
+          "d2_lo_float": 0.2012695457791017,
+          "d2_hi_float": 0.2012695457791017,
+          "d2_width_float": 0.0,
+          "d2_exact_rational": "27770186209/137975102500",
+          "meta": {
+            "d2_exact": "27770186209/137975102500"
+          }
+        },
+        {
+          "name": "pole_v_plus1",
+          "d2_lo_float": 0.08337480893699645,
+          "d2_hi_float": 0.08337480893699645,
+          "d2_width_float": 0.0,
+          "d2_exact_rational": "11503647809/137975102500",
+          "meta": {
+            "d2_exact": "11503647809/137975102500"
+          }
+        }
+      ],
+      "exception_branch": {
+        "v0_from_P0_zero": "200/133",
+        "dG_piece_I_at_v0": "-10166275354182625792/287555395918467578125",
+        "dG_piece_II_at_v0": "-400/133",
+        "exception_set_I_empty_exact": true,
+        "exception_set_II_empty_exact": true,
+        "meaning": "dG(v0)!=0 时 P1=-dG 的零点不满足 L_corr=0（除非 λ 无穷），故形式结式在该处的额外根全为 Sylvester 首项消失伪根。"
+      },
+      "seam_C_seam_coeffs_asc": [
+        "296152941474397861119/1603073474560000000000000000",
+        "2028496519108736397/100192092160000000000000",
+        "-2443168611850089/25048023040000000000",
+        "-364587/6400000",
+        "-1"
+      ],
+      "grid_diff": 1.0763843982797283e-08
+    }
+  ],
+  "symmetry_verification_all_ok": true,
+  "evidence_files_and_sha256": {
+    "head-symmetry-axis-drift-verification.json": {
+      "sha256": "4b643814da71b650388f913e242b7e3c4a4b85ae8551c91d2f2cc812670eb4b8",
+      "bytes": 7016
+    },
+    "head-full-boundary-exact-verification.json": {
+      "sha256": "3d55d07b751b72430e9ba21af24d0aaa4e6c256c1d495ddc48afd8a157efd9a0",
+      "bytes": 10380
+    },
+    "head-lagrange36-corrected-verification.json": {
+      "sha256": "52fe703ee36d3c81293b71a1127ba6e36d6bb4380ce828f38f8c4615ba870faf",
+      "bytes": 15250
+    },
+    "head-lagrange36-erratum.json": {
+      "sha256": "539e1e0182a50f3029ace256c2b7dac8ac502635cb55a7b2d52f8dc48bd4151a",
+      "bytes": 3807
+    },
+    "head-formal-sylvester-verification.json": {
+      "sha256": "3f0b5fadc038b3b7930a3673136f5f588ae5e26b19706b3e4b6496e327e438a6",
+      "bytes": 1508
+    },
+    "head-modular-3prime-results.json": {
+      "sha256": "7f3e6552744f5068a44a74e7d749181814d1be377b8e918f5bf2b1c5fe01c83b",
+      "bytes": 6730
+    }
+  },
+  "production_and_software_certificate_status": "数学层（R-DEC）：轨道 1/2 次数界与 L64/L66/L67 修正公式已证；全局最优一般证明框架为紧集 + LICQ/奇异/接缝/极点候选并集，本包在两个指定有理测试点以精确区间完成全局唯一最小核验。生产实现与软件证书 NOT-PROVEN / 待生产实施授权。"
+}

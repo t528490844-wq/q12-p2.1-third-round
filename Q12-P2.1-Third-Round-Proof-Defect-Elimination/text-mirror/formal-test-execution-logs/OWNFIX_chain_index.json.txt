@@ -1,0 +1,58 @@
+[
+ {
+  "id": "OWNFIX_head_exact_Q",
+  "script": "head_exact_Q.py",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_s": 351.8001,
+  "script_sha256_after": ""
+ },
+ {
+  "id": "OWNFIX_head_chartB_check",
+  "script": "head_chartB_check.py",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_s": 0.1455,
+  "script_sha256_after": ""
+ },
+ {
+  "id": "OWNFIX_head_clean_roots",
+  "script": "head_clean_roots.py",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_s": 33.4769,
+  "script_sha256_after": ""
+ },
+ {
+  "id": "OWNFIX_head_symbolic_lc_and_globalmin",
+  "script": "head_symbolic_lc_and_globalmin.py",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_s": 0.1766,
+  "script_sha256_after": ""
+ },
+ {
+  "id": "OWNFIX_head_numeric_pattern",
+  "script": "head_numeric_pattern.py",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_s": 0.3185,
+  "script_sha256_after": ""
+ },
+ {
+  "id": "OWNFIX_head_degree_bounds",
+  "script": "head_degree_bounds.py",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_s": 143.8178,
+  "script_sha256_after": ""
+ },
+ {
+  "id": "OWNFIX_head_formal_sylvester_verify",
+  "script": "head_formal_sylvester_verify.py",
+  "exit_code": 1,
+  "timed_out": false,
+  "duration_s": 2.5757,
+  "script_sha256_after": ""
+ }
+]

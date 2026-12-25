@@ -1,0 +1,90 @@
+{
+  "schema": "q12-t3-torso-phantom-seam-certified-counterexample/v1",
+  "query_part_id": 6,
+  "p_exact_dyadic": [
+    "1780246440937043/9007199254740992",
+    "3332663724254167/18014398509481984",
+    "4709345251758791/72057594037927936"
+  ],
+  "p_float": [
+    0.1976470588235294,
+    0.185,
+    0.06535529411764705
+  ],
+  "p_hex": [
+    "0x1.94c7fb2e6194cp-3",
+    "0x1.7ae147ae147aep-3",
+    "0x1.0bb1fe2db12c7p-4"
+  ],
+  "delta_exact_dyadic": "5764607523034235/288230376151711744",
+  "delta_float": 0.02,
+  "delta_hex": "0x1.47ae147ae147bp-6",
+  "true_d2_lower_bound_exact": "77732877430212078874402891647218081/159014091292629096123746450082365440000",
+  "true_d_lower_bound_sqrt_float_approx": 0.022109787383482137,
+  "delta_exact_float": 0.0004,
+  "reference_proves_true_cmp_plus1_and_near_false": true,
+  "reference_ub_d2_if_any": "352063333550785933535215149928942881604889/14654040938638331881301889054146560000000000",
+  "knot_seam_sampled_min_d2_exact": "1158773706428666575884356947810710434711755049/504601056745836846149621907378999289446400000000",
+  "sanity_lb_le_sampled_min": true,
+  "torso_near_duration_s": 274.8508,
+  "torso_near_status": "OK",
+  "torso_near_near": true,
+  "torso_near_cmp": -1,
+  "torso_near_candidate_cmps": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    -1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    -1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "seam_calls_with_cmp_le_0": [
+    {
+      "R": "28/125",
+      "c": "1",
+      "dy2": "5070602400912913102387185451009/202824096036516704239472512860160000",
+      "min_cmp_of_this_circle": -1,
+      "cmps_le_0_count": 1
+    },
+    {
+      "R": "28/125",
+      "c": "93/100",
+      "dy2": "5070602400912913102387185451009/202824096036516704239472512860160000",
+      "min_cmp_of_this_circle": -1,
+      "cmps_le_0_count": 1
+    }
+  ],
+  "all_seam_calls_count": 12,
+  "true_boundary_circle_at_y018_R017_min_cmp_via_exact_circle_cmp": 1,
+  "counterexample_confirmed": true,
+  "r2_input_sha256": {
+    "q12_exact_prototype.py": "a293935b6b914068b46531445f04203809a1d26e7e63573d58bee47111e308ba",
+    "vendor/torso_exact.py": "be47a0378910af49cb1675a0d3674bb296883cc062a05c0ded15b3b9441a9974"
+  },
+  "total_duration_s": 275.242
+}

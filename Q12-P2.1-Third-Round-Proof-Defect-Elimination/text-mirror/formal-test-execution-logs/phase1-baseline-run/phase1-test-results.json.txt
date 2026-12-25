@@ -1,0 +1,919 @@
+{
+  "schema": "q12-phase1-test-results/v1",
+  "phase": "Phase 1 — 稠密网格核心实施",
+  "run_finished_at": "2026-12-25T06:56:09.154Z",
+  "environment": {
+    "node": "v22.23.4",
+    "v8": "12.4.254.21-node.57",
+    "platform": "win32",
+    "os_release": "10.0.26300",
+    "arch": "x64",
+    "cpu_model": "AMD Ryzen 7 9700X 8-Core Processor             ",
+    "cpu_count": 16,
+    "total_memory_bytes": 16011063296,
+    "git_head": "e0171d8d45b189ed1034cab2a69570ecee786b44",
+    "git_describe": "v0.35.8-5-ge0171d8",
+    "git_tracked_diff_stat": ""
+  },
+  "rule_version": {
+    "enc": "R3-01",
+    "h_u": 0.005,
+    "origin_u": [
+      -0.5,
+      -0.4,
+      -0.3
+    ],
+    "dims": [
+      200,
+      300,
+      120
+    ],
+    "occupancy_rule": "O-3",
+    "boundary_rule_mode": "strict_float32_actual_half_open",
+    "boundary_guard_enabled": false,
+    "eps_boundary": null,
+    "eps_pos": null,
+    "near_boundary_mode": 0,
+    "near_boundary_band_u": 0.004330127018922193,
+    "region_versions": {
+      "part_regions": "r1.9-02-candidate-RP-source-constants",
+      "torso_n1": "r1.5-T-OPEN-04-N1",
+      "pelvis_ellipsoid": "r1.5-T-OPEN-04-full-solid-q<=1",
+      "head_jaw": "r1.9-E_HEAD-jaw-0.80-0.20",
+      "hand_solid_union": "r1.5-T-OPEN-08-solid-only-no-glow"
+    },
+    "form_constants_sha256": "82da3b384f38223768c7d45358ae6523c77a776358521de291b1f7fa80c990d8",
+    "metric_registry_version": "q12-metrics-r1.9-M01-M37-registry-ref-only",
+    "id": "q12-r12-580b327dce6321feb979bef2"
+  },
+  "form_constants_sha256": "82da3b384f38223768c7d45358ae6523c77a776358521de291b1f7fa80c990d8",
+  "baseline_verification": {
+    "zip_path": "deliver\\v035\\s151\\q12-phase0-baseline-lock\\baseline\\Q12-Engineering-Readiness-r1.2-Evaluated-Integrity.zip",
+    "zip_bytes": 331145,
+    "zip_sha256": "4f06165a4b8e01afc0288687c3a0cfc756671b465f7e5d2858dae1b2bd5f4a67",
+    "expected_zip_sha256": "4f06165a4b8e01afc0288687c3a0cfc756671b465f7e5d2858dae1b2bd5f4a67",
+    "members_checked": 37,
+    "members_matching_manifest": 37,
+    "all_ok": true,
+    "checked_at": "2026-12-25T06:56:00.946Z"
+  },
+  "sha256_implementation_cross_check": {
+    "js_sha256_vs_node_crypto_grid_match": true,
+    "grid_semantic_sha256": "e4fdef41754491c3f56f5aa38076d1f18d4a4b8bfc80597445f158e31e2ddf62",
+    "node_crypto_sha256": "e4fdef41754491c3f56f5aa38076d1f18d4a4b8bfc80597445f158e31e2ddf62",
+    "abc_match": true,
+    "empty_match": true
+  },
+  "phase1_acceptance": {
+    "required_vectors": [
+      "TV-GRID-01",
+      "TV-GRID-02",
+      "TV-GRID-03",
+      "TV-GRID-04",
+      "TV-GRID-05",
+      "TV-GRID-06",
+      "TV-GRID-07",
+      "TV-GRID-08",
+      "TV-BOUND-01",
+      "TV-BOUND-02",
+      "TV-BOUND-03",
+      "TV-BOUND-04",
+      "TV-BOUND-05",
+      "TV-BOUND-06",
+      "TV-BOUND-07",
+      "TV-BOUND-08",
+      "TV-BOUND-09",
+      "TV-BOUND-10",
+      "TV-BOUND-11",
+      "TV-PELVIS-01",
+      "TV-PELVIS-02",
+      "TV-PELVIS-03",
+      "TV-PELVIS-04",
+      "TV-PELVIS-05",
+      "TV-CLAV-01",
+      "TV-SUB-01",
+      "TV-SUB-02",
+      "TV-DEG-01",
+      "TV-DEG-02",
+      "TV-DEG-03",
+      "TV-DEG-04",
+      "TV-DEG-05",
+      "TV-DEG-06"
+    ],
+    "required_vector_count": 33,
+    "required_vectors_passed": 33,
+    "required_vector_assertions_total": 240,
+    "required_vector_assertions_failed": 0,
+    "required_t_tests": [
+      "T-01",
+      "T-02",
+      "T-03",
+      "T-04",
+      "T-05",
+      "T-07",
+      "T-11",
+      "T-13",
+      "T-18",
+      "T-19"
+    ],
+    "required_t_test_count": 10,
+    "required_t_passed": 10,
+    "required_t_assertions_total": 416,
+    "required_t_assertions_failed": 0,
+    "phase1_acceptance_criteria_met": true,
+    "conclusion_label": "PHASE 1 LOCAL IMPLEMENTATION & ACCEPTANCE TESTS PASS（仅本次本机执行结果；代码未提交、未验收批准、无 GPT 独立审查签字；Phase 2/3/4 测试仍 NOT-RUN）"
+  },
+  "out_of_scope_not_run": {
+    "t_tests": [
+      {
+        "id": "T-06",
+        "name": "头颈0.03最终判定",
+        "status": "NOT-RUN",
+        "reason": "不在 Owner 本次 Phase 1 授权验收清单（T-01/02/03/04/05/07/11/13/18/19）内；属 Phase 2/3/4 后续阶段，未运行、不宣称通过"
+      },
+      {
+        "id": "T-08",
+        "name": "异常穿透/退化几何",
+        "status": "NOT-RUN",
+        "reason": "不在 Owner 本次 Phase 1 授权验收清单（T-01/02/03/04/05/07/11/13/18/19）内；属 Phase 2/3/4 后续阶段，未运行、不宣称通过"
+      },
+      {
+        "id": "T-09",
+        "name": "分辨率/量化诊断",
+        "status": "NOT-RUN",
+        "reason": "不在 Owner 本次 Phase 1 授权验收清单（T-01/02/03/04/05/07/11/13/18/19）内；属 Phase 2/3/4 后续阶段，未运行、不宣称通过"
+      },
+      {
+        "id": "T-10",
+        "name": "坐标变换与越界",
+        "status": "NOT-RUN",
+        "reason": "不在 Owner 本次 Phase 1 授权验收清单（T-01/02/03/04/05/07/11/13/18/19）内；属 Phase 2/3/4 后续阶段，未运行、不宣称通过"
+      },
+      {
+        "id": "T-12",
+        "name": "RNG隔离与六数组SHA",
+        "status": "NOT-RUN",
+        "reason": "不在 Owner 本次 Phase 1 授权验收清单（T-01/02/03/04/05/07/11/13/18/19）内；属 Phase 2/3/4 后续阶段，未运行、不宣称通过"
+      },
+      {
+        "id": "T-14",
+        "name": "非身体类别隔离",
+        "status": "NOT-RUN",
+        "reason": "不在 Owner 本次 Phase 1 授权验收清单（T-01/02/03/04/05/07/11/13/18/19）内；属 Phase 2/3/4 后续阶段，未运行、不宣称通过"
+      },
+      {
+        "id": "T-15",
+        "name": "AUX_FALLBACK不吸收未归属",
+        "status": "NOT-RUN",
+        "reason": "不在 Owner 本次 Phase 1 授权验收清单（T-01/02/03/04/05/07/11/13/18/19）内；属 Phase 2/3/4 后续阶段，未运行、不宣称通过"
+      },
+      {
+        "id": "T-16",
+        "name": "身体完整率BC-1",
+        "status": "NOT-RUN",
+        "reason": "不在 Owner 本次 Phase 1 授权验收清单（T-01/02/03/04/05/07/11/13/18/19）内；属 Phase 2/3/4 后续阶段，未运行、不宣称通过"
+      },
+      {
+        "id": "T-17",
+        "name": "未批准阈值不产生确定性PASS",
+        "status": "NOT-RUN",
+        "reason": "不在 Owner 本次 Phase 1 授权验收清单（T-01/02/03/04/05/07/11/13/18/19）内；属 Phase 2/3/4 后续阶段，未运行、不宣称通过"
+      },
+      {
+        "id": "T-20",
+        "name": "37指标/量纲/空值/注册表",
+        "status": "NOT-RUN",
+        "reason": "不在 Owner 本次 Phase 1 授权验收清单（T-01/02/03/04/05/07/11/13/18/19）内；属 Phase 2/3/4 后续阶段，未运行、不宣称通过"
+      }
+    ],
+    "tv_vectors": [
+      {
+        "id": "TV-THRESH-01",
+        "category": "head_neck_verdict",
+        "status": "NOT-RUN",
+        "reason": "不在 Phase 1 必需 33 向量清单内（部分已在 T-05/T-11 中覆盖的子项除外）；其余阈值/阶段外向量未独立运行"
+      },
+      {
+        "id": "TV-THRESH-02",
+        "category": "unapproved_mco_no_pass",
+        "status": "NOT-RUN",
+        "reason": "不在 Phase 1 必需 33 向量清单内（部分已在 T-05/T-11 中覆盖的子项除外）；其余阈值/阶段外向量未独立运行"
+      },
+      {
+        "id": "TV-THRESH-03",
+        "category": "shoulder_unapproved_no_pass",
+        "status": "NOT-RUN",
+        "reason": "不在 Phase 1 必需 33 向量清单内（部分已在 T-05/T-11 中覆盖的子项除外）；其余阈值/阶段外向量未独立运行"
+      },
+      {
+        "id": "TV-THRESH-04",
+        "category": "head_neck_interval_extraction",
+        "status": "NOT-RUN",
+        "reason": "不在 Phase 1 必需 33 向量清单内（部分已在 T-05/T-11 中覆盖的子项除外）；其余阈值/阶段外向量未独立运行"
+      },
+      {
+        "id": "TV-THRESH-05",
+        "category": "head_neck_discontinuous_intervals",
+        "status": "NOT-RUN",
+        "reason": "不在 Phase 1 必需 33 向量清单内（部分已在 T-05/T-11 中覆盖的子项除外）；其余阈值/阶段外向量未独立运行"
+      },
+      {
+        "id": "TV-THRESH-06",
+        "category": "head_neck_invalid_geometry",
+        "status": "NOT-RUN",
+        "reason": "不在 Phase 1 必需 33 向量清单内（部分已在 T-05/T-11 中覆盖的子项除外）；其余阈值/阶段外向量未独立运行"
+      }
+    ]
+  },
+  "module_file_sha256": [
+    {
+      "file": "q12/ruleVersion.js",
+      "bytes": 10560,
+      "sha256": "8e32cc76d3146259cbb9158588113364f8c01d19439e7ff2528fb879ea6e73e4"
+    },
+    {
+      "file": "q12/regions.js",
+      "bytes": 23460,
+      "sha256": "655421d7960ae5afc32559d4a121eeb3ed0bd84b2be0ad91a3ad3dca2970b1d2"
+    },
+    {
+      "file": "q12/denseGrid.js",
+      "bytes": 21550,
+      "sha256": "10588c92e46cdb2001e2eef13e058fd1ac0480ba9ef3d2904d5cb265c6a21f0a"
+    },
+    {
+      "file": "q12/hash.js",
+      "bytes": 7948,
+      "sha256": "8e5d136522bbf65eb081006a2998af76a05d621b9b78369cf13ed3d0f5624657"
+    },
+    {
+      "file": "tests/q12/run_phase1_tests.mjs",
+      "bytes": 73695,
+      "sha256": "e25b9d429a87fe24bc2cf51d17164b4b40644bd02da7b309d428d198e43a01d4"
+    }
+  ],
+  "results": [
+    {
+      "id": "TV-GRID-01",
+      "kind": "TV",
+      "title": "dense_index [0,0,0]",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "4f281ccf728a6f405d42c06aba4a8fda7aa006d63665adceda8c4ca56ef65244",
+      "assertions_total": 2,
+      "assertions_passed": 2,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.128
+    },
+    {
+      "id": "TV-GRID-02",
+      "kind": "TV",
+      "title": "dense_index [199,0,0]",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "67e655cf68b6e18498b66b8b110ac4565b237142c0644e42201f1f3f49accc0e",
+      "assertions_total": 1,
+      "assertions_passed": 1,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.005
+    },
+    {
+      "id": "TV-GRID-03",
+      "kind": "TV",
+      "title": "dense_index [0,1,0]",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "4cd2198635aaa72a44d3a473777b4d39f6f998f6dee8c6bdc4d49eb26d35e546",
+      "assertions_total": 1,
+      "assertions_passed": 1,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.002
+    },
+    {
+      "id": "TV-GRID-04",
+      "kind": "TV",
+      "title": "dense_index [0,0,1]",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "1b9f1ffa32f014907749a113cf8bcfe6441c8f2485b622dc80140aa419396e7b",
+      "assertions_total": 1,
+      "assertions_passed": 1,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.003
+    },
+    {
+      "id": "TV-GRID-05",
+      "kind": "TV",
+      "title": "dense_index [199,299,119]",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "890357ecee5e444a37b076f4bc9df93dba2e34b2e18b3b970dfe279f02cd62e1",
+      "assertions_total": 2,
+      "assertions_passed": 2,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.01
+    },
+    {
+      "id": "TV-GRID-06",
+      "kind": "TV",
+      "title": "稠密数组初始零填充与域外永不索引",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "186c88af00e19e652d8ed93585ca9dea26fc0455c4dba9f8ef8292e29a117092",
+      "assertions_total": 5,
+      "assertions_passed": 5,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 24.983
+    },
+    {
+      "id": "TV-BOUND-01",
+      "kind": "TV",
+      "title": "half_open_negative_floor",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "470f1ad768c2d1dd641351fe8b233648a8a76e76c756bc0d4eb6be69157235d0",
+      "assertions_total": 5,
+      "assertions_passed": 5,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 1.746
+    },
+    {
+      "id": "TV-BOUND-02",
+      "kind": "TV",
+      "title": "half_open_boundary_next_cell",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "a65961b489da3152f06c181dc3f520aa1b56310cf00ec7009ca67e03258718ec",
+      "assertions_total": 5,
+      "assertions_passed": 5,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 1.274
+    },
+    {
+      "id": "TV-BOUND-03",
+      "kind": "TV",
+      "title": "half_open_boundary_next_cell",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "1761ceec58ba727e026aefe82db77d6ac083174f7021b62400a557c45a98d330",
+      "assertions_total": 5,
+      "assertions_passed": 5,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.334
+    },
+    {
+      "id": "TV-BOUND-04",
+      "kind": "TV",
+      "title": "float32_both_sides",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "eaa6bed1700e2d645323a50ab400a0ba5c9fd14f1357ff9df7a31dd2166cef4f",
+      "assertions_total": 5,
+      "assertions_passed": 5,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.124
+    },
+    {
+      "id": "TV-BOUND-05",
+      "kind": "TV",
+      "title": "float32_both_sides",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "0c20bcd93db6a66c2e7e4d7388c12a5444ba0db71505cbe97ab9af8726800296",
+      "assertions_total": 5,
+      "assertions_passed": 5,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.208
+    },
+    {
+      "id": "TV-BOUND-06",
+      "kind": "TV",
+      "title": "out_of_domain_negative",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "514ef1ec9beb796e6590c94dfb6de9bc8be6987db0818bee18228886165f2303",
+      "assertions_total": 7,
+      "assertions_passed": 7,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 10.757
+    },
+    {
+      "id": "TV-BOUND-07",
+      "kind": "TV",
+      "title": "out_of_domain_upper_exclusive",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "53ef49269d75db2b8d0299eac215e733930220925dd520098608b9eff37cd7f3",
+      "assertions_total": 7,
+      "assertions_passed": 7,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 8.369
+    },
+    {
+      "id": "TV-BOUND-08",
+      "kind": "TV",
+      "title": "out_of_domain_upper_exclusive",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "ae5e7cdf52e1caa80b66a40499e2f95b7e85acf04a3049a3bcbc2591f8f6d6d2",
+      "assertions_total": 7,
+      "assertions_passed": 7,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 8.265
+    },
+    {
+      "id": "TV-BOUND-09",
+      "kind": "TV",
+      "title": "out_of_domain_upper_exclusive",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "50871621cf0362d943b35d7cf74f0fa68313ab222bd96e337bb842f016a6074a",
+      "assertions_total": 7,
+      "assertions_passed": 7,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 8.088
+    },
+    {
+      "id": "TV-BOUND-10",
+      "kind": "TV",
+      "title": "exact_boundary_zero_subnormal",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "547db13e7ab86365152f5c2cabb7e83b9549908d774fce248339aefa3f61d1d9",
+      "assertions_total": 5,
+      "assertions_passed": 5,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.445
+    },
+    {
+      "id": "TV-BOUND-11",
+      "kind": "TV",
+      "title": "exact_boundary_zero_subnormal",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "419e19008fc9c1a2e8899e9df10bb463693ede56cfa0c3ef68cfda3cb5a7a6df",
+      "assertions_total": 5,
+      "assertions_passed": 5,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 1.363
+    },
+    {
+      "id": "TV-PELVIS-01",
+      "kind": "TV",
+      "title": "pelvis_double_bit",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "efd959c964ddee584abbd6d0e4f4eea43605b206375f05c69cd9890015899061",
+      "assertions_total": 11,
+      "assertions_passed": 11,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.559
+    },
+    {
+      "id": "TV-PELVIS-02",
+      "kind": "TV",
+      "title": "pelvis_double_bit",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "7dd725341106451accaf175fd1e12352a1d1fc12f8902e2e0cd2c4d60e6b72d9",
+      "assertions_total": 11,
+      "assertions_passed": 11,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.815
+    },
+    {
+      "id": "TV-PELVIS-03",
+      "kind": "TV",
+      "title": "pelvis_only_outside_torso",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "9a2fff8796d659384a5786af67cd3ec4fba63381def5775f24b3e15706570254",
+      "assertions_total": 11,
+      "assertions_passed": 11,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.158
+    },
+    {
+      "id": "TV-PELVIS-04",
+      "kind": "TV",
+      "title": "全部 7.2M 体素中心 SHELL/INNER 互斥穷举",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "3dc7a071a1dd077704be4d656457677ae139f0f25f2ec6c1e3fd774921a7da9e",
+      "assertions_total": 2,
+      "assertions_passed": 2,
+      "failures": [],
+      "notes": {
+        "domain_cells_exhaustively_checked": 7200000,
+        "shell_cells": 46432,
+        "inner_cells": 252880,
+        "torso_gap_or_top_cells": 53796,
+        "mutex_violations": 0
+      },
+      "duration_ms": 411.17
+    },
+    {
+      "id": "TV-PELVIS-05",
+      "kind": "TV",
+      "title": "pelvis_geometry_boundary_degenerate",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "4469d3f05e6f1137daabfb01e255dc079dc4084d72507000c19c0d14722ab7c1",
+      "assertions_total": 12,
+      "assertions_passed": 12,
+      "failures": [],
+      "notes": {
+        "boundary_q": 1,
+        "outside_q": 1.6023073225444642,
+        "eps_probe_q": 1.0000000000020002
+      },
+      "duration_ms": 0.35
+    },
+    {
+      "id": "TV-CLAV-01",
+      "kind": "TV",
+      "title": "CLAV–TORSO_INNER ALLOWED 双位 0x44",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "80d55ed1e61559c9b5f9394f20b7c3536ac75db15d36fd10431a70b9d322406c",
+      "assertions_total": 6,
+      "assertions_passed": 6,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.189
+    },
+    {
+      "id": "TV-SUB-01",
+      "kind": "TV",
+      "title": "指尖冷光仅诊断不置 HAND 父 bit",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "ddf532eeda3658ee54b6c43093847467b1be722eeb42f3935186e20336d9eee4",
+      "assertions_total": 5,
+      "assertions_passed": 5,
+      "failures": [],
+      "notes": {
+        "tested_point_right": [
+          0.20500000000000002,
+          -0.27,
+          0.07800000000000001
+        ],
+        "tested_point_left_mirror": [
+          -0.20500000000000002,
+          -0.27,
+          0.07800000000000001
+        ]
+      },
+      "duration_ms": 0.245
+    },
+    {
+      "id": "TV-SUB-02",
+      "kind": "TV",
+      "title": "HAND 父 bit 严格来自掌/指/拇指实心并集",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "e01d9559a1862215e5329aa62fe917ceee60edca81305b65f950c94addcaa1ca",
+      "assertions_total": 6,
+      "assertions_passed": 6,
+      "failures": [],
+      "notes": {
+        "domain_cells_scanned": 7200000,
+        "hand_bbox_full_18bit_cells_checked": 34944,
+        "full_mask_mismatches": 0,
+        "glow_only_cells_in_bbox": 114,
+        "glow_only_with_hand_bit": 0
+      },
+      "duration_ms": 4601.637
+    },
+    {
+      "id": "TV-DEG-01",
+      "kind": "TV",
+      "title": "NaN/Inf/null 坐标 → E_INVALID_COORD 且不写网格",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "4bf15b792828e5a937d09c53300f13dffc714385a211a33a56695f15b17696ba",
+      "assertions_total": 6,
+      "assertions_passed": 6,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 10.839
+    },
+    {
+      "id": "TV-DEG-02",
+      "kind": "TV",
+      "title": "空集合 N=0 null 与 NOT_EVALUABLE_EMPTY_SCOPE",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "594bdcc7ebc27ac595522ba4bd408cfba47ae53b1277568fd300d37071cf6876",
+      "assertions_total": 8,
+      "assertions_passed": 8,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.165
+    },
+    {
+      "id": "TV-DEG-03",
+      "kind": "TV",
+      "title": "两闭球外切 CONTACT g=0 pen=0",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "d024410b2ea1cd673cfa17ca3221eb17ec579488e375f2d9a579bbf4fc48609d",
+      "assertions_total": 8,
+      "assertions_passed": 8,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.173
+    },
+    {
+      "id": "TV-DEG-04",
+      "kind": "TV",
+      "title": "零厚度 disk 内部为空/闭边界成员/pen=0 无 NaN",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "935f9539c57272d7a688cb216bc9184373c53dd5765c138cddb2a79b108ef38a",
+      "assertions_total": 7,
+      "assertions_passed": 7,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.205
+    },
+    {
+      "id": "TV-DEG-05",
+      "kind": "TV",
+      "title": "两相同零厚度重合表面 CONTACT pen=0 确定性",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "fb5d0456aa292b11b8c4be5fcafa91185b30c2ec606862c14db7ddf6c693bc08",
+      "assertions_total": 3,
+      "assertions_passed": 3,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.079
+    },
+    {
+      "id": "TV-DEG-06",
+      "kind": "TV",
+      "title": "头颈 0.03u 精确十进制等号 PASS 无 epsilon",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "744bf9ad9a30a852a45afd5915dbc5b5db0fa80683f6649fdc41c3e70a100ddb",
+      "assertions_total": 6,
+      "assertions_passed": 6,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.593
+    },
+    {
+      "id": "TV-GRID-07",
+      "kind": "TV",
+      "title": "EVALUATED 缓存生命周期全流程",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "76c5cfcbd8279a158770f6a69ef888cd0c4c7613a12eb3848cdf9682ba0a39e9",
+      "assertions_total": 20,
+      "assertions_passed": 20,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 389.252
+    },
+    {
+      "id": "TV-GRID-08",
+      "kind": "TV",
+      "title": "EVALUATED 缓存 10 状态合法性检查顺序",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "56417d4fed1c02f11981350eb73356717c8878f34882a70980bc16fd62c8609d",
+      "assertions_total": 43,
+      "assertions_passed": 43,
+      "failures": [],
+      "notes": {
+        "case_results": {
+          "reserved_set_eval1": {
+            "input_hex": "0x80040000",
+            "error": "E_CORRUPT_VOXEL_MASK",
+            "calls": 0
+          },
+          "reserved_set_eval0": {
+            "input_hex": "0x00040000",
+            "error": "E_CORRUPT_VOXEL_MASK",
+            "calls": 0
+          },
+          "unset_with_body": {
+            "input_hex": "0x00000040",
+            "error": "E_CORRUPT_VOXEL_MASK",
+            "calls": 0
+          },
+          "hit_zero": {
+            "action": "legal_cache_hit",
+            "geom_mask": "0x00000000",
+            "calls": 0,
+            "status": 2
+          },
+          "hit_shell_only": {
+            "action": "legal_cache_hit",
+            "geom_mask": "0x00000020",
+            "calls": 0,
+            "status": 1
+          },
+          "hit_inner_only": {
+            "action": "legal_cache_hit",
+            "geom_mask": "0x00000040",
+            "calls": 0,
+            "status": 1
+          },
+          "hit_shell_inner_both": {
+            "input_hex": "0x80000060",
+            "error": "E_CORRUPT_VOXEL_MASK",
+            "calls": 0
+          },
+          "hit_pelvis_inner": {
+            "action": "legal_cache_hit",
+            "geom_mask": "0x00020040",
+            "calls": 0,
+            "status": 1
+          },
+          "hit_handl_shell": {
+            "action": "legal_cache_hit",
+            "geom_mask": "0x00008020",
+            "calls": 0,
+            "status": 1
+          },
+          "first_compute_zero": {
+            "action": "first_compute_allowed",
+            "stored_hex": "0x80020040",
+            "calls": 1
+          }
+        }
+      },
+      "duration_ms": 2.427
+    },
+    {
+      "id": "T-01",
+      "kind": "T",
+      "title": "单部件内部归属与量化vs精确区分",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "43ba91f6bcfd355c5a32a1ea8dba2a249c37ca2b3a012ed9dfcf91d84eb30e88",
+      "assertions_total": 16,
+      "assertions_passed": 16,
+      "failures": [],
+      "notes": {
+        "m_vs_E_example": {
+          "p": [
+            0.1201,
+            0.9025,
+            0.0125
+          ],
+          "exact_E_p": "0x1",
+          "voxel_center_m_p": "0x0"
+        }
+      },
+      "duration_ms": 6.599
+    },
+    {
+      "id": "T-02",
+      "kind": "T",
+      "title": "双部件体素中心共享归属",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "55c618d3d2b73779a8c77d88124bab56e2d6c4a5256636bd55e2dad97aaf4a22",
+      "assertions_total": 8,
+      "assertions_passed": 8,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 1.013
+    },
+    {
+      "id": "T-03",
+      "kind": "T",
+      "title": "多部件共享k≥3",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "f5a28ad1dc7e9987da85d1f88e00118e60aa8b7ed2b2f28a8a80ad03f3fcdba1",
+      "assertions_total": 12,
+      "assertions_passed": 12,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.843
+    },
+    {
+      "id": "T-04",
+      "kind": "T",
+      "title": "域内未归属/域外/空集合/PARTIAL",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "a36636d59f815f20bb0353caccead3d0754bf267ac285937e0def63943fb6ff2",
+      "assertions_total": 30,
+      "assertions_passed": 30,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 3.281
+    },
+    {
+      "id": "T-05",
+      "kind": "T",
+      "title": "边界体素/边界点/float32两侧/strict",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "e5ae101ff8bd9a2efc790b2adcc4284b95d4872e441b78d59c6efd4aed144635",
+      "assertions_total": 42,
+      "assertions_passed": 42,
+      "failures": [],
+      "notes": {
+        "sdf_raw": -0.004330127018922214,
+        "abs_sdf_raw": 0.004330127018922214,
+        "band": 0.004330127018922193,
+        "raw_sdf_compare_result": false,
+        "coord_space_compare_result": true,
+        "abs_sdf_excess_over_band": 2.0816681711721685e-17,
+        "explanation": "冻结向量 p=fl(1-δ) 序列化为 double；|fl(p-1)| 多算 2.08e-17（0.094 ULP(p)）。near_boundary 仅诊断，不影响 geomMask/状态/verdict；未给模块比较函数加任何 epsilon。"
+      },
+      "duration_ms": 350.621
+    },
+    {
+      "id": "T-07",
+      "kind": "T",
+      "title": "嵌套N-1/躯干互斥",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "975cd665b88821f3944d9d56476272f281dd94095ecde2f0b344e30ac94456eb",
+      "assertions_total": 17,
+      "assertions_passed": 17,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 0.328
+    },
+    {
+      "id": "T-11",
+      "kind": "T",
+      "title": "确定性复算/顺序无关/SHA",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "96c767a4c67e36b55f92b4f96a41d0abc02f7b96870cdd0e393a2af228b7e3d7",
+      "assertions_total": 28,
+      "assertions_passed": 28,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 1884.239
+    },
+    {
+      "id": "T-13",
+      "kind": "T",
+      "title": "R3-01编码与primary",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "ef7854fb7b866c630b7b24e149578d0634dd241bd38ef95aceb67240d2e146c5",
+      "assertions_total": 210,
+      "assertions_passed": 210,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 19.635
+    },
+    {
+      "id": "T-18",
+      "kind": "T",
+      "title": "非法组合/越界/编码拒绝",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "ef5903014d3dec0d0e258184ed3134d46d45a961daf3f58e5317bf0068bef566",
+      "assertions_total": 37,
+      "assertions_passed": 37,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 23.437
+    },
+    {
+      "id": "T-19",
+      "kind": "T",
+      "title": "shared_part_contrib公式",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "input_sha256": "18f4bd3bb1f2aa72faa743f76902db8df07eb062b0bc59e2d0971b35174a666a",
+      "assertions_total": 16,
+      "assertions_passed": 16,
+      "failures": [],
+      "notes": {},
+      "duration_ms": 1.236
+    }
+  ]
+}

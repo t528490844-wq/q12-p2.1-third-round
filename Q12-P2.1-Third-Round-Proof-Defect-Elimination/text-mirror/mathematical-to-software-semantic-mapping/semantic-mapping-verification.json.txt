@@ -1,0 +1,87 @@
+{
+  "all_ok": true,
+  "passed": 16,
+  "total": 16,
+  "checks": [
+    {
+      "name": "stages_exact_order_7",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chains_cover_all_groups_and_7_stages_each",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "review_points_exact_12_order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "interface_11_field_keys_exact_all",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "interface_11_fields_nonempty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all_evidence_refs_exist",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "all_evidence_refs_sha256_match",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "production_and_runner_frozen_sha_unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "production_source_does_not_export_partExactSdf_yet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "md_contains_all_interface_ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "md_contains_all_chain_ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "md_interface_section_has_11_field_tables",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "summary_counts_recomputable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "partExactSdf_is_4_param_and_9_field",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "compare_is_5_param_and_int_output",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nearE3_is_4_param_and_validates_rule_first",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+# -*- coding: utf-8 -*-
+"""torso_exact_resultant_audit.py — TORSO 分式段精确结式、剥离因子、平方自由化与候选根回代审计。
+全部精确有理/整数运算（em.poly_* 为 Fraction 精确多项式，up_det_bareiss 为 Q[u] 上精确 Bareiss）。
+不修改任何历史包文件；只读取 vendor 函数定义。
+"""
+import sys, os, json, time, math
+from fractions import Fraction as Fr
+sys.set_int_max_str_digits(0)
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+OUT = os.path.abspath(os.path.join(HERE, "..", "data"))
+os.makedirs(OUT, exist_ok=True)
+
+# 自包含 vendor 副本目录（由 runner 预先复制到本目录 vendor_torso/，零写入历史包）
+VEND = os.path.join(HERE, "vendor_torso")
+sys.path.insert(0, VEND)
+import exact_math as em
+import torso_exact as te
+
+def poly_eval_fr(p, x):
+    s = Fr(0)
+    for c in reversed(p): s = s * x + c
+    return s
+
+def poly_div_exact_checked(a, b):
+    q = em.poly_div(a, b) if hasattr(em, "poly_div") else None
+    return q
+
+# 用 sympy-free 精确长除法（Fraction 系数，升幂列表）
+def divmod_poly(a, b):
+    a = [Fr(c) for c in em.trim(a)]
+    b = [Fr(c) for c in em.trim(b)]
+    assert any(b), "zero divisor"
+    q = [Fr(0)] * max(1, (len(a) - len(b) + 1))
+    while len(a) >= len(b) and not (len(a) == 1 and a[0] == 0):
+        k = len(a) - len(b)
+        c = a[-1] / b[-1]
+        q[k] = c
+        for j in range(len(b)):
+            a[k + j] -= c * b[j]
+        while len(a) > 1 and a[-1] == 0: a.pop()
+        if len(a) == 1 and a[0] == 0: break
+    a = em.trim(a)
+    return em.trim(q), a
+
+def exact_div(a, b):
+    q, r = divmod_poly(a, b)
+    assert len(r) == 1 and r[0] == 0, "exact division failed"
+    return q
+
+def sturm_root_count_open(p_int, lo, hi):
+    ch = em.sturm_chain(p_int)
+    if em.poly_eval(p_int, lo) == 0:
+        lo = lo + Fr(1, 10**12) * (hi - lo)
+    if em.poly_eval(p_int, hi) == 0:
+        hi = hi - Fr(1, 10**12) * (hi - lo)
+    return em.sturm_roots_in_open(ch, lo, hi)
+
+results = {"queries": [], "method": "exact Fraction Bareiss determinant over Q[u] + exact polynomial division + exact Sturm"}
+QUERIES = [
+    ("sample_round2", (Fr(3, 10), Fr(2, 5), Fr(1, 10))),
+    ("degenerate_axis", (Fr(0), Fr(2, 5), Fr(0))),
+]
+SEGS = {2: te.SEGMENTS[1], 5: te.SEGMENTS[4]}
+
+for qname, (px, py, pz) in QUERIES:
+    for sidx in (2, 5):
+        seg = SEGS[sidx]
+        t0 = time.time()
+        E1, C, A, N, R, y = te.build_E1_frac(seg, px, py, pz)
+        dt_E1, du_E1 = te.b_deg_t(E1), max(em.deg(r) for r in E1)
+        dt_C, du_C = te.b_deg_t(C), max(em.deg(r) for r in C)
+        res = te.resultant_t(E1, C)
+        res = em.trim(res)
+        t_res = time.time() - t0
+        # exact squarefree part over Q
+        t1 = time.time()
+        gcd_pp = em.poly_gcd(res, em.poly_deriv(res)) if hasattr(em, "poly_gcd") else None
+        if gcd_pp is not None:
+            sf = exact_div(res, gcd_pp)
+        else:
+            sf = em.squarefree_part(res)
+        t_sf = time.time() - t1
+        # strip u and R(u)
+        k_u = 0
+        cur = [Fr(c) for c in res]
+        while len(cur) > 1 and cur[0] == 0:
+            cur = cur[1:]; k_u += 1
+        # exact R_int from seg constants
+        r0, rc = seg["r0"], seg["rc"]
+        R_int = [Fr(0)] * (seg["q"] + 1)
+        R_int[0] = r0.numerator * rc.denominator
+        R_int[seg["q"]] = rc.numerator * r0.denominator
+        k_R = 0
+        while True:
+            # rational exact division trial: check divisibility in Q[u] then confirm polynomial quotient integral roots unchanged
+            qpoly, rem = divmod_poly(cur, R_int)
+            if rem != [Fr(0)] and not (len(rem) == 1 and rem[0] == 0):
+                break
+            cur = qpoly
+            k_R += 1
+        # also verify exact rational reconstruction of res = unit * u^{k_u} * R_int^{k_R} * cur
+        recon = [Fr(c) for c in cur]
+        # multiply by R_int k_R times and u^k_u
+        for _ in range(k_R):
+            prod = [Fr(0)] * (len(recon) + len(R_int) - 1)
+            for i, x in enumerate(recon):
+                for j, yc in enumerate(R_int): prod[i+j] += x * yc
+            recon = prod
+        recon = [Fr(0)] * k_u + recon
+        # compare up to scalar factor: cross-multiply coefficients
+        scalar = (res[em.deg(res)] / recon[em.deg(recon)]) if em.deg(res) == em.deg(recon) and em.deg(recon) >= 0 else None
+        factor_identity_ok = scalar is not None and all(res[i] == scalar * recon[i] for i in range(len(res)))
+        # Sturm distinct real roots of squarefree part in (0,1)
+        sf_trim = em.trim(sf)
+        try:
+            n_real_01 = sturm_root_count_open(sf_trim, Fr(0), Fr(1))
+        except Exception as e:
+            n_real_01 = "error:" + str(e)[:80]
+        entry = {
+            "query_name": qname, "px": str(px), "py": str(py), "pz": str(pz), "seg": sidx,
+            "deg_t_E1": dt_E1, "deg_u_E1": du_E1, "deg_t_C": dt_C, "deg_u_C": du_C,
+            "sylvester_bound": du_E1 * dt_C + dt_E1 * du_C,
+            "deg_res_exact_Q": em.deg(res),
+            "k_u_stripped": k_u, "k_R_stripped": k_R,
+            "deg_cur_after_strip": em.deg(cur),
+            "deg_squarefree_exact_Q": em.deg(sf),
+            "factor_identity_res_eq_scalar_u_k_R_k_cur": factor_identity_ok,
+            "sturm_distinct_real_roots_of_sf_in_0_1": n_real_01,
+            "elapsed_resultant_s": round(t_res, 4), "elapsed_squarefree_s": round(t_sf, 4),
+            "res_coeffs_num_den": [[str(c.numerator), str(c.denominator)] for c in res] if em.deg(res) <= 500 else None,
+            "sf_coeffs_num_den": [[str(c.numerator), str(c.denominator)] for c in sf_trim] if em.deg(sf_trim) <= 500 else None,
+        }
+        results["queries"].append(entry)
+        outpath = os.path.join(OUT, f"torso-res-audit-{qname}-seg{sidx}.json")
+        with open(outpath, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(entry, f, ensure_ascii=False, indent=1)
+        summary = {k: v for k, v in entry.items() if k != "res_coeffs_num_den"}
+        print(json.dumps(summary, ensure_ascii=False), flush=True)

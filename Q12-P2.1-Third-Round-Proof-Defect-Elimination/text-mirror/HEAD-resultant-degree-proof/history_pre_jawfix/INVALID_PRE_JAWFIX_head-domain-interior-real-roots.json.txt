@@ -1,0 +1,32 @@
+{
+ "I": {
+  "Q_degree_after_removing_v_pm_1": 31,
+  "Q_real_roots_all": 3,
+  "Q_real_roots_in_open_piece_domain": 1,
+  "isolated_root_intervals_in_piece_domain_count": 1,
+  "intervals": [
+   {
+    "lo": "-4635805528565932062654018301/4951760157141521099596496896",
+    "hi": "-9271611057131864125308036597/9903520314283042199192993792",
+    "lo_float": -0.9361934708974317,
+    "hi_float": -0.9361934708974317,
+    "mid_float": -0.9361934708974317
+   }
+  ]
+ },
+ "II": {
+  "Q_degree_after_removing_v_pm_1": 6,
+  "Q_real_roots_all": 2,
+  "Q_real_roots_in_open_piece_domain": 1,
+  "isolated_root_intervals_in_piece_domain_count": 1,
+  "intervals": [
+   {
+    "lo": "334925534820494997792522859/1237940039285380274899124224",
+    "hi": "1339702139281979991170091439/4951760157141521099596496896",
+    "lo_float": 0.2705506924340502,
+    "hi_float": 0.2705506924340502,
+    "mid_float": 0.2705506924340502
+   }
+  ]
+ }
+}

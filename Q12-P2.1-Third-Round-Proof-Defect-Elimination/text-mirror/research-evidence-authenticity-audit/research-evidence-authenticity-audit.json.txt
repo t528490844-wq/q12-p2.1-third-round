@@ -1,0 +1,1904 @@
+{
+  "schema": "q12-t3-research-evidence-authenticity-audit/v1",
+  "task": "Q12-P2.1-THIRD-ROUND-PROOF-DEFECT-ELIMINATION-AND-G2-READINESS-04",
+  "research_only_not_production_certificate": true,
+  "statement": "本审计按任务 L296–307 原文顺序回答 12 问；所有测试状态来自真实执行日志、.meta.json 与沙箱快照，绝不只引用上一轮自检报告。",
+  "question_count": 12,
+  "question_verdicts": {
+    "1": "YES_WITH_CAVEATS",
+    "2": "NO — 多个关键命题的研究原型执行结果构成反例而非证明",
+    "3": "NO — 至少 4 类断言对象与宣称结论错位",
+    "4": "YES",
+    "5": "YES",
+    "6": "PARTIAL — 少数独立，多数同源",
+    "7": "YES",
+    "8": "YES — 报告/结果 SHA 层面不可逐字节复现；语义结论可重算",
+    "9": "YES — 多处有限采样/局部覆盖被表述为全域结论",
+    "10": "YES — 包装器层与原型层均存在，本包已逐项纠正",
+    "11": "YES — 上游存在，本包已改为底层重算并配自动一致性审计",
+    "12": "YES — 已逐项勘误或保留历史不支持引用"
+  },
+  "questions": [
+    {
+      "index": 1,
+      "question": "报告声称的测试是否存在真实可执行脚本？",
+      "verdict": "YES_WITH_CAVEATS",
+      "findings": [
+        "本包实测登记 94/94 条日志化运行的命令行脚本均可解析到磁盘真实文件（含 fakeJ 沙箱镜像与 T3 本地脚本）；脚本清单见 test-execution-records.json。",
+        "研究测试脚本分布在 UP/research-data 上游、R2/10-RESEARCH-VALIDATION、外部并行包 research/ 与 T3 各专项 scripts/；所有关键结论均绑定到具体 .py/.mjs 文件。",
+        "注意：48 条 metas 的命令使用相对脚本路径 + 记录的 cwd，不能脱离 cwd 直接执行；OWNFIX/OWNT3 系列中 48 条相对路径已按 cwd 或 fakeJ 镜像逐条解析成功。",
+        "局限：EXT_* 外部并行包脚本不在本包内，仅通过当时 fakeJ 沙箱执行与日志归档证明其存在，无法由交付包单独重跑（已在 reproducibility-guide.md 说明）。"
+      ],
+      "evidence": {
+        "test_execution_records_json": "research-evidence-authenticity-audit/test-execution-records.json",
+        "total_runs": 94,
+        "scripts_resolved": 94,
+        "ftl_scripts": [
+          "run_single_logged.py",
+          "run_suite.py",
+          "rerun_group_a_sandbox_fix.py",
+          "run_head_fixed_chain.py"
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "question": "脚本是否实际执行了被声称的命题？",
+      "verdict": "NO — 多个关键命题的研究原型执行结果构成反例而非证明",
+      "findings": [
+        "R2 q12_exact_prototype.py 的 torso_near 在 3 个不同点返回 status='OK', near=True, cmp=-1，但零 R2 导入的 Fraction 区间独立参考证明真实 near=False, cmp=+1（fix28 δ=0.02 与 fix26 三个 δ=0.012 点）；原型并未执行声称的严格 iff 命题。",
+        "fix26 同批另 2 个查询点抛未捕获 AssertionError('denominator zero inside candidate interval')（torso_exact.py L1238；q12_exact_prototype.py torso_near 中 ast.Try 节点数=0），未返回结构化 fail-closed 状态。",
+        "HEAD 轨道 2 的 deg_τ E_θ 在 R2 写 ≤2，精确闭式实测一般情形为 4（Δz=0 时 ≤3）；HEAD D-H-SYM 的 R2 L64/L66 凸性/凹性推理错误（已修正为 u_c=clamp(B·Δz/(B²−A²),−1,1)）。",
+        "CLAV CL-1 反向包含与 R2 公共圆周全算 ∂Ω 的证明被反例证伪；q₀=(0,577/1000,107/2000)、t=0 公共圆周点 in_int_other=true 为机器实测反例。",
+        "R2 65/65 原型套件 status='OK' 与 144/144 'math_proof PROVEN' 并不等于这些脚本正确执行了全域精确判定命题；本包已逐项降级为 NOT PASS/NOT PROVEN。"
+      ],
+      "evidence": {
+        "phantom_counterexample": "TORSO-proof-closure/data/torso-phantom-seam-certified-counterexample.json",
+        "phantom_sha256": "e776b4fd8e1ea08f4d2da002d5a70096c0ea043d320654d8ad72091bf84ef864",
+        "witnesses_v2": "TORSO-proof-closure/data/torso-prototype-defect-witnesses-v2.json",
+        "witnesses_v2_sha256": "ef866ea72a921e79a1ed8d28a3c3d8f03e381f20f0298b6650636ea42bf227ad",
+        "erratum_sha256": "6aa9f04d355cf0eee37e5f1ab05a20343632968bd2a499247fa7d0d1efee7ba5",
+        "head_report": "HEAD-resultant-degree-proof/HEAD-36次结式与全边界闭环证明报告.md",
+        "clav_verification": "CLAV-boundary-set-proof/data/clav-set-verification.json"
+      }
+    },
+    {
+      "index": 3,
+      "question": "断言是否检查了正确对象？",
+      "verdict": "NO — 至少 4 类断言对象与宣称结论错位",
+      "findings": [
+        "kfield-oracle-verification.json 的 check_count=%d（R2 报告文字写 20/20），首项 cos2_plus_sin2_minus_1_zero 检验 K=ℚ(cos α,sin α) 中的形式恒等式，不是 cos(21/100) 的超越性；palm-k-verification.json 的 'exact' 键实为 inside 布尔值（verify_palm_exact.py L86），不是精确三角常数证明。",
+        "frusta-verification.json 顶层 parts 为 %d 条记录（4 命名 tie + 5 汇总），'444 例'来自 5 条汇总记录的 random_and_structured_points_tested 之和=%d，不能当作顶层 case 列表长度。",
+        "torso-symmetry-verification.json 45/45 只覆盖多项式段 1/3/4，note 明写分式段 2/5 仍 UNRESOLVED_SYMMETRY_BRANCH_FRAC；不能外推为全 TORSO 对称性验证。",
+        "R2 make_validation_summary.py 仅聚合各结果文件 all_ok/present 标记，未独立重验断言对象；本包 T3 验证器均改为从底层 JSON 重算。"
+      ],
+      "evidence": {
+        "kfield_check_count": 19,
+        "kfield_first_check": "cos2_plus_sin2_minus_1_zero",
+        "palm_check_count": 16,
+        "palm_note": "Membership uses exact K sign (structural zero + Taylor intervals). Distance uses certified rational interval Lipschitz reduction to rational ellipsoid exact near; exact ties are fail-closed (UNRESOLVED_PALM_TIE).",
+        "frusta_top_records": 9,
+        "frusta_summary_samples": 444,
+        "torso_symmetry_check_count": 45,
+        "torso_symmetry_note": "Exact 1-D reduction for polynomial segments 1/3/4 on symmetry planes px=0 and pz=0; primitive-integer Sturm sign at roots. Fractional segments 2/5 remain UNRESOLVED_SYMMETRY_BRANCH_FRAC in the prototype (math proof via QE)."
+      }
+    },
+    {
+      "index": 4,
+      "question": "是否存在空断言、弱断言或只检查非空结果？",
+      "verdict": "YES",
+      "findings": [
+        "R2_make_validation_summary_AFTER_FRESH_RUNS 只检查 11 个组件 present/all_ok 布尔，属于纯汇总弱断言（exit 0，all_ok=true 不代表独立证明）。",
+        "cross-validation-oracle.json 使用 margin=1e-05 的近似判定；只说明在该容差内样本无失配，不能作严格 iff 或无 epsilon 证据。",
+        "R2 原型套件 65/65 只报 status='OK' 与 near/cmp，未用独立精确 oracle 对每个 case 复核；fix28/fix26 已证其中至少 3 个点为假阳性。",
+        "144 证书 JSON 的 positive_tests/negative_tests/boundary_tests/degenerate_tests 为文字描述字段，未绑定可执行断言；T3 的 144-obligations-preparation.json 已如实标为准备状态而非验证通过。",
+        "T3 自身新增断言均已逐条列 ID 与观测值（boundary-suite-test-results.json 108/108；unified-comparator-verification.json tie36=36/agg363=363/mutants rejected=20），且明确声明研究级而非生产证书。"
+      ],
+      "evidence": {
+        "boundary_suite_assertions": "108/108",
+        "boundary_suite_sha256": "fb14664e037677134a5a436a98ff464a07aed1e3113b74af90c828eb42aee27e",
+        "cross_validation_margin": 1e-05,
+        "unified_spec_sha256": "2d0c2a472bfdf481e1cc6bfc92e98f675d5337286d19cfea5507ec4e94532ac0"
+      }
+    },
+    {
+      "index": 5,
+      "question": "是否存在测试数据与算法实现共用同一错误假设？",
+      "verdict": "YES",
+      "findings": [
+        "TORSO phantom 接缝：q12_exact_prototype.py 与 torso_exact.py 均使用 Rs=28/125 于 yseam=0.18，与真实 R=17/100 相差 27/500；同源派生测试数据若从原型生成会继承同一错误半径（本包 T3 反例改用独立零 R2 导入 Fraction 区间参考切断共源）。",
+        "HEAD R2 对称分支 L64 取 B0² 而非 A0²（rx=49/400<rz=31/250 即 A<B），L66 把严格凸 f(u) 当凹函数生成 u* 与数值检查，共用同一符号假设；本包给出 A0=7497/62500、B0=9486/78125 与 f(1)−f(u*)>0 的精确反例。",
+        "CLAV R2 把公共圆周一律判 ∂Ω，与 'q∈∂A\\int B ⇒ q∉∂A∩∂B' 的错误集合推理共源；本包用 t=0 公共圆周点 in_int_other=true 与半平面反例独立驳倒。",
+        "exact_frustum.py L168 以 101 个采样点断言 r(t)>0（有限采样冒充全域）；T3 已补二次顶点+端点的解析最小值精确证明（NECK 37/500、CLAV 29/500、ARM 19/500、FOREARM 17/500，全部 >0）。"
+      ],
+      "evidence": {
+        "torso_erratum_sha256": "6aa9f04d355cf0eee37e5f1ab05a20343632968bd2a499247fa7d0d1efee7ba5",
+        "head_full_boundary_sha256": "3d55d07b751b72430e9ba21af24d0aaa4e6c256c1d495ddc48afd8a157efd9a0",
+        "clav_cleanup_log": "CLAV-boundary-set-proof/editorial-cleanup-log.json",
+        "clav_cleanup_log_sha256": "d8efba0fa4858b40107eeb27e7e46f26b22fd6bbbf2d08ac258ce7de0ecd6038"
+      }
+    },
+    {
+      "index": 6,
+      "question": "oracle 是否真正独立？",
+      "verdict": "PARTIAL — 少数独立，多数同源",
+      "findings": [
+        "真正独立：fix28 的 zero-R2-import Fraction 区间参考（完全不导入 q12_exact_prototype/torso_exact）；T3 22 类反例测试中的精确有理/Sturm/区间独立断言；T3 18-part DAG 验证器对生产文件 SHA 与 R2 JSON 的独立复核。",
+        "部分独立：cross-validation-oracle 用 decimal 近似 oracle 与精确候选对比（margin=1e-05），机制不同但精度受限；kfield 在代数扩域 K 上做形式恒等式与 Sturm 符号判定，独立于 binary64，但不证明 cos α 的解析超越性。",
+        "非独立：R2 65/65 原型套件与 q12_exact_prototype.py 共用同一内核；build_certificates_144.py 的 RESEARCH_VAL 字典直接为 144 格赋状态，不构成独立验证；R2 make_validation_summary 只读同一批结果文件的 all_ok。"
+      ],
+      "evidence": {
+        "independent_torso_ref": "TORSO-proof-closure/scripts/independent_torso_ref.py",
+        "phantom_sha256": "e776b4fd8e1ea08f4d2da002d5a70096c0ea043d320654d8ad72091bf84ef864",
+        "boundary_suite_script": "counterexamples-and-boundary-suite/scripts/boundary_suite_tests.py",
+        "dag_verifier": "18-part-proof-reaudit/scripts/verify_reaudit_dag_and_matrix.py"
+      }
+    },
+    {
+      "index": 7,
+      "question": "是否存在硬编码预期？",
+      "verdict": "YES",
+      "findings": [
+        "R2/10-RESEARCH-VALIDATION/build_certificates_144.py（SHA 2060c6f1fe226ac3fd0039026fac82b735a3b07db9c7c3071aaf5f0d417581f0）L49–61 硬编码 RESEARCH_VAL：SC-01/02/03/05/11 = RESEARCH_VALIDATION_VERIFIED（5×12=60 格），SC-04/06/07/08/09/10/12 = RESEARCH_VALIDATION_PARTIAL（7×12=84 格）；L115–116 硬编码 boundary_tests = degenerate_tests = old['boundary_degenerate_tests']（实测 144/144 相等）；L109 硬编码 math_proof='PROVEN'（144/144）。",
+        "certificates-144.json 的 evidence_sha256 硬编码绑定含 elapsed_s 的易变结果文件 SHA；R2 静态目录 1512 处引用实测 missing=0、mismatch=0，但 fresh 重跑后 kfield/torso-symmetry 文件 SHA 改变导致 R2_check_certificates_144 报 fail_count=288（全部 sha_mismatch），检查器与重跑顺序非原子。",
+        "kfield 静态 SHA（含 elapsed_s=0.046）与沙箱 fresh SHA（elapsed_s=0.05）不同；torso-symmetry 静态 elapsed_s=0.49 vs fresh 0.494 同理。静态 R2 包未损坏，归档检查器 R2 静态 certificates-144-check.json 为 all_ok=True。",
+        "本包 T3 144 准备文件不沿用硬编码状态，按五层级从底层结果重算，并显式标 '待生产实施授权'。"
+      ],
+      "evidence": {
+        "build_certificates_144_sha256": "2060c6f1fe226ac3fd0039026fac82b735a3b07db9c7c3071aaf5f0d417581f0",
+        "recomputed_status_counts": {
+          "overall": {
+            "PRODUCTION_CERTIFICATE_PENDING": 60,
+            "RESEARCH_VALIDATION_PARTIAL_PRODUCTION_PENDING": 84
+          },
+          "research_validation": {
+            "RESEARCH_VALIDATION_VERIFIED": 60,
+            "RESEARCH_VALIDATION_PARTIAL": 84
+          },
+          "math_proof": {
+            "PROVEN": 144
+          },
+          "production_certificate": {
+            "PRODUCTION_CERTIFICATE_PENDING": 144
+          },
+          "formal_test": {
+            "FORMAL_TEST_NOT_RUN": 144
+          }
+        },
+        "boundary_eq_degenerate_count": 144,
+        "r2_ref_total": 1512,
+        "r2_ref_missing": 0,
+        "r2_ref_mismatch": 0,
+        "r2_static_cert_check": {
+          "kind": "q12_p2_1_certificates_144_check",
+          "all_ok": true,
+          "entry_count": 144,
+          "unique_ids": 144,
+          "pair_coverage": 144,
+          "fails": [],
+          "fail_count": 0
+        },
+        "r2_fresh_cert_check": {
+          "kind": "q12_p2_1_certificates_144_check",
+          "all_ok": false,
+          "entry_count": 144,
+          "unique_ids": 144,
+          "pair_coverage": 144,
+          "fails": [
+            "sha_mismatch:SC-01-P02:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-01-P02:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-02-P02:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-02-P02:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-03-P02:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-03-P02:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-04-P02:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-04-P02:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-05-P02:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-05-P02:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-06-P02:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-06-P02:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-07-P02:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-07-P02:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-08-P02:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-08-P02:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-09-P02:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-09-P02:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-10-P02:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-10-P02:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-11-P02:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-11-P02:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-12-P02:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-12-P02:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-01-P04:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-01-P04:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-02-P04:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-02-P04:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-03-P04:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-03-P04:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-04-P04:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-04-P04:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-05-P04:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-05-P04:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-06-P04:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-06-P04:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-07-P04:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-07-P04:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-08-P04:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-08-P04:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-09-P04:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-09-P04:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-10-P04:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-10-P04:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-11-P04:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-11-P04:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-12-P04:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-12-P04:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+            "sha_mismatch:SC-01-P05:10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+            "sha_mismatch:SC-01-P05:10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json"
+          ],
+          "fail_count": 288
+        },
+        "kfield_fresh_sha256": "1b12886d9baf087c8442aa7b5246f84a955754818444c01b09b8568b1877372c",
+        "torso_symmetry_fresh_sha256": "1c4b290d4911cb80d92d46481ad865d57fd122cda73aa1fbf754fb554cc93d17"
+      }
+    },
+    {
+      "index": 8,
+      "question": "是否存在随机测试不可复现？",
+      "verdict": "YES — 报告/结果 SHA 层面不可逐字节复现；语义结论可重算",
+      "findings": [
+        "R2/UP 多个结果文件含 timestamp_utc / elapsed_s / 随机样本字段（determinism-repeat-check.json、tv-near-01-02-iii-i-research-copy.json、unified-validation-summary.json、kfield-oracle-verification.json 的 random_linear_forms_sign_consistent、ellipsoid-random-stress.json 等），导致同义重跑产生不同 SHA，触发 Q7 的 288 处哈希失配。",
+        "R2_run_determinism_check 自身只做 6 个固定 case 的两次规范化比较（all_identical=true，canonical_sha256=0abb136a…），不能证明其他含随机样本脚本的逐字节可复现性。",
+        "本包 T3 关键验证脚本采用确定性精确有理/整数断言；boundary_suite_tests.py 明确 deterministic_no_timestamp_no_random_seed=true，并由两次独立日志化运行实测字节一致（T3_counterexamples_boundary_suite_run 与 T3_counterexamples_boundary_suite_rerun_bytecheck）。"
+      ],
+      "evidence": {
+        "boundary_suite_deterministic_flag": true,
+        "boundary_suite_results_sha256": "fb14664e037677134a5a436a98ff464a07aed1e3113b74af90c828eb42aee27e",
+        "runs_with_volatile_output": 4,
+        "determinism_log": "formal-test-execution-logs/R2_run_determinism_check.log"
+      }
+    },
+    {
+      "index": 9,
+      "question": "是否存在测试覆盖不足却声称全域正确？",
+      "verdict": "YES — 多处有限采样/局部覆盖被表述为全域结论",
+      "findings": [
+        "exact_frustum.py L168 以 101 点采样断言 r(t)>0；T3 已补解析全域证明（见 Q5）。",
+        "torso-symmetry 45/45 仅多项式段 1/3/4；分式段 2/5 仍 UNRESOLVED_SYMMETRY_BRANCH_FRAC。",
+        "torso_lateral_skip_instrument_v2.json 动态 11 个 sys.settrace 样本中 max_eq_if_body_executions=0、skip_cont=0、n_isolated_point_roots=0；point_roots Store=2/Load=0 与 skip 漏计风险来自静态 AST 证明，不是动态复现。动态与静态已在本包严格分离。",
+        "R2 原型套件 65 个 case 仅覆盖代表性查询点；144 格证书 144/144 formal_test='FORMAL_TEST_NOT_RUN'、production_certificate='PRODUCTION_CERTIFICATE_PENDING'，T3 明确 production software certified part count = 0。",
+        "kfield 19 项、palm 16 项、cross-validation 样本对比（frustum checked=30、ellipsoid=42、capsule=36、torso_side_poly=27、head=12）均为研究级局部证据，不构成 18 部件全域软件证书。"
+      ],
+      "evidence": {
+        "skip_static_vs_dynamic": "TORSO-proof-closure/data/torso-lateral-skip-instrument-v2.json",
+        "skip_sha256": "3c2e1a82a2d8ea8d5ac8903eca143c2110ab1e5c5035abce044ed354b321d8e6",
+        "palm_k_checks": 16,
+        "frusta_samples": 444,
+        "formal_test_not_run": 144
+      }
+    },
+    {
+      "index": 10,
+      "question": "是否存在脚本执行失败后仍生成 PASS 状态？",
+      "verdict": "YES — 包装器层与原型层均存在，本包已逐项纠正",
+      "findings": [
+        "run_single_logged.py 包装器总是 exit 0（stdout 打印子进程结果 JSON，meta 内记录真实 exit_code/timed_out）；若只看后台任务 'exit 0' 会误判。本包所有测试记录一律以 .meta.json 的 exit_code/timed_out 与日志断言为准。",
+        "R2_check_certificates_144 fresh 子进程 exit=1、fail_count=288（sha_mismatch），而 R2 静态归档 certificates-144-check.json 为 all_ok=true；已定位为易变 SHA 绑定与重跑非原子，不是 R2 静态包损坏，但 fresh 不得标 PASS。",
+        "TORSO 原型 3 个认证反例均返回 status='OK', near=True, cmp=-1 而真值 near=False, cmp=+1——这是最严重的 '失败仍报 OK' 缺陷；另有 2 次未捕获 AssertionError 崩溃。",
+        "torso_exact.py L1398–1416 在 60 轮域截断未判明时先令 valid=True 把候选加入 cmps 再置 status='UNRESOLVED_CUT'；上层 torso_near L1150 因 status≠'OK' 归 unresolved 并返回 near=None/cmp=None（安全），但直接调用方若只读 near/cmp 有风险。",
+        "本包 T3_verify_18part_reaudit_dag（12/15，exit=1）与反例库首轮直接调试（104/106）均未隐藏，原样归档后再重跑修复版并记录新 run id。"
+      ],
+      "evidence": {
+        "failure_count": 34,
+        "timeout_count": 4,
+        "nonzero_count": 30,
+        "extra_nonmeta_logs": [
+          "EXT_torso_long_iso.runner.log",
+          "OWN_head_chain_fixed.log",
+          "group-A.runner.log",
+          "group-B.runner.log",
+          "group-C.runner.log",
+          "group-D.runner.log",
+          "rerun-group-a-sbxfix.runner.log",
+          "torso_exact_resultant_audit.attempt2.log",
+          "torso_exact_resultant_audit.attempt3.log"
+        ],
+        "attempt1_failure_files": [
+          "EXT_torso_frac_tie_prototype_long900.aborted_6s_for_isolation.log",
+          "EXT_torso_frac_tie_prototype_long900_oldver_e35eb06f.aborted_94s.log",
+          "torso_exact_resultant_audit.attempt1.log"
+        ],
+        "failed_18part_archive": "18-part-proof-reaudit/history_failed_runs/reaudit-dag-verification.run1_12of15.json",
+        "failed_boundary_archive": "counterexamples-and-boundary-suite/history_failed_runs/run0_pre_fix_104of106/archive-note.json"
+      }
+    },
+    {
+      "index": 11,
+      "question": "是否存在报告状态由人工维护、无法从实际结果重算？",
+      "verdict": "YES — 上游存在，本包已改为底层重算并配自动一致性审计",
+      "findings": [
+        "R2 build_certificates_144.py 硬编码 RESEARCH_VAL 字典生成 144 格状态（60 VERIFIED / 84 PARTIAL），不是从测试断言重算；R2 报告文字与脚本检查计数错位（kfield 20/20 vs check_count=19；frusta '444 例' vs 9 条顶层记录）。",
+        "本包 144-obligations-preparation.json、18-part-reaudit.json、semantic-mapping.json、counterexamples-22.json 与 boundary-suite-test-results.json 均由脚本从底层证据生成，且由 automated-consistency-audit 的 10 项交叉检查验证 JSON/MD 状态一致与汇总可重算。",
+        "一致性审计 PASS 仅表示包内自洽，绝不等同于 G-P2F-PROOF 或任何生产软件证书 PASS。"
+      ],
+      "evidence": {
+        "r2_builder_sha256": "2060c6f1fe226ac3fd0039026fac82b735a3b07db9c7c3071aaf5f0d417581f0",
+        "t3_dag_verification": {
+          "schema": "q12-t3-18part-reaudit-dag-verification/v1",
+          "all_ok": true,
+          "checks_total": 14,
+          "checks_passed": 14,
+          "checks": [
+            {
+              "check": "dimension_names_exact_16",
+              "ok": true,
+              "detail": null
+            },
+            {
+              "check": "parts_count_18_ids_1_to_18",
+              "ok": true,
+              "detail": null
+            },
+            {
+              "check": "all_parts_16_dims_exact",
+              "ok": true,
+              "detail": null
+            },
+            {
+              "check": "every_dim_nonempty_status",
+              "ok": true,
+              "detail": {
+                "min_finding_len": 24
+              }
+            },
+            {
+              "check": "six_column_keys_exact",
+              "ok": true,
+              "detail": null
+            },
+            {
+              "check": "md_matrix_has_18_rows_each_6_cells",
+              "ok": true,
+              "detail": {
+                "rows": 18,
+                "unescaped_pipe_counts": [
+                  7
+                ]
+              }
+            },
+            {
+              "check": "no_missing_dependency_ids",
+              "ok": true,
+              "detail": null
+            },
+            {
+              "check": "dag_acyclic_kahn_complete",
+              "ok": true,
+              "detail": {
+                "nodes": 125,
+                "topo_len": 125
+              }
+            },
+            {
+              "check": "no_proven_node_depends_on_refuted_or_unproven",
+              "ok": true,
+              "detail": []
+            },
+            {
+              "check": "production_regions_sha_unchanged",
+              "ok": true,
+              "detail": null
+            },
+            {
+              "check": "production_ruleVersion_sha_unchanged",
+              "ok": true,
+              "detail": null
+            },
+            {
+              "check": "production_has_no_proposed_exports_yet",
+              "ok": true,
+              "detail": null
+            },
+            {
+              "check": "r2_torso_point_roots_load_zero_independently_recomputed",
+              "ok": true,
+              "detail": {
+                "load_count": 0
+              }
+            },
+            {
+              "check": "r2_144_boundary_eq_degenerate_recomputed",
+              "ok": true,
+              "detail": null
+            }
+          ],
+          "input_sha256": {
+            "18-part-reaudit.json": "fdd97f6f5838980806f1ef1ff546f1cc86f21197053f7d6c9e3971856c394804",
+            "18部件全量证明重新审查报告.md": "e3bcf5534db03d7b94e787d85fadc67b614cf2f513b451491f401277abd1fce8"
+          }
+        },
+        "t3_mapping_verification": {
+          "all_ok": true,
+          "passed": 16,
+          "total": 16,
+          "checks": [
+            {
+              "name": "stages_exact_order_7",
+              "ok": true,
+              "detail": ""
+            },
+            {
+              "name": "chains_cover_all_groups_and_7_stages_each",
+              "ok": true,
+              "detail": ""
+            },
+            {
+              "name": "review_points_exact_12_order",
+              "ok": true,
+              "detail": ""
+            },
+            {
+              "name": "interface_11_field_keys_exact_all",
+              "ok": true,
+              "detail": ""
+            },
+            {
+              "name": "interface_11_fields_nonempty",
+              "ok": true,
+              "detail": ""
+            },
+            {
+              "name": "all_evidence_refs_exist",
+              "ok": true,
+              "detail": "[]"
+            },
+            {
+              "name": "all_evidence_refs_sha256_match",
+              "ok": true,
+              "detail": "[]"
+            },
+            {
+              "name": "production_and_runner_frozen_sha_unchanged",
+              "ok": true,
+              "detail": ""
+            },
+            {
+              "name": "production_source_does_not_export_partExactSdf_yet",
+              "ok": true,
+              "detail": ""
+            },
+            {
+              "name": "md_contains_all_interface_ids",
+              "ok": true,
+              "detail": ""
+            },
+            {
+              "name": "md_contains_all_chain_ids",
+              "ok": true,
+              "detail": ""
+            },
+            {
+              "name": "md_interface_section_has_11_field_tables",
+              "ok": true,
+              "detail": ""
+            },
+            {
+              "name": "summary_counts_recomputable",
+              "ok": true,
+              "detail": ""
+            },
+            {
+              "name": "partExactSdf_is_4_param_and_9_field",
+              "ok": true,
+              "detail": ""
+            },
+            {
+              "name": "compare_is_5_param_and_int_output",
+              "ok": true,
+              "detail": ""
+            },
+            {
+              "name": "nearE3_is_4_param_and_validates_rule_first",
+              "ok": true,
+              "detail": ""
+            }
+          ]
+        },
+        "t3_unified_spec_verification": {
+          "schema": "q12-t3-unified-comparator-verification/v1",
+          "research_only": true,
+          "production_files_modified": false,
+          "schema_file_sha256": "2accc38306b81163902e7e84b7c44e86e389cbd04bdfffa0f18fce984b451899",
+          "ruleVersion_js_sha256": "8e32cc76d3146259cbb9158588113364f8c01d19439e7ff2528fb879ea6e73e4",
+          "delta_constants": {
+            "delta_f64_exact": "624037069724317/144115188075855872",
+            "delta_f64_den_pow2_exp": 57,
+            "delta_dec_exact": "4330127018922193/1000000000000000000",
+            "delta_f64_minus_delta_dec_exact": "143209886741/549755813888000000000000000000",
+            "delta_f64_minus_delta_dec_float": 2.6049726646488124e-19,
+            "r2_L9_claimed_abs_diff_approx": "1.7e-18",
+            "true_abs_diff_float": 2.6049726646488124e-19,
+            "r2_overstatement_ratio_float": 6.525980188084563,
+            "delta_dec_is_not_binary64_dyadic": true,
+            "arbitrary_positive_binary64_delta_supported": true,
+            "example_non_default_delta_2^-10_cmp_on_unit_sphere_tested_below": true
+          },
+          "checks": {
+            "node_readonly_ruleVersion_probe": {
+              "raw": {
+                "export_count": 32,
+                "default_band_float": 0.004330127018922193,
+                "default_band_hex": "0.011bc779ef0d4e8",
+                "valid_default": {
+                  "threw": false,
+                  "id": "q12-r12-580b327dce6321feb979bef2"
+                },
+                "band_zero": {
+                  "threw": true,
+                  "code": "E_RULE_VERSION_MISMATCH"
+                },
+                "band_neg": {
+                  "threw": true,
+                  "code": "E_RULE_VERSION_MISMATCH"
+                },
+                "band_nan": {
+                  "threw": true,
+                  "code": "E_RULE_VERSION_MISMATCH"
+                },
+                "guarded_true": {
+                  "threw": true,
+                  "code": "E_GUARDED_DISABLED"
+                },
+                "fround_1e300": null,
+                "fround_1_23456789": 1.2345678806304932,
+                "fround_max_float64": 3.4028234663852886e+38,
+                "isfinite_fround_1e300": false,
+                "rule_fields_len": 14,
+                "ruleVersion_sha256": "8e32cc76d3146259cbb9158588113364f8c01d19439e7ff2528fb879ea6e73e4"
+              },
+              "assertions_ok": true,
+              "guarded_true_code": "E_GUARDED_DISABLED"
+            },
+            "delta_semantics": {
+              "delta_f64_exact": "624037069724317/144115188075855872",
+              "delta_f64_den_pow2_exp": 57,
+              "delta_dec_exact": "4330127018922193/1000000000000000000",
+              "delta_f64_minus_delta_dec_exact": "143209886741/549755813888000000000000000000",
+              "delta_f64_minus_delta_dec_float": 2.6049726646488124e-19,
+              "r2_L9_claimed_abs_diff_approx": "1.7e-18",
+              "true_abs_diff_float": 2.6049726646488124e-19,
+              "r2_overstatement_ratio_float": 6.525980188084563,
+              "delta_dec_is_not_binary64_dyadic": true,
+              "arbitrary_positive_binary64_delta_supported": true,
+              "example_non_default_delta_2^-10_cmp_on_unit_sphere_tested_below": true
+            },
+            "coordinate_regime_separation": {
+              "primitive_compare_x_1e300_result_cmp": 1,
+              "primitive_accepts_finite_1e300_without_fround": true,
+              "e3_near_mask_x_1e300_error": "E_INVALID_COORD",
+              "fround_py_matches_node_sample": true,
+              "rule_validation_precedes_coord_check_in_E3": true,
+              "high_14_bits_mask_invariant": true
+            },
+            "doc08_36_point_exact_tie_family": {
+              "count": 36,
+              "all_cmp_exact": true,
+              "records": [
+                {
+                  "kind": "r_in",
+                  "case": "tie",
+                  "coord": [
+                    0.011294872981077807,
+                    0.0,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x1.721c43087958cp-7",
+                    "0x0.0p+0",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": 0,
+                  "actual_cmp": 0
+                },
+                {
+                  "kind": "r_in",
+                  "case": "nextUp_radial_outward",
+                  "coord": [
+                    0.011294872981077808,
+                    0.0,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x1.721c43087958dp-7",
+                    "0x0.0p+0",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": -1,
+                  "actual_cmp": -1
+                },
+                {
+                  "kind": "r_in",
+                  "case": "nextDown_radial_inward",
+                  "coord": [
+                    0.011294872981077805,
+                    0.0,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x1.721c43087958bp-7",
+                    "0x0.0p+0",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": 1,
+                  "actual_cmp": 1
+                },
+                {
+                  "kind": "r_in",
+                  "case": "tie",
+                  "coord": [
+                    -0.011294872981077807,
+                    0.0,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "-0x1.721c43087958cp-7",
+                    "0x0.0p+0",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": 0,
+                  "actual_cmp": 0
+                },
+                {
+                  "kind": "r_in",
+                  "case": "nextUp_radial_outward",
+                  "coord": [
+                    -0.011294872981077808,
+                    0.0,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "-0x1.721c43087958dp-7",
+                    "0x0.0p+0",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": -1,
+                  "actual_cmp": -1
+                },
+                {
+                  "kind": "r_in",
+                  "case": "nextDown_radial_inward",
+                  "coord": [
+                    -0.011294872981077805,
+                    0.0,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "-0x1.721c43087958bp-7",
+                    "0x0.0p+0",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": 1,
+                  "actual_cmp": 1
+                },
+                {
+                  "kind": "r_in",
+                  "case": "tie",
+                  "coord": [
+                    0.0,
+                    0.011294872981077807,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x1.721c43087958cp-7",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": 0,
+                  "actual_cmp": 0
+                },
+                {
+                  "kind": "r_in",
+                  "case": "nextUp_radial_outward",
+                  "coord": [
+                    0.0,
+                    0.011294872981077808,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x1.721c43087958dp-7",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": -1,
+                  "actual_cmp": -1
+                },
+                {
+                  "kind": "r_in",
+                  "case": "nextDown_radial_inward",
+                  "coord": [
+                    0.0,
+                    0.011294872981077805,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x1.721c43087958bp-7",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": 1,
+                  "actual_cmp": 1
+                },
+                {
+                  "kind": "r_in",
+                  "case": "tie",
+                  "coord": [
+                    0.0,
+                    -0.011294872981077807,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "-0x1.721c43087958cp-7",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": 0,
+                  "actual_cmp": 0
+                },
+                {
+                  "kind": "r_in",
+                  "case": "nextUp_radial_outward",
+                  "coord": [
+                    0.0,
+                    -0.011294872981077808,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "-0x1.721c43087958dp-7",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": -1,
+                  "actual_cmp": -1
+                },
+                {
+                  "kind": "r_in",
+                  "case": "nextDown_radial_inward",
+                  "coord": [
+                    0.0,
+                    -0.011294872981077805,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "-0x1.721c43087958bp-7",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": 1,
+                  "actual_cmp": 1
+                },
+                {
+                  "kind": "r_in",
+                  "case": "tie",
+                  "coord": [
+                    0.0,
+                    0.0,
+                    0.011294872981077807
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x0.0p+0",
+                    "0x1.721c43087958cp-7"
+                  ],
+                  "expected_cmp": 0,
+                  "actual_cmp": 0
+                },
+                {
+                  "kind": "r_in",
+                  "case": "nextUp_radial_outward",
+                  "coord": [
+                    0.0,
+                    0.0,
+                    0.011294872981077808
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x0.0p+0",
+                    "0x1.721c43087958dp-7"
+                  ],
+                  "expected_cmp": -1,
+                  "actual_cmp": -1
+                },
+                {
+                  "kind": "r_in",
+                  "case": "nextDown_radial_inward",
+                  "coord": [
+                    0.0,
+                    0.0,
+                    0.011294872981077805
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x0.0p+0",
+                    "0x1.721c43087958bp-7"
+                  ],
+                  "expected_cmp": 1,
+                  "actual_cmp": 1
+                },
+                {
+                  "kind": "r_in",
+                  "case": "tie",
+                  "coord": [
+                    0.0,
+                    0.0,
+                    -0.011294872981077807
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x0.0p+0",
+                    "-0x1.721c43087958cp-7"
+                  ],
+                  "expected_cmp": 0,
+                  "actual_cmp": 0
+                },
+                {
+                  "kind": "r_in",
+                  "case": "nextUp_radial_outward",
+                  "coord": [
+                    0.0,
+                    0.0,
+                    -0.011294872981077808
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x0.0p+0",
+                    "-0x1.721c43087958dp-7"
+                  ],
+                  "expected_cmp": -1,
+                  "actual_cmp": -1
+                },
+                {
+                  "kind": "r_in",
+                  "case": "nextDown_radial_inward",
+                  "coord": [
+                    0.0,
+                    0.0,
+                    -0.011294872981077805
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x0.0p+0",
+                    "-0x1.721c43087958bp-7"
+                  ],
+                  "expected_cmp": 1,
+                  "actual_cmp": 1
+                },
+                {
+                  "kind": "r_out",
+                  "case": "tie",
+                  "coord": [
+                    0.019955127018922193,
+                    0.0,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x1.46f1de7bc353ap-6",
+                    "0x0.0p+0",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": 0,
+                  "actual_cmp": 0
+                },
+                {
+                  "kind": "r_out",
+                  "case": "nextUp_radial_outward",
+                  "coord": [
+                    0.019955127018922197,
+                    0.0,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x1.46f1de7bc353bp-6",
+                    "0x0.0p+0",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": 1,
+                  "actual_cmp": 1
+                },
+                {
+                  "kind": "r_out",
+                  "case": "nextDown_radial_inward",
+                  "coord": [
+                    0.01995512701892219,
+                    0.0,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x1.46f1de7bc3539p-6",
+                    "0x0.0p+0",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": -1,
+                  "actual_cmp": -1
+                },
+                {
+                  "kind": "r_out",
+                  "case": "tie",
+                  "coord": [
+                    -0.019955127018922193,
+                    0.0,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "-0x1.46f1de7bc353ap-6",
+                    "0x0.0p+0",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": 0,
+                  "actual_cmp": 0
+                },
+                {
+                  "kind": "r_out",
+                  "case": "nextUp_radial_outward",
+                  "coord": [
+                    -0.019955127018922197,
+                    0.0,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "-0x1.46f1de7bc353bp-6",
+                    "0x0.0p+0",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": 1,
+                  "actual_cmp": 1
+                },
+                {
+                  "kind": "r_out",
+                  "case": "nextDown_radial_inward",
+                  "coord": [
+                    -0.01995512701892219,
+                    0.0,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "-0x1.46f1de7bc3539p-6",
+                    "0x0.0p+0",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": -1,
+                  "actual_cmp": -1
+                },
+                {
+                  "kind": "r_out",
+                  "case": "tie",
+                  "coord": [
+                    0.0,
+                    0.019955127018922193,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x1.46f1de7bc353ap-6",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": 0,
+                  "actual_cmp": 0
+                },
+                {
+                  "kind": "r_out",
+                  "case": "nextUp_radial_outward",
+                  "coord": [
+                    0.0,
+                    0.019955127018922197,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x1.46f1de7bc353bp-6",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": 1,
+                  "actual_cmp": 1
+                },
+                {
+                  "kind": "r_out",
+                  "case": "nextDown_radial_inward",
+                  "coord": [
+                    0.0,
+                    0.01995512701892219,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x1.46f1de7bc3539p-6",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": -1,
+                  "actual_cmp": -1
+                },
+                {
+                  "kind": "r_out",
+                  "case": "tie",
+                  "coord": [
+                    0.0,
+                    -0.019955127018922193,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "-0x1.46f1de7bc353ap-6",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": 0,
+                  "actual_cmp": 0
+                },
+                {
+                  "kind": "r_out",
+                  "case": "nextUp_radial_outward",
+                  "coord": [
+                    0.0,
+                    -0.019955127018922197,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "-0x1.46f1de7bc353bp-6",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": 1,
+                  "actual_cmp": 1
+                },
+                {
+                  "kind": "r_out",
+                  "case": "nextDown_radial_inward",
+                  "coord": [
+                    0.0,
+                    -0.01995512701892219,
+                    0.0
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "-0x1.46f1de7bc3539p-6",
+                    "0x0.0p+0"
+                  ],
+                  "expected_cmp": -1,
+                  "actual_cmp": -1
+                },
+                {
+                  "kind": "r_out",
+                  "case": "tie",
+                  "coord": [
+                    0.0,
+                    0.0,
+                    0.019955127018922193
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x0.0p+0",
+                    "0x1.46f1de7bc353ap-6"
+                  ],
+                  "expected_cmp": 0,
+                  "actual_cmp": 0
+                },
+                {
+                  "kind": "r_out",
+                  "case": "nextUp_radial_outward",
+                  "coord": [
+                    0.0,
+                    0.0,
+                    0.019955127018922197
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x0.0p+0",
+                    "0x1.46f1de7bc353bp-6"
+                  ],
+                  "expected_cmp": 1,
+                  "actual_cmp": 1
+                },
+                {
+                  "kind": "r_out",
+                  "case": "nextDown_radial_inward",
+                  "coord": [
+                    0.0,
+                    0.0,
+                    0.01995512701892219
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x0.0p+0",
+                    "0x1.46f1de7bc3539p-6"
+                  ],
+                  "expected_cmp": -1,
+                  "actual_cmp": -1
+                },
+                {
+                  "kind": "r_out",
+                  "case": "tie",
+                  "coord": [
+                    0.0,
+                    0.0,
+                    -0.019955127018922193
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x0.0p+0",
+                    "-0x1.46f1de7bc353ap-6"
+                  ],
+                  "expected_cmp": 0,
+                  "actual_cmp": 0
+                },
+                {
+                  "kind": "r_out",
+                  "case": "nextUp_radial_outward",
+                  "coord": [
+                    0.0,
+                    0.0,
+                    -0.019955127018922197
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x0.0p+0",
+                    "-0x1.46f1de7bc353bp-6"
+                  ],
+                  "expected_cmp": 1,
+                  "actual_cmp": 1
+                },
+                {
+                  "kind": "r_out",
+                  "case": "nextDown_radial_inward",
+                  "coord": [
+                    0.0,
+                    0.0,
+                    -0.01995512701892219
+                  ],
+                  "coord_hex": [
+                    "0x0.0p+0",
+                    "0x0.0p+0",
+                    "-0x1.46f1de7bc3539p-6"
+                  ],
+                  "expected_cmp": -1,
+                  "actual_cmp": -1
+                }
+              ]
+            },
+            "R_CMP_ROUND_01": {
+              "d_exact_plus_exact": "5112111675181604865/1180591620717411303424",
+              "d_exact_plus_minus_delta": "2^70",
+              "fl_of_d_plus_hex": "0x1.1bc779ef0d4e8p-8",
+              "fl_equals_delta_f64": true,
+              "naive_fl_le_delta_near": true,
+              "true_d_le_delta_near": false,
+              "misjudgment_reproduced": true,
+              "d_exact_minus_fl_equals_delta": true,
+              "note": "证明先转 binary64 距离再比较必然丢失 2^-70 差值；生产比较必须在精确 d² 或代数域直接比较 d_k² 与 δ²。"
+            },
+            "distance_sign_vs_cmp_orthogonality": {
+              "reachable_7_pairs_witnesses": {
+                "-1,-1": {
+                  "name": "interior_same_point_large_delta_cmp_minus1",
+                  "point": [
+                    0.01556396484375,
+                    0.0,
+                    0.0
+                  ],
+                  "delta_float": 0.000244140625
+                },
+                "-1,0": {
+                  "name": "interior_exact_tie_r_minus_delta_f64",
+                  "point": [
+                    0.011294872981077807,
+                    0.0,
+                    0.0
+                  ],
+                  "delta_float": 0.004330127018922193
+                },
+                "-1,1": {
+                  "name": "interior_near_small_delta_cmp_plus1",
+                  "point": [
+                    0.01556396484375,
+                    0.0,
+                    0.0
+                  ],
+                  "delta_float": 1.52587890625e-05
+                },
+                "0,-1": {
+                  "name": "offaxis_pythagorean_boundary_R5_64",
+                  "point": [
+                    0.046875,
+                    0.0625,
+                    0.0
+                  ],
+                  "delta_float": 0.004330127018922193
+                },
+                "1,-1": {
+                  "name": "exterior_close_cmp_minus1",
+                  "point": [
+                    0.01568603515625,
+                    0.0,
+                    0.0
+                  ],
+                  "delta_float": 0.00390625
+                },
+                "1,0": {
+                  "name": "exterior_dyadic_tie_2^-12",
+                  "point": [
+                    0.015869140625,
+                    0.0,
+                    0.0
+                  ],
+                  "delta_float": 0.000244140625
+                },
+                "1,1": {
+                  "name": "far_exterior",
+                  "point": [
+                    0.046875,
+                    0.0,
+                    0.0
+                  ],
+                  "delta_float": 0.004330127018922193
+                }
+              },
+              "unreachable_pairs": {
+                "(0,0)": "p∈∂Ω ⇒ d_P=0 and δ>0 ⇒ d_P-δ = -δ < 0 ⇒ cmp=-1 (disproves DOC-07 L193 cmp=0 confusion)",
+                "(0,+1)": "same reason, cmp=+1 impossible on boundary when δ>0"
+              },
+              "boundary_cmp_always_minus1_for_positive_delta": true
+            },
+            "candidate_sign_aggregation_exhaustive_363": {
+              "vectors_tested": 363,
+              "all_pass": true
+            },
+            "squared_distance_monotonicity_500_dyadic_pairs": {
+              "checked": 500,
+              "all_ok": true
+            },
+            "T_TIE_1_mod5_non_dyadic_lemma": {
+              "fractions_with_5_dividing_den_checked": 228,
+              "c_plus_minus_delta_f64_all_non_dyadic": true
+            },
+            "schema_validation_and_negative_mutations": {
+              "positive_rational_certs_accepted": 9,
+              "positive_algebraic_sq_cert_accepted": true,
+              "negative_mutants_count": 20,
+              "all_negative_mutants_rejected": true,
+              "negative_mutant_details": [
+                {
+                  "mutation": "missing_schema",
+                  "accepted": false,
+                  "reject_reason": "schema: missing required schema"
+                },
+                {
+                  "mutation": "extra_proof_kind_field",
+                  "accepted": false,
+                  "reject_reason": "schema: additionalProperties violation"
+                },
+                {
+                  "mutation": "wrong_schema_const",
+                  "accepted": false,
+                  "reject_reason": "schema: prop schema: const mismatch"
+                },
+                {
+                  "mutation": "part_id_zero",
+                  "accepted": false,
+                  "reject_reason": "schema: prop part_id: minimum"
+                },
+                {
+                  "mutation": "part_id_bool",
+                  "accepted": false,
+                  "reject_reason": "schema: prop part_id: type mismatch expected ['integer']"
+                },
+                {
+                  "mutation": "part_id_19",
+                  "accepted": false,
+                  "reject_reason": "schema: prop part_id: maximum"
+                },
+                {
+                  "mutation": "input_coord_len2",
+                  "accepted": false,
+                  "reject_reason": "schema: prop input_coord: minItems"
+                },
+                {
+                  "mutation": "geometry_model_wrong",
+                  "accepted": false,
+                  "reject_reason": "schema: prop geometry_model: const mismatch"
+                },
+                {
+                  "mutation": "near_sdf_rule_empty",
+                  "accepted": false,
+                  "reject_reason": "schema: prop near_sdf_rule: minLength"
+                },
+                {
+                  "mutation": "distance_sign_minus2",
+                  "accepted": false,
+                  "reject_reason": "schema: prop distance_sign: enum mismatch"
+                },
+                {
+                  "mutation": "distance_sign_vs_inside_mismatch",
+                  "accepted": false,
+                  "reject_reason": "invariant inside_or_on === (distance_sign <= 0)"
+                },
+                {
+                  "mutation": "inside_or_on_non_bool",
+                  "accepted": false,
+                  "reject_reason": "schema: prop inside_or_on: type mismatch expected ['boolean']"
+                },
+                {
+                  "mutation": "rational_not_reduced",
+                  "accepted": false,
+                  "reject_reason": "fraction not reduced"
+                },
+                {
+                  "mutation": "rational_negative_n",
+                  "accepted": false,
+                  "reject_reason": "schema: prop boundary_distance_sq: oneOf matched 0 branches (need exactly 1)"
+                },
+                {
+                  "mutation": "rational_d_zero",
+                  "accepted": false,
+                  "reject_reason": "schema: prop boundary_distance_sq: oneOf matched 0 branches (need exactly 1)"
+                },
+                {
+                  "mutation": "rational_leading_zero_string",
+                  "accepted": false,
+                  "reject_reason": "schema: prop boundary_distance_sq: oneOf matched 0 branches (need exactly 1)"
+                },
+                {
+                  "mutation": "alg_leading_coeff_zero",
+                  "accepted": false,
+                  "reject_reason": "polynomial leading coefficient zero"
+                },
+                {
+                  "mutation": "alg_interval_lo_eq_hi",
+                  "accepted": false,
+                  "reject_reason": "interval must have lo < hi"
+                },
+                {
+                  "mutation": "alg_interval_two_roots",
+                  "accepted": false,
+                  "reject_reason": "interval must isolate exactly 1 root, got 2"
+                },
+                {
+                  "mutation": "alg_interval_endpoint_is_root",
+                  "accepted": false,
+                  "reject_reason": "interval must isolate exactly 1 root, got 0"
+                }
+              ],
+              "r2_G2_3key_object_accepted_by_DOC11_schema": false,
+              "r2_G2_3key_reject_reason": "schema: missing required schema",
+              "note": "本校验器为自包含 Python 精确子集+DOC-11 算术不变量校验（环境无 jsonschema 包，未声称运行官方 jsonschema 库）；未修改任何冻结 Schema 文件。"
+            },
+            "input_validation_and_error_precedence": {
+              "cases_passed": 14,
+              "records": [
+                {
+                  "label": "partId_0",
+                  "expected_code": "E_INVALID_PART_ID",
+                  "actual_code": "E_INVALID_PART_ID",
+                  "ok": true
+                },
+                {
+                  "label": "partId_19_float",
+                  "expected_code": "E_INVALID_PART_ID",
+                  "actual_code": "E_INVALID_PART_ID",
+                  "ok": true
+                },
+                {
+                  "label": "partId_bool_True",
+                  "expected_code": "E_INVALID_PART_ID",
+                  "actual_code": "E_INVALID_PART_ID",
+                  "ok": true
+                },
+                {
+                  "label": "precedence_partId_before_NaN_coord_before_bad_delta",
+                  "expected_code": "E_INVALID_PART_ID",
+                  "actual_code": "E_INVALID_PART_ID",
+                  "ok": true
+                },
+                {
+                  "label": "precedence_coord_before_delta",
+                  "expected_code": "E_INVALID_COORD",
+                  "actual_code": "E_INVALID_COORD",
+                  "ok": true
+                },
+                {
+                  "label": "x_NaN",
+                  "expected_code": "E_INVALID_COORD",
+                  "actual_code": "E_INVALID_COORD",
+                  "ok": true
+                },
+                {
+                  "label": "y_posInf",
+                  "expected_code": "E_INVALID_COORD",
+                  "actual_code": "E_INVALID_COORD",
+                  "ok": true
+                },
+                {
+                  "label": "z_negInf",
+                  "expected_code": "E_INVALID_COORD",
+                  "actual_code": "E_INVALID_COORD",
+                  "ok": true
+                },
+                {
+                  "label": "delta_zero",
+                  "expected_code": "E_INVALID_GEOMETRY",
+                  "actual_code": "E_INVALID_GEOMETRY",
+                  "ok": true
+                },
+                {
+                  "label": "delta_neg_zero",
+                  "expected_code": "E_INVALID_GEOMETRY",
+                  "actual_code": "E_INVALID_GEOMETRY",
+                  "ok": true
+                },
+                {
+                  "label": "delta_negative",
+                  "expected_code": "E_INVALID_GEOMETRY",
+                  "actual_code": "E_INVALID_GEOMETRY",
+                  "ok": true
+                },
+                {
+                  "label": "delta_NaN",
+                  "expected_code": "E_INVALID_GEOMETRY",
+                  "actual_code": "E_INVALID_GEOMETRY",
+                  "ok": true
+                },
+                {
+                  "label": "delta_Inf",
+                  "expected_code": "E_INVALID_GEOMETRY",
+                  "actual_code": "E_INVALID_GEOMETRY",
+                  "ok": true
+                },
+                {
+                  "label": "E3_invalid_rule_before_NaN_coord",
+                  "expected_code": "E_RULE_VERSION_MISMATCH",
+                  "actual_code": "E_RULE_VERSION_MISMATCH",
+                  "ok": true
+                }
+              ],
+              "delta_f64_and_delta_dec_are_distinct_rationals": true,
+              "interval_between_them_width_exact": "143209886741/549755813888000000000000000000",
+              "consequence": "若真距离 d 落在 (δ_dec, δ_f64) 区间（宽度约 2.605e-19 > 0，实数稠密性保证存在无穷多这样的 d），用 δ_dec 替换 binary64 δ_f64 会把 cmp=+1 错判为 cmp=-1；故禁止以 δ_dec 替代 binary64 δ，输入必须取 δ 的精确 binary64 dyadic 值。"
+            }
+          },
+          "all_ok": true
+        }
+      }
+    },
+    {
+      "index": 12,
+      "question": "是否存在不同版本脚本和报告引用错位？",
+      "verdict": "YES — 已逐项勘误或保留历史不支持引用",
+      "findings": [
+        "torso-prototype-defect-witnesses-v2.json 的 code_logic_defects[0].code_fact 残留旧进程文本（误称 yseam=0.02 得 Rs≈0.14152），同文件 seam_radius_source_check[1] 与精确 Fraction 复算证明 yseam=0.02 处 Rs=R=7/50；唯一错接缝是 yseam=0.18 处 Rs=28/125 vs R=17/100（差 27/500）。原 v2 JSON 字节不动，出具独立勘误 JSON（SHA 6aa9f04d355cf0eee37e5f1ab05a20343632968bd2a499247fa7d0d1efee7ba5），磁盘脚本 L220 已修正。",
+        "并发快照污染：OWNT3_fix26 的 files_created 混入并行 fix27/fix28 写出的文件；PROD_run_phase1_tests_baseline_unchanged 的 files_created 混入 7 个并发文件；包装器按目录前后快照差集而非写入者归属统计，引用时以 saved_artifacts 中的单文件 SHA 与脚本自报结果为准。",
+        "版本错位：head-lagrange36-corrected-verification.json 因 L358–359 漏减 pu,pv 已发 erratum（整体 all_core_checks_ok 不可引用，仅保留次数/插值/根数/K=R 局部结论）；EXT_torso_frac_tie_prototype_current_39e389d6 旧版本隔离超时；UP_verify_ellipsoid_exact / UP_verify_node_facts 首轮沙箱缺只读输入 → _sbxfix 重试并保留失败记录；T3_verify_18part_reaudit_dag 12/15 → r2/r3。",
+        "所有原始失败、超时、勘误与历史取代文件均按原样保留，未覆盖、未删除。"
+      ],
+      "evidence": {
+        "erratum_sha256": "6aa9f04d355cf0eee37e5f1ab05a20343632968bd2a499247fa7d0d1efee7ba5",
+        "head_erratum": "HEAD-resultant-degree-proof/head-lagrange36-erratum.json",
+        "head_erratum_sha256": "539e1e0182a50f3029ace256c2b7dac8ac502635cb55a7b2d52f8dc48bd4151a",
+        "shell_cleanup_log": "CLAV-boundary-set-proof/editorial-cleanup-log.json",
+        "clav_summary_sha256": "0a0324601a83fd34e1c94816b4a4306711af59c376c22635db37f9d9dbb670d0",
+        "polluted_run_examples": [
+          "OWNT3_fix26_torso_prototype_witnesses_v2",
+          "PROD_run_phase1_tests_baseline_unchanged"
+        ]
+      }
+    }
+  ],
+  "execution_summary": {
+    "logged_run_count": 94,
+    "scripts_resolved": 94,
+    "log_sha_verified": 94,
+    "saved_artifacts_verified": "58/58",
+    "exit_0_non_timeout": 60,
+    "timeout_count": 4,
+    "nonzero_exit_count": 30,
+    "nonmeta_log_count": 9,
+    "attempt1_failure_files": [
+      "EXT_torso_frac_tie_prototype_long900.aborted_6s_for_isolation.log",
+      "EXT_torso_frac_tie_prototype_long900_oldver_e35eb06f.aborted_94s.log",
+      "torso_exact_resultant_audit.attempt1.log"
+    ],
+    "all_failures_preserved": true,
+    "record_field_names_exact_10": [
+      "命令",
+      "环境",
+      "依赖版本",
+      "输入",
+      "输出",
+      "断言",
+      "退出码",
+      "运行时间",
+      "结果文件 SHA",
+      "是否可重复执行"
+    ]
+  },
+  "failures": [
+    {
+      "run_id": "EXT_clav_gamma_prototype",
+      "kind": "TIMEOUT",
+      "exit_code": null,
+      "duration_s": 200.0188,
+      "assertion": {
+        "stdout_last_line": "=== TIMEOUT EXPIRED AFTER 200 s ==="
+      },
+      "log": "log=EXT_clav_gamma_prototype.log"
+    },
+    {
+      "run_id": "EXT_head_kkt_prototype",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.1586,
+      "assertion": {
+        "stdout_last_line": "NameError: name 'ry' is not defined. Did you mean: 'py'?"
+      },
+      "log": "log=EXT_head_kkt_prototype.log"
+    },
+    {
+      "run_id": "EXT_torso_frac_tie_prototype",
+      "kind": "TIMEOUT",
+      "exit_code": null,
+      "duration_s": 200.015,
+      "assertion": {
+        "stdout_last_line": "=== TIMEOUT EXPIRED AFTER 200 s ==="
+      },
+      "log": "log=EXT_torso_frac_tie_prototype.log"
+    },
+    {
+      "run_id": "EXT_torso_frac_tie_prototype_current_39e389d6",
+      "kind": "TIMEOUT",
+      "exit_code": null,
+      "duration_s": 900.0223,
+      "assertion": {
+        "stdout_last_line": "=== TIMEOUT EXPIRED AFTER 900 s ==="
+      },
+      "log": "log=EXT_torso_frac_tie_prototype_current_39e389d6.log"
+    },
+    {
+      "run_id": "OWNFIX2_head_lagrange36_corrected",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.3061,
+      "assertion": {
+        "stdout_last_line": "AssertionError"
+      },
+      "log": "log=OWNFIX2_head_lagrange36_corrected.log"
+    },
+    {
+      "run_id": "OWNFIX_head_formal_sylvester_verify",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 2.5757,
+      "assertion": {
+        "stdout_last_line": "ZeroDivisionError: Fraction(1, 0)"
+      },
+      "log": "log=OWNFIX_head_formal_sylvester_verify.log"
+    },
+    {
+      "run_id": "OWNT3_fix14_head_symmetry_axis_drift_v2",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.0752,
+      "assertion": {
+        "stdout_last_line": "AssertionError"
+      },
+      "log": "log=OWNT3_fix14_head_symmetry_axis_drift_v2.log"
+    },
+    {
+      "run_id": "OWNT3_fix15_head_symmetry_axis_drift_v2",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.0758,
+      "assertion": {
+        "stdout_last_line": "AssertionError"
+      },
+      "log": "log=OWNT3_fix15_head_symmetry_axis_drift_v2.log"
+    },
+    {
+      "run_id": "OWNT3_fix16_head_symmetry_axis_drift_v2",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.0768,
+      "assertion": {
+        "stdout_last_line": "AssertionError"
+      },
+      "log": "log=OWNT3_fix16_head_symmetry_axis_drift_v2.log"
+    },
+    {
+      "run_id": "OWNT3_fix17_head_symmetry_axis_drift_v2",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.0926,
+      "assertion": {
+        "stdout_last_line": "KeyError: 'dot_numerator_equals_direct_E_theta_expansion_identically'"
+      },
+      "log": "log=OWNT3_fix17_head_symmetry_axis_drift_v2.log"
+    },
+    {
+      "run_id": "OWNT3_fix19_torso_lateral_skip_instrument",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.0917,
+      "assertion": {
+        "stdout_last_line": "ModuleNotFoundError: No module named 'torso_exact'"
+      },
+      "log": "log=OWNT3_fix19_torso_lateral_skip_instrument.log"
+    },
+    {
+      "run_id": "OWNT3_fix1_torso_pseudo_root_residual",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.1749,
+      "assertion": {
+        "stdout_last_line": "TypeError: unsupported operand type(s) for +: 'decimal.Decimal' and 'float'"
+      },
+      "log": "log=OWNT3_fix1_torso_pseudo_root_residual.log"
+    },
+    {
+      "run_id": "OWNT3_fix20_torso_prototype_defect_witnesses",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.0793,
+      "assertion": {
+        "stdout_last_line": "ModuleNotFoundError: No module named 'torso_exact'"
+      },
+      "log": "log=OWNT3_fix20_torso_prototype_defect_witnesses.log"
+    },
+    {
+      "run_id": "OWNT3_fix21_torso_lateral_skip_instrument",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.0857,
+      "assertion": {
+        "stdout_last_line": "ModuleNotFoundError: No module named 'torso_exact'"
+      },
+      "log": "log=OWNT3_fix21_torso_lateral_skip_instrument.log"
+    },
+    {
+      "run_id": "OWNT3_fix22_torso_prototype_defect_witnesses",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.083,
+      "assertion": {
+        "stdout_last_line": "ModuleNotFoundError: No module named 'torso_exact'"
+      },
+      "log": "log=OWNT3_fix22_torso_prototype_defect_witnesses.log"
+    },
+    {
+      "run_id": "OWNT3_fix25_torso_lateral_skip_v2",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.1196,
+      "assertion": {
+        "stdout_last_line": "AssertionError: {'torso_lateral_candidates_def_linenos': [1162], 'active_firstlineno': 1162, 'point_roots_store_count': 2, 'point_roots_load_count': 0, 'point_roots_never_read_proved': True, 'skip_assign_lines': [1341], 'skip_if_continue_lines': [1363], 'eq_if_lines': [1214, 1318], 'eq_if_body_first_lines': [1216, 1321], 'unresolved_augassign_lines': [1329, 1371], 'source_lines_excerpt': {'1214': "
+      },
+      "log": "log=OWNT3_fix25_torso_lateral_skip_v2.log"
+    },
+    {
+      "run_id": "OWNT3_fix2_torso_pseudo_root_residual",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.1939,
+      "assertion": {
+        "stdout_last_line": "TypeError: unsupported operand type(s) for *: 'decimal.Decimal' and 'float'"
+      },
+      "log": "log=OWNT3_fix2_torso_pseudo_root_residual.log"
+    },
+    {
+      "run_id": "OWNT3_fix3_torso_pseudo_root_residual",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.169,
+      "assertion": {
+        "stdout_last_line": "TypeError: unsupported operand type(s) for *: 'decimal.Decimal' and 'float'"
+      },
+      "log": "log=OWNT3_fix3_torso_pseudo_root_residual.log"
+    },
+    {
+      "run_id": "OWNT3_fix4_torso_pseudo_root_residual",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.1698,
+      "assertion": {
+        "stdout_last_line": "TypeError: unsupported operand type(s) for *: 'float' and 'decimal.Decimal'"
+      },
+      "log": "log=OWNT3_fix4_torso_pseudo_root_residual.log"
+    },
+    {
+      "run_id": "OWNT3_fix5_torso_pseudo_root_residual_decimal",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 3.5566,
+      "assertion": {
+        "stdout_last_line": "TypeError: object of type 'Fraction' has no len()"
+      },
+      "log": "log=OWNT3_fix5_torso_pseudo_root_residual_decimal.log"
+    },
+    {
+      "run_id": "OWNT3_fix7_torso_branch_origin",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.1755,
+      "assertion": {
+        "stdout_last_line": "AssertionError"
+      },
+      "log": "log=OWNT3_fix7_torso_branch_origin.log"
+    },
+    {
+      "run_id": "OWNT3_head_full_boundary_exact",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 1.301,
+      "assertion": {
+        "stdout_last_line": "TypeError: _ip_variations() takes 2 positional arguments but 3 were given"
+      },
+      "log": "log=OWNT3_head_full_boundary_exact.log"
+    },
+    {
+      "run_id": "OWNT3_spec1_unified_comparator_verify",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.15,
+      "assertion": {
+        "stdout_last_line": "AssertionError"
+      },
+      "log": "log=OWNT3_spec1_unified_comparator_verify.log"
+    },
+    {
+      "run_id": "OWNT3_spec2_unified_comparator_verify",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.3228,
+      "assertion": {
+        "stdout_last_line": "AssertionError"
+      },
+      "log": "log=OWNT3_spec2_unified_comparator_verify.log"
+    },
+    {
+      "run_id": "OWNT3_spec3_unified_comparator_verify",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.1574,
+      "assertion": {
+        "stdout_last_line": "AssertionError: ('interior_near_small_delta_cmp_plus1', -1, 1)"
+      },
+      "log": "log=OWNT3_spec3_unified_comparator_verify.log"
+    },
+    {
+      "run_id": "OWNT3_spec4_unified_comparator_verify",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.1459,
+      "assertion": {
+        "stdout_last_line": "AssertionError: ('r_in', 'nextUp_radial_out', (0.011294872981077808, 0.0, 0.0), -1, 1)"
+      },
+      "log": "log=OWNT3_spec4_unified_comparator_verify.log"
+    },
+    {
+      "run_id": "OWNT3_spec5_unified_comparator_verify",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.1429,
+      "assertion": {
+        "stdout_last_line": "AssertionError"
+      },
+      "log": "log=OWNT3_spec5_unified_comparator_verify.log"
+    },
+    {
+      "run_id": "OWNT3_spec6_unified_comparator_verify",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.1629,
+      "assertion": {
+        "stdout_last_line": "NameError: cannot access free variable 'mut_alg_lead' where it is not associated with a value in enclosing scope"
+      },
+      "log": "log=OWNT3_spec6_unified_comparator_verify.log"
+    },
+    {
+      "run_id": "OWNT3_torso_pseudo_root_residual",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.1684,
+      "assertion": {
+        "stdout_last_line": "decimal.InvalidOperation: [<class 'decimal.DivisionUndefined'>]"
+      },
+      "log": "log=OWNT3_torso_pseudo_root_residual.log"
+    },
+    {
+      "run_id": "R2_check_certificates_144",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.2588,
+      "assertion": {
+        "all_ok": false,
+        "fail_count": 288
+      },
+      "log": "log=R2_check_certificates_144.log"
+    },
+    {
+      "run_id": "R2_run_prototype_suite",
+      "kind": "TIMEOUT",
+      "exit_code": null,
+      "duration_s": 300.0137,
+      "assertion": {
+        "stdout_last_line": "=== TIMEOUT EXPIRED AFTER 300 s ==="
+      },
+      "log": "log=R2_run_prototype_suite.log"
+    },
+    {
+      "run_id": "T3_verify_18part_reaudit_dag",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.0934,
+      "assertion": {
+        "all_ok": false,
+        "passed": 12,
+        "total": 15
+      },
+      "log": "log=T3_verify_18part_reaudit_dag.log"
+    },
+    {
+      "run_id": "UP_verify_ellipsoid_exact",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 0.2073,
+      "assertion": {
+        "stdout_last_line": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\SHAONVDEMENG\\\\AppData\\\\Local\\\\Temp\\\\q12t3sbx\\\\fakeJ\\\\deliver\\\\v035\\\\s151\\\\q12-phase1-p2-math-proof-final\\\\validation-vectors.json'"
+      },
+      "log": "log=UP_verify_ellipsoid_exact.log"
+    },
+    {
+      "run_id": "UP_verify_node_facts",
+      "kind": "NONZERO_EXIT",
+      "exit_code": 1,
+      "duration_s": 1.5162,
+      "assertion": {
+        "stdout_last_line": "Node.js v22.23.4"
+      },
+      "log": "log=UP_verify_node_facts.log"
+    }
+  ],
+  "r2_facts_recomputed": {
+    "certificate_status_counts": {
+      "overall": {
+        "PRODUCTION_CERTIFICATE_PENDING": 60,
+        "RESEARCH_VALIDATION_PARTIAL_PRODUCTION_PENDING": 84
+      },
+      "research_validation": {
+        "RESEARCH_VALIDATION_VERIFIED": 60,
+        "RESEARCH_VALIDATION_PARTIAL": 84
+      },
+      "math_proof": {
+        "PROVEN": 144
+      },
+      "production_certificate": {
+        "PRODUCTION_CERTIFICATE_PENDING": 144
+      },
+      "formal_test": {
+        "FORMAL_TEST_NOT_RUN": 144
+      }
+    },
+    "boundary_eq_degenerate": 144,
+    "evidence_ref_total": 1512,
+    "evidence_ref_missing": 0,
+    "evidence_ref_mismatch": 0,
+    "kfield_check_count": 19,
+    "palm_check_count": 16,
+    "torso_symmetry_check_count": 45,
+    "frusta_top_records": 9,
+    "frusta_summary_samples": 444,
+    "cross_validation_margin": 1e-05,
+    "fresh_cert_check_fail_count": 288,
+    "static_cert_check_all_ok": true
+  },
+  "key_sha256": {
+    "r2_certificates_144_json": "d1c951bd6164d2c01fade1927893909eb3a8e285f93dea3d1f40faca5c9cddc4",
+    "r2_build_certificates_144_py": "2060c6f1fe226ac3fd0039026fac82b735a3b07db9c7c3071aaf5f0d417581f0",
+    "t3_boundary_suite_results": "fb14664e037677134a5a436a98ff464a07aed1e3113b74af90c828eb42aee27e",
+    "t3_torso_phantom_counterexample": "e776b4fd8e1ea08f4d2da002d5a70096c0ea043d320654d8ad72091bf84ef864",
+    "t3_torso_erratum": "6aa9f04d355cf0eee37e5f1ab05a20343632968bd2a499247fa7d0d1efee7ba5"
+  }
+}

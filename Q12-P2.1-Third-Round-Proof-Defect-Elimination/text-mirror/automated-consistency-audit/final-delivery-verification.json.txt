@@ -1,0 +1,61 @@
+{
+  "schema": "q12-t3-final-delivery-verification/v1",
+  "all_ok": true,
+  "passed": 6,
+  "total": 6,
+  "checks": [
+    {
+      "name": "all_24_required_deliverables_exist",
+      "ok": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "gate_14_literals_and_not_pass",
+      "ok": true,
+      "detail": {
+        "status_counts": {
+          "NOT PASS": 6,
+          "NOT PROVEN": 3,
+          "NOT RUN": 1,
+          "PASS": 1,
+          "BLOCKED": 3
+        }
+      }
+    },
+    {
+      "name": "12_numbered_delivery_declarations",
+      "ok": true,
+      "detail": {
+        "declarations": 12
+      }
+    },
+    {
+      "name": "frozen_baseline_and_production_unchanged",
+      "ok": true,
+      "detail": {
+        "git_head": "e0171d8d45b189ed1034cab2a69570ecee786b44",
+        "diff_empty": true,
+        "zip_sha256": "4f06165a4b8e01afc0288687c3a0cfc756671b465f7e5d2858dae1b2bd5f4a67",
+        "vectors_sha256": "b796fa53e57dd581daee5e3d5b0e94f6e7c287d008497459645e5ba7afb79dbf"
+      }
+    },
+    {
+      "name": "no_new_pycache_in_T3",
+      "ok": true,
+      "detail": {
+        "pycache_dirs": []
+      }
+    },
+    {
+      "name": "automated_consistency_audit_10_of_10",
+      "ok": true,
+      "detail": {}
+    }
+  ],
+  "gate_status": "NOT PASS",
+  "recommend_pass": false,
+  "unauthorized_changes": false,
+  "note": "本验证仅针对交付包结构、门禁字面量、冻结基线/生产 SHA 与 10 项内部一致性；G-P2F-PROOF 仍为 NOT PASS。"
+}

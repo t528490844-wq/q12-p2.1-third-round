@@ -1,0 +1,12 @@
+[14:52:44] START sample_round2 seg2
+[14:52:44] built E1/C for sample_round2 seg2 dt_E1=8 du_E1=54
+[14:53:02] resultant done for sample_round2 seg2 deg=242 in 18.34s
+[14:53:31] integer gcd done for sample_round2 seg2 degG=52 in 29.03s
+Traceback (most recent call last):
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\scripts\torso_exact_resultant_audit.py", line 124, in <module>
+    n_real_01, chain_len = sturm_count_open_int(sf_int)
+                           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\scripts\torso_exact_resultant_audit.py", line 75, in sturm_count_open_int
+    assert ip_eval_frac(sf_int, lo) != 0 and ip_eval_frac(sf_int, hi) != 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

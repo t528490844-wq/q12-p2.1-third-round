@@ -1,0 +1,31 @@
+Q12-P2.1 THIRD ROUND — GPT READ FIRST
+======================================
+
+TASK: Q12-P2.1-THIRD-ROUND-PROOF-DEFECT-ELIMINATION-AND-G2-READINESS-04
+
+BOTTOM LINE (DEVELOPER SUBMISSION):
+  G-P2F-PROOF = NOT PASS (recommend_pass=false). 14 items: 1 PASS (baseline integrity only),
+  6 NOT PASS, 3 NOT PROVEN, 1 NOT RUN, 3 BLOCKED. Do NOT treat G2 prep pack as G2 authorization.
+  No unauthorized production change: frozen SHA / r1.2 ZIP / 42 vectors / git HEAD e0171d8 unchanged.
+
+READ ORDER:
+  1. FINAL-THIRD-ROUND-ENGINEERING-REPORT.md  (strict 1..12 delivery declarations)
+  2. G-P2F-PROOF-final-audit/G-P2F-PROOF-14项门禁最终审查报告.md
+  3. research-evidence-authenticity-audit/研究证据真实性12问与测试执行汇总报告.md
+  4. 18-part-proof-reaudit/18部件全量证明重新审查报告.md
+  5. TORSO-proof-closure/TORSO-11项闭环与原型缺口审计报告.md
+  6. G2-readiness-final-package/G2准入准备包与阻断说明.md
+  7. authorization-boundary-audit.md, unresolved-issues.md, reproducibility-guide.md
+
+KEY FALSIFYING EVIDENCE (research prototypes, NOT production):
+  - TORSO 3 certified status='OK'/near=True/cmp=-1 false positives vs independent Fraction interval ref
+    (torso-phantom-seam-certified-counterexample.json, torso-prototype-defect-witnesses-v2.json)
+  - 2 uncaught AssertionError('denominator zero inside candidate interval') at torso_exact.py L1238
+  - point_roots AST Store=2/Load=0; phantom seam Rs=28/125 vs true R=17/100 at yseam=0.18
+  - R2 144 certificates hardcode RESEARCH_VAL 5/7 and boundary_tests==degenerate_tests 144/144;
+    fresh check 288 sha_mismatch due to volatile elapsed_s (R2 static 1512 refs: 0 missing/0 mismatch)
+  - 94 real logged runs (34 failures/timeouts preserved); wrapper run_single_logged.py ALWAYS exits 0;
+    use <id>.meta.json exit_code/timed_out and stdout assertions, not wrapper exit status.
+
+PRIVACY / DEPLOYMENT: local files only, no ZIP, no WorkBuddy static site upload; Owner uses Trae only.
+FINAL SIGN-OFF: GPT independent technical review pending; Owner final adjudication pending.

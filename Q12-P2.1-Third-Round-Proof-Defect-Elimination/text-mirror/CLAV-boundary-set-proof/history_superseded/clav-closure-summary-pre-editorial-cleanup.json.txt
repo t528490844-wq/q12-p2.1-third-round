@@ -1,0 +1,75 @@
+{
+  "schema": "q12-t3-clav-closure-summary/v1",
+  "general_closed_set_identity_interior": "int(A∪B) = int A ∪ int B ∪ I₀，其中 I₀ = (∂A ∩ ∂B) ∩ int(A∪B)（对任意闭集 A,B ⊆ ℝⁿ 成立，无需凸性或光滑性）",
+  "general_closed_set_identity_boundary": "∂(A∪B) = [(∂A \\ int B) ∪ (∂B \\ int A)] \\ I₀",
+  "i0_exclusion_unique_use_step": "在证明 (RHS ⊆ ∂(A∪B)) 时，由 q ∉ int A、q ∉ int B 与 q ∉ I₀ 调用内部分解式推出 q ∉ int(A∪B)。删除 R2 L36 的伪蕴含 q∈∂A\\int B ⇒ q∉∂A∩∂B（及 ⇒ q∉I₀），改为显式写 \\I₀ 或用等价强形式。",
+  "rhs2_three_term_form_non_disjoint_note": "等价形式 RHS2 = (dA∧¬inIntB) ∨ (dB∧¬inIntA) ∨ (dA∧dB∧¬inIntU)（布尔核）若把第三项写为未减 I₀ 的 ∂A∩∂B，三项不互斥（机器布尔核对：满足闭集拓扑约束 C1–C4 的 10 组可实现状态中 rhs2_inner_three_terms_overlap_cases = 2）；写证明时按集合并集处理而非互斥划分。",
+  "clav_geometry_facts": {
+    "frustum_source": "regions.js L120-129 frustumFlatContains：t = ((p-A)·d)/L2 不 clamp，L123 if (t<0 || t>1) return false；L126 r = rA*u² + 2*rMid*t*u + rB*t²（二次 Bezier）；L128 ||p-(A+td)||² <= r²",
+    "r2_L22_geometry_drift": "R2 03-CLAV L22 写 t = clamp(((p-a)·L)/L², 0, 1)，与源码 L123 不一致，也与自身下一句平面圆盘端盖条件 (p-a)·L=0 自相矛盾；CLAV 的 rMid=(ra+rb)/2 使二次项系数 a_quad=0、r(t) 数值退化为线性，但 t 区间不 clamp 是实质几何差异（决定侧面与端盖平面归属）",
+    "taperedCapsule_distinction": "L132-140 taperedCapsuleContains 才是 t clamp 到 [0,1] 且 r 线性；不得与 CLAV 混用",
+    "constants": {
+      "a": "[0,23/40,0]（源码 0.575）",
+      "b_R": "[0.232,0.468,0.004]",
+      "b_L": "[-0.232,0.468,0.004]",
+      "ra": "29/500",
+      "rb": "3/50",
+      "rMid": "(ra+rb)/2=rb? exact 见下",
+      "L_R_sq": "65289/1000000"
+    },
+    "endcap_planes_not_coplanar": "左、右圆台端盖平面法向分别为 L_L 与 L_R，不共面；平面交线为 {a + s·(0,4,107) : s∈ℝ}（验证 L_R×L_L ∥ (0,4,107)，且 (0,4,107)·L_R = 4(-0.107)+107(0.004)=0）。公共圆心均为 a（镜像 -C.CLAV.a[0]=0），故 D_L∩D_R 是沿单位向量 (0,4,107)/√11465 过圆心的整直径线段，半长 ra=29/500。",
+    "I0_not_2D_open_disk": "I₀ 是三维交集中落在并集三维内部的部分（低维交线/曲面片结构），既不是二维开圆盘 int(D₀)，也不等于 R2 虚构的 D₀={q: q=a, ||q-a||<ra}（字面 q=a 单点与半径不等式自相矛盾）。端盖圆盘相对内部 int(D_R)（t_R=0 且截面半径平方 < ra²）与三维立体内部 int(Ω_R) 必须严格区分。"
+  },
+  "q0_counterexample_exact": {
+    "q0": [
+      "0",
+      "577/1000",
+      "107/2000"
+    ],
+    "tL0_tR0": [
+      "0",
+      "0"
+    ],
+    "rho2_deficit_from_ra2_exact": "1991/4000000 (>0)",
+    "q0_in_dR_minus_intL_and_in_dR_cap_dL": true,
+    "ray_escape_direction": [
+      "0",
+      "107/500",
+      "-1/125"
+    ],
+    "ray_escape_cert_cells_visited": 1,
+    "proves": "q0 ∈ ∂Ω_R \\ int Ω_L 且 q0 ∈ ∂Ω_R ∩ ∂Ω_L，直接证伪 R2 的蕴含 ∂A\\int B ⇒ 不在 ∂A∩∂B；外逃射线证书证明 q0 ∈ ∂(Ω_L∪Ω_R)，说明此类公共边界点若不做遮挡/内部核验直接写入外边界是危险的（本点恰在外边界，但属于共享内墙的点在半平面反例中会误列）。"
+  },
+  "halfplane_counterexample": "取 A={y≥0}, B={y≤0}（均为闭半平面，并集为 ℝ²，∂(A∪B)=∅）：q=(0,0) ∈ ∂A\\int B 但同时 q∈∂A∩∂B 且 q∈I₀？注意 q∈int(A∪B)=ℝ²，故 q∈I₀！（修正：半平面例的 q=(0,0) 属于 I₀，证伪的是 ⇒ q∉∂A∩∂B 与 ⇒ q∉∂B，并证明若不附 \\I₀ 仅写 (∂A\\int B)∪(∂B\\int A) 会得出整条共享直线 y=0 属于边界、而真实边界为空。本说明防止误用半平面例作为 I₀ 外的点。）",
+  "lateral_surd_points_stats": {
+    "exact_F_zero_points": 156,
+    "occluded_in_int_other": 8,
+    "in_term1_outside_other": 148,
+    "in_P_with_escape_certificate": 0,
+    "in_P_no_certificate_found": 0
+  },
+  "lateral_P_meaning": "clav_set_verification.py L252 注释定义 P := ∂Ω_L ∩ ∂Ω_R（两侧边界交集，由 q∈B\\int B=∂B 与 q∈∂A 联合判定）。156 个一般位置侧面精确 F=0 点中：8 个在对方三维内部被遮挡（由 int B ⊆ int(A∪B) 直接排除，无需外逃证书），148 个严格在对方闭集之外（∂R\\Ω_L ⊆ ∂R\\int Ω_L，均经外逃证书证明在 ∂Ω_3），0 个落在 P 上（in_P_* 均为 0 是因为一般 t 采样未命中低维交线 P，而非断言 P 为空——q0 与端盖测试已覆盖 P/I₀ 现象）。",
+  "cap_points_counts": {
+    "boundary_of_union_by_exact_escape_cert": 16,
+    "int_of_union_by_strict_int_membership": 4
+  },
+  "cap_4_interior_points_explanation": "20 个端盖测试点中 4 个在 R 侧 t=0（y=0.575 起点端盖）、rho_ratio∈{1/4,2/4,3/4,4/4} 被判 in_int_other=true，属 int(Ω_L) ⊆ int(Ω_L∪Ω_R)，由 ∂R\\int Ω_L 直接排除（不经过 I₀）。其中 rho_ratio=4/4 是 R 端盖圆周边界点落在对方三维内部的情形，直接证伪 R2 L40“公共端盖圆周全部属于 ∂Ω”的断言（两端盖本不共面，且该圆周段被左圆台吞入三维内部）。16 个其余端盖点有精确外逃证书证明属于并集边界。",
+  "boolean_checks": {
+    "boolean_identity_cases_checked": 10,
+    "rhs2_inner_three_terms_overlap_cases": 2,
+    "all_ok": true
+  },
+  "CL4_bezout_and_prototype_limits": "R2 L53 把无限二次曲面 F_R(q)=0 等同于受 t∈[0,1] 限制的侧面 S_R；L61 Γ={F_L=F_R=0} 不等于真实 ∂Ω_L∩∂Ω_R（遗漏端盖平面-侧面截交二次曲线、棱边交点与端盖平面交弦）。CL-4 的 2×2×3=12 Bézout 数对其设定的两个二次曲面加 Lagrange 叉积点乘方程（次数 1,2,3 → 次数核算为 2×2×3=12 仅在该设定下）计数有效，但不覆盖截断边界 1D 椭圆/圆与端盖圆周的 1D 驻点；QE（CL-6）证明有限可判定性存在，不证明原型已实现候选恢复与遮挡剔除（R2 原型自标 PARTIAL）。",
+  "evidence_sha256": {
+    "data/clav-set-verification.json": "96d1b49540585149aa092c224e55b1046c4e26cc67d16bbcb15f37ff9cfdd003",
+    "scripts/clav_set_verification.py": "ca4884291fb83df4b3f48cf4cdaf3b0800049ba739ab5e2710f3475c5e30258f",
+    "scripts/clav_geometry_probe.py": "d15e936bab306bc48de41aee3527240c22aa59ac66c307b40b6fc35c23050b49",
+    "clav-set-relation-diagram.svg": "4146e7b71f063e474fc9e87ef999c6394c6c6f60c97eb2e77800fe4ae321ece8"
+  },
+  "status": {
+    "math_set_lemma": "修正后证明完备（一般闭集恒等式 + CLAV 几何事实分离）",
+    "math_full_strict_iff": "半代数可判定性与外部 min/边界短路在数学层成立；Γ/交线候选完整显式枚举与截断候选计数仍未形成可执行完备算法证明闭环（L53/L61 缺陷），软件证书 NOT-PROVEN",
+    "prototype": "PARTIAL（R2 原型未实现 Γ 候选与内部遮挡剔除；外部 clav_gamma_prototype 长超时跑通 battery/cross 仅作辅助研究证据）",
+    "production_authorization": "待生产实施授权"
+  }
+}

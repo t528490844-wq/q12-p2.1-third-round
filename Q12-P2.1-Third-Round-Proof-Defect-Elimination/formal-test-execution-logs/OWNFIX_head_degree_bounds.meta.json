@@ -1,0 +1,39 @@
+{
+ "id": "OWNFIX_head_degree_bounds",
+ "command": [
+  "C:\\Users\\SHAONVDEMENG\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis\\deliver\\v035\\s151\\Q12-P2.1-Third-Round-Proof-Defect-Elimination\\HEAD-resultant-degree-proof\\scripts\\head_degree_bounds.py"
+ ],
+ "cwd": "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis\\deliver\\v035\\s151\\Q12-P2.1-Third-Round-Proof-Defect-Elimination\\HEAD-resultant-degree-proof\\scripts",
+ "timeout_s": 300,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T07:22:44.287739+00:00",
+ "end_utc": "2026-12-25T07:25:08.105520+00:00",
+ "duration_s": 143.8178,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "OWNFIX_head_degree_bounds.log",
+ "log_sha256": "8193cd395167ea40b60622fbba71f12350729ced950934f900f83f7089a0d296",
+ "log_bytes": 1618,
+ "files_created": [
+  "head-degree-bounds-summary.json"
+ ],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {
+  "head-degree-bounds-summary.json": "a05ccc6771e9b39a17077a73ca827a90bd26838f180561b71626ea6cf6a73816"
+ },
+ "modified_file_sha256": {},
+ "saved_artifacts": {
+  "head-degree-bounds-summary.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNFIX_head_degree_bounds/f000_head-degree-bounds-summary.json",
+   "sha256": "a05ccc6771e9b39a17077a73ca827a90bd26838f180561b71626ea6cf6a73816",
+   "bytes": 913
+  }
+ }
+}

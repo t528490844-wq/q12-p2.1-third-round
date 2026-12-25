@@ -1,0 +1,48 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -B C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\CLAV-boundary-set-proof\scripts\clav_set_verification.py
+=== CWD: C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\CLAV-boundary-set-proof\scripts
+=== START_UTC: 2026-12-25T06:50:04.660510+00:00
+
+{
+ "all_ok": true,
+ "logic_checks": 10,
+ "rhs2_overlap_cases": 2,
+ "cap_counts": {
+  "boundary_of_union_by_exact_escape_cert": 16,
+  "int_of_union_by_strict_int_membership": 4
+ },
+ "test1": {
+  "name": "CLAV_exact_counterexample_to_round2_implication",
+  "q0": [
+   "0",
+   "577/1000",
+   "107/2000"
+  ],
+  "q0_on_cap_intersection_line_t0": true,
+  "rho2_less_than_ra2_exact": true,
+  "tL0": "0",
+  "tR0": "0",
+  "q0_in_int_cap_disk_of_R": true,
+  "q0_not_in_int_L": true,
+  "q0_in_dR_minus_intL": true,
+  "q0_in_dR_cap_dL": true,
+  "ray_escape_direction": [
+   "0",
+   "107/500",
+   "-1/125"
+  ],
+  "ray_escape_cert_ok": true,
+  "ray_escape_cert_meta": {
+   "cells_visited": 1,
+   "max_depth_used": 0
+  },
+  "q0_in_closed_union": true,
+  "certifies_q0_in_boundary_of_union_and_implication_false": true
+ },
+ "lat_stats": {
+  "exact_F_zero_points": 156,
+  "occluded_in_int_other": 8,
+  "in_term1_outside_other": 148,
+  "in_P_with_escape_certificate": 0,
+  "in_P_no_certificate_found": 0
+ }
+}

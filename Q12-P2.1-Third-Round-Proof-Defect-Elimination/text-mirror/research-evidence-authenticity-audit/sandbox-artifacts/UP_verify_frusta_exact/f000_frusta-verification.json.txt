@@ -1,0 +1,92 @@
+{
+  "kind": "frusta_exact_near_prototype_verification_not_production_test",
+  "timestamp_utc": "2026-12-25T06:48:08Z",
+  "parts": [
+    {
+      "part_id": 2,
+      "label": "cap_bottom_exact_tie",
+      "near": true,
+      "info": {
+        "lateral_root_count": 1,
+        "point_roots": 1,
+        "intervals_checked": 0,
+        "proof_kind": "disk_tie",
+        "rho2_is_square": true
+      },
+      "ok": true
+    },
+    {
+      "part_id": 2,
+      "label": "cap_top_exact_tie",
+      "near": true,
+      "info": {
+        "lateral_root_count": 1,
+        "point_roots": 1,
+        "intervals_checked": 0,
+        "proof_kind": "disk_tie",
+        "rho2_is_square": true
+      },
+      "ok": true
+    },
+    {
+      "part_id": 2,
+      "random_and_structured_points_tested": 88,
+      "surd_field_cases": 37,
+      "decimal_oracle_mismatches": 0,
+      "ok": true
+    },
+    {
+      "part_id": 8,
+      "random_and_structured_points_tested": 89,
+      "surd_field_cases": 82,
+      "decimal_oracle_mismatches": 0,
+      "ok": true
+    },
+    {
+      "part_id": 9,
+      "random_and_structured_points_tested": 89,
+      "surd_field_cases": 82,
+      "decimal_oracle_mismatches": 0,
+      "ok": true
+    },
+    {
+      "part_id": 12,
+      "random_and_structured_points_tested": 89,
+      "surd_field_cases": 40,
+      "decimal_oracle_mismatches": 0,
+      "ok": true
+    },
+    {
+      "part_id": 13,
+      "random_and_structured_points_tested": 89,
+      "surd_field_cases": 40,
+      "decimal_oracle_mismatches": 0,
+      "ok": true
+    },
+    {
+      "part_id": 2,
+      "label": "neck_binary64_delta_cap_tie_-1",
+      "ok": true,
+      "info": {
+        "lateral_root_count": 1,
+        "point_roots": 1,
+        "intervals_checked": 0,
+        "proof_kind": "disk_tie",
+        "rho2_is_square": true
+      }
+    },
+    {
+      "part_id": 2,
+      "label": "neck_binary64_delta_cap_tie_1",
+      "ok": true,
+      "info": {
+        "lateral_root_count": 1,
+        "point_roots": 1,
+        "intervals_checked": 0,
+        "proof_kind": "disk_tie",
+        "rho2_is_square": true
+      }
+    }
+  ],
+  "all_ok": true
+}

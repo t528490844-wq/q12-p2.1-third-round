@@ -1,0 +1,52 @@
+{
+  "kind": "prototype_independent_float_oracle_cross_validation",
+  "margin": 1e-05,
+  "delta": 0.004330127018922193,
+  "timestamp_utc": "2026-12-25T06:48:18Z",
+  "ellipsoid": [
+    {
+      "summary": true,
+      "checked": 42,
+      "skipped": 0,
+      "mismatches": 0,
+      "ok": true
+    }
+  ],
+  "frustum": [
+    {
+      "summary": true,
+      "checked": 30,
+      "skipped": 0,
+      "mismatches": 0,
+      "ok": true
+    }
+  ],
+  "capsule": [
+    {
+      "summary": true,
+      "checked": 36,
+      "skipped": 0,
+      "mismatches": 0,
+      "ok": true
+    }
+  ],
+  "torso_side_poly": [
+    {
+      "summary": true,
+      "checked": 27,
+      "skipped": 0,
+      "mismatches": 0,
+      "ok": true
+    }
+  ],
+  "head": [
+    {
+      "summary": true,
+      "checked": 12,
+      "skipped": 0,
+      "mismatches": 0,
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

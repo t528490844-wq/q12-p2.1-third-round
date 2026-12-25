@@ -1,0 +1,48 @@
+=== COMMAND: node C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-p1-adjudication-integration-p2-1-research\scripts\verify_node_facts.mjs
+=== CWD: C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-p1-adjudication-integration-p2-1-research\scripts
+=== START_UTC: 2026-12-25T06:52:45.893796+00:00
+=== EXTRA SANDBOX INPUTS COPIED: [{"rel": "q12-phase1-p2-math-proof-final/validation-vectors.json", "sha256": "5a17ec8353b57836ea344d6bdafcd952692fadc801f9f05151055ffdca460332", "bytes": 37402}, {"rel": "q12-phase0-baseline-lock/baseline/Q12-Engineering-Readiness-r1.2-Evaluated-Integrity.zip", "sha256": "4f06165a4b8e01afc0288687c3a0cfc756671b465f7e5d2858dae1b2bd5f4a67", "bytes": 331145}] ===
+=== GIT_DIR/GIT_WORK_TREE set to real Jarvis for read-only git queries only ===
+
+warning: in the working copy of 'jarvis/ui/shapes/abstract_humanoid.js', LF will be replaced by CRLF the next time Git touches it
+{
+  "exports_count": {
+    "ruleVersion_namespace_keys": 32,
+    "regions_namespace_keys": 34,
+    "denseGrid_namespace_keys": 18,
+    "hash_namespace_keys": 8,
+    "denseGrid_has_E_SDF_part_id_18_semantic_bit": 131072,
+    "part_18_mask_hex": "0x00020000"
+  },
+  "derived_rule_id_candidate": {
+    "mode_0": {
+      "derived_id": "q12-r12-61de980fd2888ee1e42b6d64",
+      "canonical_utf8_bytes": 752
+    },
+    "mode_1": {
+      "derived_id": "q12-r12-a73056563d0bf3e9e9ce3c5d",
+      "canonical_utf8_bytes": 752
+    }
+  },
+  "unknown_near_sdf_rule_accepted": true,
+  "overrides_id_overrides_derived_id": true,
+  "top_keys": 11,
+  "summary_keys": 19,
+  "ood_near": [
+    0,
+    0,
+    0
+  ],
+  "near_cases": {
+    "TV-NEAR-01": {
+      "raw_near": false,
+      "f32_near": true,
+      "coord_near": true
+    },
+    "TV-NEAR-02": {
+      "raw_near": false,
+      "f32_near": false,
+      "coord_near": false
+    }
+  }
+}

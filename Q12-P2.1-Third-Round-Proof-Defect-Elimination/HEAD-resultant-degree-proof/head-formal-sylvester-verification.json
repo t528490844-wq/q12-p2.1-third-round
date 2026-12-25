@@ -1,0 +1,63 @@
+{
+ "pieces": {
+  "I": {
+   "formal_sylvester_deg_r_orders": [
+    4,
+    4
+   ],
+   "formal_w_sylvester_orders": [
+    12,
+    2
+   ],
+   "formal_w_matrix_size": 14,
+   "node_count": 142,
+   "deg_r_A_across_nodes_set": [
+    4
+   ],
+   "deg_r_B_across_nodes_set": [
+    4
+   ],
+   "min_deg_w_R1_across_nodes": 12,
+   "max_deg_w_R1_across_nodes": 12,
+   "nodes_where_trimmed_poly_resultant_differs_from_formal_14x14_count": 0,
+   "nodes_where_trimmed_differs": [],
+   "R_saved_matches_formal_values_at_all_142_nodes": true,
+   "mismatch_count": 0,
+   "interpolation_of_formal_values_identical_to_saved_R_coefficients": true,
+   "deg_of_interpolated_formal_R": 128,
+   "sylvester_bound": 128,
+   "deg_le_bound_verified": true,
+   "elapsed_s": 2.175
+  },
+  "II": {
+   "formal_sylvester_deg_r_orders": [
+    4,
+    4
+   ],
+   "formal_w_sylvester_orders": [
+    12,
+    2
+   ],
+   "formal_w_matrix_size": 14,
+   "node_count": 142,
+   "deg_r_A_across_nodes_set": [
+    4
+   ],
+   "deg_r_B_across_nodes_set": [
+    4
+   ],
+   "min_deg_w_R1_across_nodes": 12,
+   "max_deg_w_R1_across_nodes": 12,
+   "nodes_where_trimmed_poly_resultant_differs_from_formal_14x14_count": 0,
+   "nodes_where_trimmed_differs": [],
+   "R_saved_matches_formal_values_at_all_142_nodes": true,
+   "mismatch_count": 0,
+   "interpolation_of_formal_values_identical_to_saved_R_coefficients": true,
+   "deg_of_interpolated_formal_R": 32,
+   "sylvester_bound": 32,
+   "deg_le_bound_verified": true,
+   "elapsed_s": 1.682
+  }
+ },
+ "all_ok": true
+}

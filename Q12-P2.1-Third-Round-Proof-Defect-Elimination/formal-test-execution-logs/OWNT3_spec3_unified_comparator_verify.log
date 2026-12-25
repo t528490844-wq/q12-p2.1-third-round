@@ -1,0 +1,12 @@
+=== COMMAND: python -X utf8 -B -I scripts/unified_comparator_spec_verify.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/strict-iff-comparator-unified-spec
+=== START_UTC: 2026-12-25T15:34:26.603217+00:00
+
+Traceback (most recent call last):
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\strict-iff-comparator-unified-spec\scripts\unified_comparator_spec_verify.py", line 831, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\strict-iff-comparator-unified-spec\scripts\unified_comparator_spec_verify.py", line 543, in main
+    assert cmp_v == exp_cmp, (name, cmp_v, exp_cmp)
+           ^^^^^^^^^^^^^^^^
+AssertionError: ('interior_near_small_delta_cmp_plus1', -1, 1)

@@ -1,0 +1,39 @@
+{
+ "id": "T3_verify_semantic_mapping",
+ "command": [
+  "python",
+  "-B",
+  "-X",
+  "utf8",
+  "-I",
+  "C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/mathematical-to-software-semantic-mapping/scripts/verify_semantic_mapping.py"
+ ],
+ "cwd": "C:/Users/SHAONVDEMENG/Desktop/Jarvis",
+ "timeout_s": 120,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T16:18:45.806007+00:00",
+ "end_utc": "2026-12-25T16:18:45.902776+00:00",
+ "duration_s": 0.0968,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "T3_verify_semantic_mapping.log",
+ "log_sha256": "a7c0ec24721e203bb0385d4c066d58dcb2fa51aae9a26af2671e0f752f65e138",
+ "log_bytes": 352,
+ "files_created": [
+  "semantic-mapping-verification.json"
+ ],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {
+  "semantic-mapping-verification.json": "502a5ffb5cc524090a1fbc25e85c296e4cf7e2318aeaec1e5a3dc5d3cc11b73e"
+ },
+ "modified_file_sha256": {},
+ "saved_artifacts": {
+  "semantic-mapping-verification.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/T3_verify_semantic_mapping/f000_semantic-mapping-verification.json",
+   "sha256": "502a5ffb5cc524090a1fbc25e85c296e4cf7e2318aeaec1e5a3dc5d3cc11b73e",
+   "bytes": 1687
+  }
+ }
+}

@@ -1,0 +1,26 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -B C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-p1-adjudication-integration-p2-1-research\scripts\verify_ellipsoid_exact.py
+=== CWD: C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-p1-adjudication-integration-p2-1-research\scripts
+=== START_UTC: 2026-12-25T06:52:44.607455+00:00
+=== EXTRA SANDBOX INPUTS COPIED: [{"rel": "q12-phase1-p2-math-proof-final/validation-vectors.json", "sha256": "5a17ec8353b57836ea344d6bdafcd952692fadc801f9f05151055ffdca460332", "bytes": 37402}, {"rel": "q12-phase0-baseline-lock/baseline/Q12-Engineering-Readiness-r1.2-Evaluated-Integrity.zip", "sha256": "4f06165a4b8e01afc0288687c3a0cfc756671b465f7e5d2858dae1b2bd5f4a67", "bytes": 331145}] ===
+
+V-ELL-01 OK near(test_delta)= False proof= all_candidates_strictly_gt dmin_ok= True dt= 0.021
+V-ELL-02 OK near(test_delta)= False proof= all_candidates_strictly_gt dmin_ok= True dt= 0.002
+V-ELL-03 OK near(test_delta)= False proof= all_candidates_strictly_gt dmin_ok= True dt= 0.015
+V-ELL-04 OK near(test_delta)= False proof= all_candidates_strictly_gt dmin_ok= True dt= 0.001
+V-ELL-05 OK near(test_delta)= False proof= all_candidates_strictly_gt dmin_ok= True dt= 0.002
+V-ELL-06 OK near(test_delta)= False proof= all_candidates_strictly_gt dmin_ok= True dt= 0.027
+V-ELL-07 OK near(test_delta)= False proof= all_candidates_strictly_gt dmin_ok= True dt= 0.017
+V-ELL-08 OK near(test_delta)= False proof= all_candidates_strictly_gt dmin_ok= True dt= 0.0
+TIE-B64 R=1/64 p_in=R-delta_f64 exact tie ok= True proof= regular_tie
+TIE-B64 R=1/64 p_out=R+delta_f64 exact tie ok= True proof= regular_tie
+TIE-B64 p_in next_up (d<delta) ok= True proof= regular_lt
+TIE-B64 p_in next_down (d>delta) ok= True proof= all_candidates_strictly_gt
+TIE-B64 p_out next_up (d>delta) ok= True proof= all_candidates_strictly_gt
+TIE-B64 p_out next_down (d<delta) ok= True proof= regular_lt
+AXIS-TIE 0 1 True regular_tie 2
+AXIS-TIE 0 -1 True regular_tie 2
+AXIS-TIE 1 1 True regular_tie 2
+AXIS-TIE 1 -1 True regular_tie 2
+AXIS-TIE 2 1 True regular_tie 2
+AXIS-TIE 2 -1 True regular_tie 2
+ALL_OK = True

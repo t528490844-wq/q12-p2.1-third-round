@@ -1,0 +1,77 @@
+{
+ "id": "OWNT3_fix26_torso_prototype_witnesses_v2",
+ "command": [
+  "python",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "-I",
+  "scripts/torso_prototype_defect_witnesses.py"
+ ],
+ "cwd": "C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/TORSO-proof-closure",
+ "timeout_s": 1800,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T15:39:47.751960+00:00",
+ "end_utc": "2026-12-25T15:54:26.394864+00:00",
+ "duration_s": 878.6429,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "OWNT3_fix26_torso_prototype_witnesses_v2.log",
+ "log_sha256": "924c25ac2b6d1275920007bdeb4e7cda58b1a6d2e6a9e43599db4205503acd51",
+ "log_bytes": 2479,
+ "files_created": [
+  "data/torso-lateral-skip-instrument-v2.json",
+  "data/torso-phantom-seam-certified-counterexample.json",
+  "data/torso-prototype-defect-witnesses-v2.json",
+  "scripts/torso_phantom_seam_single_witness.py"
+ ],
+ "files_modified": [
+  "scripts/torso_lateral_skip_instrument.py",
+  "scripts/torso_prototype_defect_witnesses.py"
+ ],
+ "files_deleted": [],
+ "created_file_sha256": {
+  "data/torso-lateral-skip-instrument-v2.json": "3c2e1a82a2d8ea8d5ac8903eca143c2110ab1e5c5035abce044ed354b321d8e6",
+  "data/torso-phantom-seam-certified-counterexample.json": "e776b4fd8e1ea08f4d2da002d5a70096c0ea043d320654d8ad72091bf84ef864",
+  "data/torso-prototype-defect-witnesses-v2.json": "ef866ea72a921e79a1ed8d28a3c3d8f03e381f20f0298b6650636ea42bf227ad",
+  "scripts/torso_phantom_seam_single_witness.py": "cd516f1b68c927399a31d206540bb716a507ab6fa85a8e305fcf8a6da1cba1fe"
+ },
+ "modified_file_sha256": {
+  "scripts/torso_lateral_skip_instrument.py": "b2e6030ad81e0a1c42bb636066fe621023c3517dbb0c540535cd0160b2fd11d9",
+  "scripts/torso_prototype_defect_witnesses.py": "b5681d9c0451818d484c1ecd60e7ade0f92d15054733ee16f40b68eaf8326866"
+ },
+ "saved_artifacts": {
+  "data/torso-lateral-skip-instrument-v2.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNT3_fix26_torso_prototype_witnesses_v2/f000_torso-lateral-skip-instrument-v2.json",
+   "sha256": "3c2e1a82a2d8ea8d5ac8903eca143c2110ab1e5c5035abce044ed354b321d8e6",
+   "bytes": 14064
+  },
+  "data/torso-phantom-seam-certified-counterexample.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNT3_fix26_torso_prototype_witnesses_v2/f001_torso-phantom-seam-certified-counterexample.json",
+   "sha256": "e776b4fd8e1ea08f4d2da002d5a70096c0ea043d320654d8ad72091bf84ef864",
+   "bytes": 2302
+  },
+  "data/torso-prototype-defect-witnesses-v2.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNT3_fix26_torso_prototype_witnesses_v2/f002_torso-prototype-defect-witnesses-v2.json",
+   "sha256": "ef866ea72a921e79a1ed8d28a3c3d8f03e381f20f0298b6650636ea42bf227ad",
+   "bytes": 27027
+  },
+  "scripts/torso_phantom_seam_single_witness.py": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNT3_fix26_torso_prototype_witnesses_v2/f003_torso_phantom_seam_single_witness.py",
+   "sha256": "cd516f1b68c927399a31d206540bb716a507ab6fa85a8e305fcf8a6da1cba1fe",
+   "bytes": 6968
+  },
+  "scripts/torso_lateral_skip_instrument.py": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNT3_fix26_torso_prototype_witnesses_v2/f004_torso_lateral_skip_instrument.py",
+   "sha256": "b2e6030ad81e0a1c42bb636066fe621023c3517dbb0c540535cd0160b2fd11d9",
+   "bytes": 11336
+  },
+  "scripts/torso_prototype_defect_witnesses.py": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNT3_fix26_torso_prototype_witnesses_v2/f005_torso_prototype_defect_witnesses.py",
+   "sha256": "b5681d9c0451818d484c1ecd60e7ade0f92d15054733ee16f40b68eaf8326866",
+   "bytes": 17592
+  }
+ }
+}

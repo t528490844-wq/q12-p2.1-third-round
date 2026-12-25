@@ -1,0 +1,39 @@
+{
+ "id": "OWNT3_fix17_head_symmetry_axis_drift_v2",
+ "command": [
+  "python",
+  "-X",
+  "utf8",
+  "-B",
+  "-I",
+  "scripts/head_symmetry_axis_drift_verify.py"
+ ],
+ "cwd": "C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/HEAD-resultant-degree-proof",
+ "timeout_s": 300,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T08:21:14.374218+00:00",
+ "end_utc": "2026-12-25T08:21:14.466831+00:00",
+ "duration_s": 0.0926,
+ "exit_code": 1,
+ "timed_out": false,
+ "log_file": "OWNT3_fix17_head_symmetry_axis_drift_v2.log",
+ "log_sha256": "24afff0106e48e3006ae206d7d333090476fc71f222e0f17161674b578bde257",
+ "log_bytes": 1354,
+ "files_created": [],
+ "files_modified": [
+  "head-symmetry-axis-drift-verification.json"
+ ],
+ "files_deleted": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {
+  "head-symmetry-axis-drift-verification.json": "4b643814da71b650388f913e242b7e3c4a4b85ae8551c91d2f2cc812670eb4b8"
+ },
+ "saved_artifacts": {
+  "head-symmetry-axis-drift-verification.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNT3_fix17_head_symmetry_axis_drift_v2/f000_head-symmetry-axis-drift-verification.json",
+   "sha256": "4b643814da71b650388f913e242b7e3c4a4b85ae8551c91d2f2cc812670eb4b8",
+   "bytes": 7016
+  }
+ }
+}

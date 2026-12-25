@@ -1,0 +1,8 @@
+=== COMMAND: C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe -X utf8 -u -B head_lagrange36_corrected.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/HEAD-resultant-degree-proof/scripts
+=== START_UTC: 2026-12-25T07:35:58.883159+00:00
+
+upstream test params: {"R_up_deg": 36, "R_up_open_roots_pieceI": 1, "R_corr_deg": 36, "R_corr_open_roots_pieceI": 1, "common_gcd_deg": 3, "R_up_equals_R_corr": false}
+round3 piece I: {"deg_R_actual": 36, "deg_R_sf": 33, "R_sf_real_roots_this_piece_open": 1, "K_equals_scalar_times_R_verified": true, "surface_constraint_residual_divisible_by_sf_R_exact": true, "gcd_deg_sf_with_dG": 3, "gcd_deg_sf_with_D_rx": 0, "gcd_deg_sf_with_D_rz": 0, "candidate_d2_intervals_pairwise_disjoint_tie_excluded": true, "unique_global_min_among_interior_stationary_proved": true}
+round3 piece II: {"deg_R_actual": 6, "deg_R_sf": 6, "R_sf_real_roots_this_piece_open": 1, "K_equals_scalar_times_R_verified": true, "surface_constraint_residual_divisible_by_sf_R_exact": true, "gcd_deg_sf_with_dG": 0, "gcd_deg_sf_with_D_rx": 0, "gcd_deg_sf_with_D_rz": 0, "candidate_d2_intervals_pairwise_disjoint_tie_excluded": true, "unique_global_min_among_interior_stationary_proved": true}
+ALL_CORE_OK True elapsed_s 5.9444

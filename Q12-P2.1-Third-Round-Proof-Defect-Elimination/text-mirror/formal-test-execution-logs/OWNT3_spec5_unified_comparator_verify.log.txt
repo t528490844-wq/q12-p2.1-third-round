@@ -1,0 +1,12 @@
+=== COMMAND: python -X utf8 -B -I scripts/unified_comparator_spec_verify.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/strict-iff-comparator-unified-spec
+=== START_UTC: 2026-12-25T15:34:47.315972+00:00
+
+Traceback (most recent call last):
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\strict-iff-comparator-unified-spec\scripts\unified_comparator_spec_verify.py", line 834, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\strict-iff-comparator-unified-spec\scripts\unified_comparator_spec_verify.py", line 617, in main
+    assert set(witness_map.keys()) == {(-1, -1), (-1, 0), (-1, 1), (0, -1), (1, -1), (1, 0), (1, 1)}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

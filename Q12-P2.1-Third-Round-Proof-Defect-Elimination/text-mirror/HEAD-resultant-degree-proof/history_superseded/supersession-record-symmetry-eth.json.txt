@@ -1,0 +1,14 @@
+{
+  "record_type": "supersession-record",
+  "superseded_items": [
+    {
+      "path": "history_superseded/superseded_crossproduct_form__head_symmetry_axis_drift_verify.py",
+      "reason": "v1 computed E_theta via cross-product det(q-p, dq/dtau) instead of directly expanding R2 L48 partial derivative E_theta = 2a sin(theta)(dx - a cos(theta)) - 2b cos(theta)(dz - b sin(theta)); both give degree 4 after clearing denominators (dtheta/dtau = 2/(1+tau^2) relates them), v2 verifies BOTH and their exact algebraic relation, plus symbolic coefficient formula."
+    },
+    {
+      "path": "history_superseded/superseded_crossproduct_form__head-symmetry-axis-drift-verification.json",
+      "reason": "superseded by v2 schema q12-t3-head-symmetry-axis-drift/v2 with explicit R2 L48 polynomial identity check and L67 accidental-agreement clarification"
+    }
+  ],
+  "original_files_retained_unmodified_at_history_path": true
+}

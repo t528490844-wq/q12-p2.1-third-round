@@ -1,0 +1,15 @@
+{
+  "archived_from_unlogged_direct_debug_run": true,
+  "reason_not_hidden": "首次直接调试运行 104/106 断言通过（exit=1，all_ok=false），按规则原样归档后再修正并重跑正式日志化测试",
+  "original_test_result_sha256": "5726cb6cc1e284851d83ce7956361d7729611b723d7b81d04dcd9ced72092242",
+  "failed_assertions": [
+    {
+      "id": "BC-14 t3_hand_nonconvexity_certificate_20_segments_all_certified",
+      "root_cause": "hnc[\"segments\"] 是长度为 20 的列表而非整数 20，断言写成了 hnc.get(\"segments\")==20"
+    },
+    {
+      "id": "BC-17 float_c_squared_plus_s_squared_minus_1_not_exact_zero",
+      "root_cause": "预设 binary64 c²+s²-1 非零是错误的：本例 Math.cos(0.21) 与 Math.sin(0.21) 的浮点组合恰好舍入到精确 0.0；正确且更强的检验是分别证 Math.cos/Math.sin 均不等于精确超越值 cos(21/100), sin(21/100)，并用 c²+s²==1 浮点巧合反证浮点恒等式不能认证精确三角常数"
+    }
+  ]
+}

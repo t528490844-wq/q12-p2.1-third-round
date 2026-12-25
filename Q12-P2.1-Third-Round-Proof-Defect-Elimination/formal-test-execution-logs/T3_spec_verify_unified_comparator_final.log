@@ -1,0 +1,6 @@
+=== COMMAND: python -B -X utf8 -I C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/strict-iff-comparator-unified-spec/scripts/unified_comparator_spec_verify.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis
+=== START_UTC: 2026-12-25T16:13:11.102527+00:00
+
+WROTE C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\strict-iff-comparator-unified-spec\unified-comparator-verification.json
+all_ok = True | tie36 = 36 | agg363 = 363 | mutants rejected = 20

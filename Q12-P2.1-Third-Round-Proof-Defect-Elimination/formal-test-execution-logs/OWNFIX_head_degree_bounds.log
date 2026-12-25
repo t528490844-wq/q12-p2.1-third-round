@@ -1,0 +1,61 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -u -B C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts\head_degree_bounds.py
+=== CWD: C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts
+=== START_UTC: 2026-12-25T07:22:44.287739+00:00
+
+{
+ "I": {
+  "deg_A": {
+   "deg_v": 6,
+   "deg_w": 2,
+   "deg_r": 4
+  },
+  "deg_B": {
+   "deg_v": 7,
+   "deg_w": 1,
+   "deg_r": 4
+  },
+  "deg_C0": {
+   "deg_v": 2,
+   "deg_w": 2,
+   "deg_r": 0
+  },
+  "deg_r_A_when_dz0": 3,
+  "deg_r_A_when_axis_dx_dz0": 3,
+  "deg_w_R1_sylvester_bound": 12,
+  "deg_v_R1_sylvester_bound": 52,
+  "deg_v_R_sylvester_bound": 128,
+  "lc_A_deg_r_str": {
+   "v^0*w^1": "-37944/296875",
+   "v^1*w^1": "-5952/296875",
+   "v^2*w^1": "8928/296875",
+   "v^3*w^1": "7936/296875"
+  }
+ },
+ "II": {
+  "deg_A": {
+   "deg_v": 0,
+   "deg_w": 2,
+   "deg_r": 4
+  },
+  "deg_B": {
+   "deg_v": 1,
+   "deg_w": 1,
+   "deg_r": 4
+  },
+  "deg_C0": {
+   "deg_v": 2,
+   "deg_w": 2,
+   "deg_r": 0
+  },
+  "deg_r_A_when_dz0": 3,
+  "deg_r_A_when_axis_dx_dz0": 3,
+  "deg_w_R1_sylvester_bound": 12,
+  "deg_v_R1_sylvester_bound": 4,
+  "deg_v_R_sylvester_bound": 32,
+  "lc_A_deg_r_str": {
+   "v^0*w^1": "-62/475"
+  }
+ }
+}
+iso sample keys/type: <class 'list'> 5 ['type', 'lo', 'hi']
+numeric best d2= 0.04158313258558762 refined v= 0.27055069247858105 theta= -0.981498641281138 refined d2= 0.04158246463381249

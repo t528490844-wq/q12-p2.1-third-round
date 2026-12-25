@@ -1,0 +1,94 @@
+{
+ "schema": "q12-t3-18part-reaudit-dag-verification/v1",
+ "all_ok": true,
+ "checks_total": 14,
+ "checks_passed": 14,
+ "checks": [
+  {
+   "check": "dimension_names_exact_16",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "parts_count_18_ids_1_to_18",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "all_parts_16_dims_exact",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "every_dim_nonempty_status",
+   "ok": true,
+   "detail": {
+    "min_finding_len": 24
+   }
+  },
+  {
+   "check": "six_column_keys_exact",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "md_matrix_has_18_rows_each_6_cells",
+   "ok": true,
+   "detail": {
+    "rows": 18,
+    "unescaped_pipe_counts": [
+     7
+    ]
+   }
+  },
+  {
+   "check": "no_missing_dependency_ids",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "dag_acyclic_kahn_complete",
+   "ok": true,
+   "detail": {
+    "nodes": 125,
+    "topo_len": 125
+   }
+  },
+  {
+   "check": "no_proven_node_depends_on_refuted_or_unproven",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "production_regions_sha_unchanged",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "production_ruleVersion_sha_unchanged",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "production_has_no_proposed_exports_yet",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "r2_torso_point_roots_load_zero_independently_recomputed",
+   "ok": true,
+   "detail": {
+    "load_count": 0
+   }
+  },
+  {
+   "check": "r2_144_boundary_eq_degenerate_recomputed",
+   "ok": true,
+   "detail": null
+  }
+ ],
+ "input_sha256": {
+  "18-part-reaudit.json": "063ebe7ad4e6bacdf32cf47ce4eed64458760a79cd80b900333a8eb373953ac1",
+  "18部件全量证明重新审查报告.md": "a6ab10ae82c592fded3fa7729a3c08fcea0108c5f993bfc5de6cae877304bc7f"
+ }
+}

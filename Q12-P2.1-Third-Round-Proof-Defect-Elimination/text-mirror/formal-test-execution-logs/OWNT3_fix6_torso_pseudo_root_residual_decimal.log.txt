@@ -1,0 +1,9 @@
+=== COMMAND: C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe -X utf8 -u -B torso_pseudo_root_residual_verify.py
+=== CWD: C://Users//SHAONVDEMENG//Desktop//Jarvis//deliver//v035//s151//Q12-P2.1-Third-Round-Proof-Defect-Elimination//TORSO-proof-closure//scripts
+=== START_UTC: 2026-12-25T07:56:18.697090+00:00
+
+degenerate_axis seg 2 roots found: 0 pigeonhole: True nonzero residual count: 0 elapsed: 0.73
+degenerate_axis seg 5 roots found: 0 pigeonhole: True nonzero residual count: 0 elapsed: 1.35
+sample_round2 seg 2 roots found: 3 pigeonhole: True nonzero residual count: 3 elapsed: 1.44
+sample_round2 seg 5 roots found: 1 pigeonhole: True nonzero residual count: 1 elapsed: 2.03
+WROTE C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\data\torso-pseudo-root-residual-check.json any_nonzero_residual_certified= True

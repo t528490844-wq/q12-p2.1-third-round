@@ -1,0 +1,46 @@
+piece I first v eval ok, R1 deg=12, R(v) len=1
+{"piece": "I", "deg_R": 128, "deg_R_sf": 33, "max_R1_deg_w": 12, "deg_v_R_sylvester_bound": 128, "deg_w_R1_sylvester_bound": 12, "interpolation_nodes": 132, "R_sf_real_roots_all": 5, "R_sf_real_roots_in_piece_domain_open": 1, "mult_at_-1": 28, "mult_at_+1": 10, "mult_at_seam_1/4": 0, "mult_at_0": 0, "max_coeff_numerator_bits": 516, "isolated_root_intervals_in_piece_domain_count": 1, "extra_10_nodes_check_ok": true, "elapsed_s": 220.342}
+piece II first v eval ok, R1 deg=12, R(v) len=1
+{"piece": "II", "deg_R": 32, "deg_R_sf": 8, "max_R1_deg_w": 12, "deg_v_R_sylvester_bound": 32, "deg_w_R1_sylvester_bound": 12, "interpolation_nodes": 132, "R_sf_real_roots_all": 4, "R_sf_real_roots_in_piece_domain_open": 1, "mult_at_-1": 10, "mult_at_+1": 10, "mult_at_seam_1/4": 0, "mult_at_0": 0, "max_coeff_numerator_bits": 220, "isolated_root_intervals_in_piece_domain_count": 1, "extra_10_nodes_check_ok": true, "elapsed_s": 3.835}
+chart B I {'deg_A': [6, 2, 4], 'deg_B': [7, 1, 4], 'vR1_bound': 52, 'wR1_bound': 12, 'vR_sylvester_bound': 128}
+chart B II {'deg_A': [0, 2, 4], 'deg_B': [1, 1, 4], 'vR1_bound': 4, 'wR1_bound': 12, 'vR_sylvester_bound': 32}
+I deg Q= 31 real roots all= 3 in open piece= 1
+   root mid: -0.9361934708974317 interval width: 0.0
+II deg Q= 6 real roots all= 2 in open piece= 1
+   root mid: 0.2705506924340502 interval width: 0.0
+I max deg v/w/r A: 6 2 4 B: 7 1 4
+  lc_r4_A_eq: {'w^1*r^4*dz^1': '37944/78125', 'v^1*w^1*r^4*dz^1': '36952/78125', 'v^2*w^1*r^4*dz^1': '22072/78125', 'v^3*w^1*r^4*dz^1': '23064/78125'}
+  lc_r4_B_eq (w^0, p-independent) terms: {}
+II max deg v/w/r A: 0 2 4 B: 1 1 4
+  lc_r4_A_eq: {'w^1*r^4*dz^1': '62/125'}
+  lc_r4_B_eq (w^0, p-independent) terms: {}
+candidates: [
+ {
+  "type": "algebraic_interior_root_piece_I",
+  "v": -0.9361934708974317,
+  "min_d2_on_cross_section": 0.12708518070937344
+ },
+ {
+  "type": "algebraic_interior_root_piece_II",
+  "v": 0.2705506924340502,
+  "min_d2_on_cross_section": 0.04158246463381248
+ },
+ {
+  "type": "seam_v=1/4",
+  "v": 0.25,
+  "min_d2_on_cross_section": 0.04160271607443275
+ },
+ {
+  "type": "pole_jy=-1",
+  "v": -1.0,
+  "min_d2_on_cross_section": 0.151903208834362
+ },
+ {
+  "type": "pole_jy=+1",
+  "v": 1.0,
+  "min_d2_on_cross_section": 0.10320755666044892
+ }
+]
+I exact domain roots: 1 numeric local minima: 0 all bracketed: True
+II exact domain roots: 1 numeric local minima: 1 all bracketed: True
+    {'v': 0.2705506929, 'theta': -0.9814986451, 'd2': 0.0415824646, 'grad_inf_norm_est': 3e-10, 'pattern_iters': 36, 'd2_dv2_numeric_est': 0.0964159134, 'bracketed_by_exact_domain_root_interval': True}

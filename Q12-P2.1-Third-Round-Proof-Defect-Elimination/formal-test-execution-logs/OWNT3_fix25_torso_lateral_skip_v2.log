@@ -1,0 +1,14 @@
+=== COMMAND: python -X utf8 -u -B -I scripts/torso_lateral_skip_instrument.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/TORSO-proof-closure
+=== START_UTC: 2026-12-25T15:39:47.463251+00:00
+
+Traceback (most recent call last):
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\scripts\torso_lateral_skip_instrument.py", line 220, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\scripts\torso_lateral_skip_instrument.py", line 90, in main
+    sa = static_ast_audit(te_path)
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\scripts\torso_lateral_skip_instrument.py", line 83, in static_ast_audit
+    assert active_ln == 1162 and len(defs) == 2, out
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'torso_lateral_candidates_def_linenos': [1162], 'active_firstlineno': 1162, 'point_roots_store_count': 2, 'point_roots_load_count': 0, 'point_roots_never_read_proved': True, 'skip_assign_lines': [1341], 'skip_if_continue_lines': [1363], 'eq_if_lines': [1214, 1318], 'eq_if_body_first_lines': [1216, 1321], 'unresolved_augassign_lines': [1329, 1371], 'source_lines_excerpt': {'1214': '            if l == u:', '1216': '                kv = em.poly_eval(N, l) / em.poly_eval(A, l) if em.poly_eval(A, l) != 0 else None', '1318': '        if l == u:', '1321': '            u_iv = Iv(l, l)', '1341': '                decided = "skip"', '1363': '            continue'}}

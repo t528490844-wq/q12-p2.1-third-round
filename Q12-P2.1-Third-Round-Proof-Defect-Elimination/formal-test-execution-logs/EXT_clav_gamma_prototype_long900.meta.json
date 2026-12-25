@@ -1,0 +1,29 @@
+{
+ "id": "EXT_clav_gamma_prototype_long900",
+ "command": [
+  "C:/Users/SHAONVDEMENG/AppData/Local/Programs/WorkBuddyAI/versions/5.12.5/resources/vendor/python/python",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "C:\\Users\\SHAONVDEMENG\\AppData\\Local/Temp/q12t3sbx/fakeJ/deliver/v035/s151/Q12-P2.1-Second-Round-Full-Proof-Attack/research/clav_gamma_prototype.py"
+ ],
+ "cwd": "C:\\Users\\SHAONVDEMENG\\AppData\\Local/Temp/q12t3sbx/fakeJ/deliver/v035/s151/Q12-P2.1-Second-Round-Full-Proof-Attack/research",
+ "timeout_s": 900,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T06:55:52.990537+00:00",
+ "end_utc": "2026-12-25T07:06:46.600465+00:00",
+ "duration_s": 653.6099,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "EXT_clav_gamma_prototype_long900.log",
+ "log_sha256": "7c05073584c14ba38c91dd4805a57d0c72e7e319ab0a76602daf50b12f1b7cb4",
+ "log_bytes": 680,
+ "files_created": [],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {},
+ "saved_artifacts": {}
+}

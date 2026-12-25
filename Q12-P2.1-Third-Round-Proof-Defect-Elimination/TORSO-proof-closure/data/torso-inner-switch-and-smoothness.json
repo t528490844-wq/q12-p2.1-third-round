@@ -1,0 +1,105 @@
+{
+ "schema": "q12-t3-torso-inner-switch-and-smoothness/v1",
+ "I1_switch_ring_corrected": {
+  "correct_equivalence": "T(x) >= 47/100 <=> p(s) = 10s^3 - 15s^2 + 2 >= 0 <=> s <= s_0 <=> |x| <= x_0（x_0 仅在 T(x)>=47/100 判定域内使用；曲面顶盖段为 |x| ∈ [x_0, ...]）",
+  "round2_L39_L41_error": "R2 L39 从 3s²-2s³ <= 2/5 移项时写成 -10s³+15s²-2 >= 0 再写成 p(s) <= 0，符号两次不一致；正确为 -10s³+15s²-2 <= 0 即 p(s) >= 0。L41 写 |x|>=x_0 与自身 L27、L48 的 |x|<=x_0 矛盾。",
+  "p_prime_sign_on_0_1": "p'(s) = 30 s (s-1) < 0 严格减",
+  "p_0": "2",
+  "p_1": "-3",
+  "sturm_root_count_in_open_0_1": 1,
+  "s0_isolation_rational_interval_float": [
+   0.43293107714773177,
+   0.43293107714773177
+  ],
+  "s0_width": "1/1208925819614629174706176",
+  "x0_isolation_rational_interval_float": [
+   0.13240949235823965,
+   0.13240949235823965
+  ],
+  "exact_rational_counterexample_to_round2_L41": {
+   "x": "0",
+   "T_at_x": "1/2",
+   "abs_x_less_than_x0": true
+  },
+  "x0_lt_3_20_verified": true,
+  "T_at_3_20_float": 0.46125020576131687,
+  "strict_rational_equivalence_points_checked": 1999,
+  "strict_rational_equivalence_mismatches": 0
+ },
+ "torsoR_piecewise_C1_and_bounds": {
+  "pieces_monotone_extrema_exact": {
+   "y=-0.3": "17/200 = 0.085",
+   "y=-0.12": "79/500 = 0.158",
+   "y=0.02": "7/50 = 0.14",
+   "y=0.18": "17/100 = 0.17",
+   "y=0.34": "28/125 = 0.224",
+   "y=0.5": "49/250 = 0.196"
+  },
+  "global_min_R_exact": "17/200",
+  "global_max_R_exact": "28/125",
+  "all_extrema_verified_monotone_pieces": true,
+  "four_internal_knots_C1_derivative_zero": [
+   {
+    "y_knot": "-3/25",
+    "R_exact": "79/500",
+    "left_value_matches": true,
+    "right_value_matches": true,
+    "derivative_order_bound_gt_1": true
+   },
+   {
+    "y_knot": "1/50",
+    "R_exact": "7/50",
+    "left_value_matches": true,
+    "right_value_matches": true,
+    "derivative_order_bound_gt_1": true
+   },
+   {
+    "y_knot": "9/50",
+    "R_exact": "17/100",
+    "left_value_matches": true,
+    "right_value_matches": true,
+    "derivative_order_bound_gt_1": true
+   },
+   {
+    "y_knot": "17/50",
+    "R_exact": "28/125",
+    "left_value_matches": true,
+    "right_value_matches": true,
+    "derivative_order_bound_gt_1": true
+   }
+  ],
+  "inner_lateral_max_abs_x_bound": "0.86 * 0.224 = 0.19264 = 1204/6250（严格 < 7/200=0.035? 否；但用于界定 |x| 上界精确值为 481/2500 = 0.19264）",
+  "inner_max_abs_x_exact": "602/3125"
+ },
+ "T_at_x0_interval_float": [
+  0.47,
+  0.47
+ ],
+ "inner_set_formula_and_node_crosscheck": {
+  "analytic_formula_equivalence_proof": "源码 torsoInnerContains = torsoSolidDiagnostic ∧ rho<=0.86 ∧ y∈[-0.285,0.470]；当 y∈[-0.285,0.47]⊂[-0.3,0.5] 且 rho<=0.86<1 时，torsoSolidDiagnostic 仅剩 y<=torsoTop(x) 非平凡，故闭集等价于 {y∈[-57/200,47/100], y<=T(x), rho<=86/100}（精确解析证明）。",
+  "node_samples_total": 6000,
+  "away_from_boundary_threshold_slack": "1/10^9（精确有理）",
+  "away_from_boundary_count": 1389,
+  "away_from_boundary_mismatches_exact_vs_node": 0,
+  "boundary_zone_count": 4611,
+  "boundary_zone_mismatches_exact_vs_node_reported_only": 0,
+  "boundary_zone_note": "boundary_zone 内样本点离某不等式边界 < 1e-9，Node binary64 浮点算术与精确 R-DEC 有理算术出现差异属预期舍入现象，不计入语义不一致，但实证了 R-DEC 与 raw binary64 不能混用。"
+ },
+ "shell_inner_mutex_6_7_proved": {
+  "mutex_disjoint_proved": true,
+  "mask_value_hex": "0x60",
+  "bits": [
+   6,
+   7
+  ]
+ },
+ "axis_branch_bound_vs_default_delta": {
+  "default_near_boundary_band_u_float": 0.004330127018922193,
+  "default_near_boundary_band_u_exact_dyadic": "624037069724317/144115188075855872",
+  "inner_lateral_z_distance_conservative_lower_bound_exact": "4629509/100000000",
+  "lower_bound_float": 0.04629509,
+  "lateral_bound_strictly_greater_than_default_delta_proved_exact": true,
+  "caveat": "INNER L47 的 0.04532 > δ 只对绑定 rule.near_boundary_band_u（默认约 0.00433）成立；若 δ 为无限制任意正数，恒 far 断言不成立。轴点距底盖 y=-0.285 的距离为 y-(-0.285)，靠近底盖时可达边界近带，不能只凭侧曲面下界推出整点 far。"
+ },
+ "all_ok": true
+}

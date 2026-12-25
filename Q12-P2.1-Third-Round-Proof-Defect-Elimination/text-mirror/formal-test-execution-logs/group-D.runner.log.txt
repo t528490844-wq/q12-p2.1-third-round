@@ -1,0 +1,6 @@
+[D] OWN_head_exact_Q: exit=0 timeout=False dur=96.4536s created=0 modified=2 unchanged_json=0
+[D] OWN_head_symbolic_lc_and_globalmin: exit=0 timeout=False dur=0.1704s created=0 modified=0 unchanged_json=0
+[D] OWN_head_chartB_check: exit=0 timeout=False dur=0.1386s created=0 modified=2 unchanged_json=0
+[D] OWN_head_clean_roots: exit=0 timeout=False dur=19.0884s created=0 modified=0 unchanged_json=0
+[D] OWN_head_numeric_pattern: exit=0 timeout=False dur=0.3218s created=0 modified=0 unchanged_json=0
+[D] OWN_clav_set_verification: exit=0 timeout=False dur=13.3039s created=0 modified=0 unchanged_json=0

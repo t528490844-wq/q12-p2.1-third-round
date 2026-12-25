@@ -1,0 +1,41 @@
+{
+ "id": "UP_verify_ellipsoid_exact_sbxfix",
+ "retry_of": "UP_verify_ellipsoid_exact",
+ "retry_reason": "attempt1 sandbox missing read-only inputs; original failure log/meta preserved",
+ "command": [
+  "C:\\Users\\SHAONVDEMENG\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "-X",
+  "utf8",
+  "-B",
+  "C:\\Users\\SHAONVDEMENG\\AppData\\Local\\Temp\\q12t3sbx\\fakeJ\\deliver\\v035\\s151\\q12-p1-adjudication-integration-p2-1-research\\scripts\\verify_ellipsoid_exact.py"
+ ],
+ "cwd": "C:\\Users\\SHAONVDEMENG\\AppData\\Local\\Temp\\q12t3sbx\\fakeJ\\deliver\\v035\\s151\\q12-p1-adjudication-integration-p2-1-research\\scripts",
+ "git_dir_env_override": false,
+ "extra_sandbox_inputs": [
+  {
+   "rel": "q12-phase1-p2-math-proof-final/validation-vectors.json",
+   "sha256": "5a17ec8353b57836ea344d6bdafcd952692fadc801f9f05151055ffdca460332",
+   "bytes": 37402
+  },
+  {
+   "rel": "q12-phase0-baseline-lock/baseline/Q12-Engineering-Readiness-r1.2-Evaluated-Integrity.zip",
+   "sha256": "4f06165a4b8e01afc0288687c3a0cfc756671b465f7e5d2858dae1b2bd5f4a67",
+   "bytes": 331145
+  }
+ ],
+ "start_utc": "2026-12-25T06:52:44.607455+00:00",
+ "end_utc": "2026-12-25T06:52:45.877656+00:00",
+ "duration_s": 1.2702,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "UP_verify_ellipsoid_exact_sbxfix.log",
+ "log_sha256": "a5b6b14c146178e8f3b95009f826b08291d47209a5fa8e030dbb74b7b7138511",
+ "log_bytes": 2230,
+ "saved_artifacts": {
+  "research-data/ellipsoid-verification.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/UP_verify_ellipsoid_exact_sbxfix/f000_ellipsoid-verification.json",
+   "sha256": "4b22c6818e566cc01fd6632e7d8e905b0ebd34b66f292f359818525e5487e3a0",
+   "bytes": 7683
+  }
+ }
+}

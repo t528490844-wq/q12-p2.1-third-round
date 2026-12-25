@@ -1,0 +1,34 @@
+{
+ "I": {
+  "exact_domain_interior_root_count_authoritative": 1,
+  "exact_domain_root_narrow_intervals_float": [
+   [
+    -0.07123562581733074,
+    -0.07123562581733074
+   ]
+  ],
+  "numeric_stationary_local_minima": [],
+  "all_numeric_stationary_local_minima_bracketed": true
+ },
+ "II": {
+  "exact_domain_interior_root_count_authoritative": 1,
+  "exact_domain_root_narrow_intervals_float": [
+   [
+    0.2705506924340502,
+    0.2705506924340502
+   ]
+  ],
+  "numeric_stationary_local_minima": [
+   {
+    "v": 0.27055069288021194,
+    "theta": -0.981498645103756,
+    "d2": 0.041582464633812474,
+    "grad_inf_norm_est": 2.7755575615628914e-10,
+    "pattern_iters": 36,
+    "d2_dv2_numeric_est": 0.09641591344755618,
+    "bracketed_by_exact_domain_root_interval": true
+   }
+  ],
+  "all_numeric_stationary_local_minima_bracketed": true
+ }
+}

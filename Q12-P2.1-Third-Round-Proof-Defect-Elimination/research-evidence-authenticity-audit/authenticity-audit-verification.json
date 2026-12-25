@@ -1,0 +1,88 @@
+{
+  "schema": "q12-t3-authenticity-audit-verification/v1",
+  "checks": [
+    {
+      "name": "12_questions_exact_order",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "12_verdicts_nonempty",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "10_fields_exact",
+      "ok": true,
+      "detail": "record count=94; run_id kept as auxiliary key"
+    },
+    {
+      "name": "records_cover_all_metas",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "all_log_sha_verified",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "all_saved_artifacts_verified",
+      "ok": true,
+      "detail": "count=58"
+    },
+    {
+      "name": "failures_list_consistent",
+      "ok": true,
+      "detail": "mismatches=[]"
+    },
+    {
+      "name": "failures_preserved_in_meta",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "r2_144_counts",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "r2_1512_refs_zero_mismatch",
+      "ok": true,
+      "detail": "total=1512 missing=0 mismatch=0"
+    },
+    {
+      "name": "r2_known_count_discrepancies",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "md_table_row_count",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "md_has_all_12_questions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen_production_sha_unchanged",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen_baseline_zip_unchanged",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "git_head_and_tracked_diff_clean",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "passed": 16,
+  "total": 16,
+  "all_ok": true
+}

@@ -1,0 +1,29 @@
+{
+ "id": "EXT_torso_frac_tie_prototype_current_39e389d6",
+ "command": [
+  "C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "C:\\Users\\SHAONVDEMENG\\AppData\\Local/Temp/q12t3sbx/fakeJ/deliver/v035/s151/iso_torso_curr_t3/EXT_pkg/research/torso_frac_tie_prototype.py"
+ ],
+ "cwd": "C:\\Users\\SHAONVDEMENG\\AppData\\Local/Temp/q12t3sbx/fakeJ/deliver/v035/s151/iso_torso_curr_t3/EXT_pkg/research",
+ "timeout_s": 900,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T07:00:10.097332+00:00",
+ "end_utc": "2026-12-25T07:15:10.119665+00:00",
+ "duration_s": 900.0223,
+ "exit_code": null,
+ "timed_out": true,
+ "log_file": "EXT_torso_frac_tie_prototype_current_39e389d6.log",
+ "log_sha256": "9849722101ca1e0b1ad92fe2ea0b2f6218b871a5c174726a3a7247060a54d18d",
+ "log_bytes": 448,
+ "files_created": [],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {},
+ "saved_artifacts": {}
+}

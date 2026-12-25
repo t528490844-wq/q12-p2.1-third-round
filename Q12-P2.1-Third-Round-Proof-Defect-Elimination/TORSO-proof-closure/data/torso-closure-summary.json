@@ -1,0 +1,181 @@
+{
+ "schema": "q12-t3-torso-closure-summary/v1",
+ "task_scope": "Q12-P2.1-THIRD-ROUND-PROOF-DEFECT-ELIMINATION-AND-G2-READINESS-04 §4.3 (part 6 TORSO_SHELL & part 7 TORSO_INNER shared torsoR geometry)",
+ "overall_mathematical_research_status": "PARTIAL_NOT_CLOSED_FOR_CONSTRUCTIVE_ALGORITHM_AND_SOFTWARE_IFF",
+ "pure_algebraic_decidability_R_QE": "PROVEN (semi-algebraic over Q for R-DEC algebraic torsoR model after polynomialization; Tarski-Seidenberg / RCF QE gives finite exact decision of d_P(p) <= delta)",
+ "constructive_candidate_complete_algorithm_status": "NOT-PROVEN at prototype/software level (uncaught errors, omitted point_roots, wrong phantom seam candidate, symmetry planes unresolved, exact ties unresolved)",
+ "production_software_certificate_status": "NOT-PROVEN",
+ "production_implementation_status": "NOT-IMPLEMENTED (待生产实施授权)",
+ "formal_test_status": "NOT-RUN",
+ "resultant_degrees_exact": [
+  {
+   "query_name": "sample_round2",
+   "seg": 2,
+   "deg_t_E1": 8,
+   "deg_u_E1": 54,
+   "deg_t_C": 3,
+   "deg_u_C": 10,
+   "sylvester_bound_deg_u": 242,
+   "deg_res_exact_Q": 242,
+   "k_u_stripped": 8,
+   "k_R_stripped": 6,
+   "deg_cur_after_strip": 180,
+   "deg_squarefree_exact_Q": 190,
+   "integer_gcd_degree": 52,
+   "sturm_distinct_real_roots_of_sf_in_open_0_1": 3,
+   "factor_identity_res_eq_scalar_u_k_R_k_cur": true,
+   "sf_squarefree_verified_by_exact_gcd": true
+  },
+  {
+   "query_name": "sample_round2",
+   "seg": 5,
+   "deg_t_E1": 8,
+   "deg_u_E1": 102,
+   "deg_t_C": 3,
+   "deg_u_C": 20,
+   "sylvester_bound_deg_u": 466,
+   "deg_res_exact_Q": 466,
+   "k_u_stripped": 24,
+   "k_R_stripped": 6,
+   "deg_cur_after_strip": 340,
+   "deg_squarefree_exact_Q": 358,
+   "integer_gcd_degree": 108,
+   "sturm_distinct_real_roots_of_sf_in_open_0_1": 1,
+   "factor_identity_res_eq_scalar_u_k_R_k_cur": true,
+   "sf_squarefree_verified_by_exact_gcd": true
+  },
+  {
+   "query_name": "degenerate_axis",
+   "seg": 2,
+   "deg_t_E1": 8,
+   "deg_u_E1": 54,
+   "deg_t_C": 3,
+   "deg_u_C": 10,
+   "sylvester_bound_deg_u": 242,
+   "deg_res_exact_Q": 242,
+   "k_u_stripped": 8,
+   "k_R_stripped": 6,
+   "deg_cur_after_strip": 180,
+   "deg_squarefree_exact_Q": 100,
+   "integer_gcd_degree": 142,
+   "sturm_distinct_real_roots_of_sf_in_open_0_1": 0,
+   "factor_identity_res_eq_scalar_u_k_R_k_cur": true,
+   "sf_squarefree_verified_by_exact_gcd": true
+  },
+  {
+   "query_name": "degenerate_axis",
+   "seg": 5,
+   "deg_t_E1": 8,
+   "deg_u_E1": 102,
+   "deg_t_C": 3,
+   "deg_u_C": 20,
+   "sylvester_bound_deg_u": 466,
+   "deg_res_exact_Q": 466,
+   "k_u_stripped": 24,
+   "k_R_stripped": 6,
+   "deg_cur_after_strip": 340,
+   "deg_squarefree_exact_Q": 188,
+   "integer_gcd_degree": 278,
+   "sturm_distinct_real_roots_of_sf_in_open_0_1": 0,
+   "factor_identity_res_eq_scalar_u_k_R_k_cur": true,
+   "sf_squarefree_verified_by_exact_gcd": true
+  }
+ ],
+ "inner_switch_lemma": {
+  "status": "PROVEN (corrected mathematical equivalence); prototype symbolic implementation NOT-IMPLEMENTED",
+  "correct_equivalence": "T(x) >= 47/100 <=> p(s) = 10s^3 - 15s^2 + 2 >= 0 <=> s <= s_0 <=> |x| <= x_0（x_0 仅在 T(x)>=47/100 判定域内使用；曲面顶盖段为 |x| ∈ [x_0, ...]）",
+  "s0_root_count_open_0_1": 1
+ },
+ "prototype_defects_verified": [
+  {
+   "id": "D-T-SEAM-RADIUS-PHANTOM",
+   "static_lines": "q12_exact_prototype.py L1155-1167 (specifically L1160-1161)",
+   "runtime_evidence": "3 certified status=OK near=true/cmp=-1 vs independent true near=false/cmp=+1 mismatches in v2 witnesses; plus single-witness delta=0.02 certified true d > 0.022109787383482137 > 0.02 with spy attributing both cmp=-1 votes to phantom R=28/125",
+   "severity": "critical_wrong_near_under_status_OK"
+  },
+  {
+   "id": "D-T-PROTO-POINT-ROOTS-OMITTED",
+   "static_lines": "vendor/torso_exact.py L1314 (call isolate_unit_int returning (intervals, point_roots)); point_roots AST Load count = 0 in torso_lateral_candidates (def L1162); L1318 if l==u body L1321 dead (0 executions in 11 traced runs)",
+   "runtime_evidence": "11 traced runs had n_isolated_point_roots=0 for frac segments so dynamic omission of a nonzero rational root was NOT triggered in those 11 samples (skip_cont=0 too); the static proof that any rational point root returned by isolate_unit_int in frac branch is ignored is unconditional",
+   "severity": "candidate_completeness_broken"
+  },
+  {
+   "id": "D-T-PROTO-UNCUGHT-DENOM-ASSERT",
+   "static_lines": "vendor/torso_exact.py L1236-1238 raise AssertionError('denominator zero inside candidate interval'); q12_exact_prototype.py torso_near L1129-1209 AST Try node count = 0 (no exception wrapper)",
+   "runtime_evidence": "2 full torso_near runs (tau=1/4,yoff=0 and tau=1/3,yoff=0, delta=0.012) terminated by uncaught AssertionError after 50.34s and 58.35s instead of returning structured UNRESOLVED status",
+   "severity": "crash_not_fail_closed_structured"
+  },
+  {
+   "id": "D-T-PROTO-SKIP-NO-COUNTER",
+   "static_lines": "vendor/torso_exact.py L1341 decided='skip', L1363 continue without unresolved increment; status default 'OK' (L1173)",
+   "runtime_evidence": "skip_if_continue_lines [1363] executed 0 times across 11 traced runs (static reachability + missing counter proved by code reading; dynamic occurrence not claimed)",
+   "severity": "latent_silent_drop_path"
+  },
+  {
+   "id": "D-T-PROTO-CMP0-UPPERBOUND",
+   "static_lines": "q12_exact_prototype.py torso_top_curved L1042-1049 best_ub == delta2 -> cmp=0",
+   "runtime_evidence": "code-level inequality logic: best_ub is an upper bound on d_min^2, so best_ub == delta^2 only proves cmp <= 0, not cmp == 0",
+   "severity": "exact_equality_semantics_broken"
+  },
+  {
+   "id": "D-T-PROTO-NONSF-BAILOUT",
+   "static_lines": "vendor/torso_exact.py L1310-1311 ip_squarefree_check (mod prime check squarefree_mod_prime) failure -> UNRESOLVED_NON_SQUAREFREE_RESULTANT with default near=False, cmp=1 residue in dict",
+   "runtime_evidence": "exact Q gcd squarefree factorization IS feasible (T3 integer_gcd audit proved gcd degrees 52/108/142/278), but prototype bails out on modular check",
+   "severity": "unresolved_on_valid_non_squarefree_inputs"
+  },
+  {
+   "id": "D-T-PROTO-SYMPLANE-UNIMPLEMENTED",
+   "static_lines": "vendor/torso_exact.py L1187-1191 px==0 or pz==0 (non-axis) -> UNRESOLVED_SYMMETRY_BRANCH; verified independently only for poly segs 1/3/4 (45/45 checks in separate script)",
+   "runtime_evidence": "fix26 runs 0,1,2 (tau=0, pz=0) returned status UNRESOLVED:...UNRESOLVED_SYMMETRY_BRANCH with near=None, cmp=None",
+   "severity": "unresolved_on_symmetry_planes"
+  }
+ ],
+ "runtime_certified_counterexamples": {
+  "fix26_status_OK_near_true_mismatches_count": 3,
+  "fix26_uncaught_denominator_assertion_runs": 2,
+  "fix28_single_witness_delta_0_02": {
+   "p_float": [
+    0.1976470588235294,
+    0.185,
+    0.06535529411764705
+   ],
+   "p_hex": [
+    "0x1.94c7fb2e6194cp-3",
+    "0x1.7ae147ae147aep-3",
+    "0x1.0bb1fe2db12c7p-4"
+   ],
+   "delta_float": 0.02,
+   "true_d_lower_bound_sqrt": 0.022109787383482137,
+   "prototype_status": "OK",
+   "prototype_near": true,
+   "prototype_cmp": -1,
+   "counterexample_confirmed": true
+  }
+ },
+ "evidence_files_sha256": {
+  "TORSO-proof-closure/data/torso-cur-factor-identity-verify.json": "66b5fe2b1b832e66dd340342ea339ea4bb332a1142159725a0b9f0570030a472",
+  "TORSO-proof-closure/data/torso-erratum-and-static-ast-verification.json": "6aa9f04d355cf0eee37e5f1ab05a20343632968bd2a499247fa7d0d1efee7ba5",
+  "TORSO-proof-closure/data/torso-frac-Nd-version-check.json": "c7b764a79f4e129dc89cef7ef6a7e1599202a10caec0bed1bc7280b57147eab5",
+  "TORSO-proof-closure/data/torso-frac-selfcheck-two-versions.json": "d82423f2b23cba7f4f6b3ebf734d164541e3b1759d6a0c9516544014caf19e4a",
+  "TORSO-proof-closure/data/torso-inner-switch-and-smoothness.json": "496fe96e8c4c6917bd7f8e359d7759417568b15fbe5d8f5fcab75d9794c7154c",
+  "TORSO-proof-closure/data/torso-lateral-skip-instrument-v2.json": "3c2e1a82a2d8ea8d5ac8903eca143c2110ab1e5c5035abce044ed354b321d8e6",
+  "TORSO-proof-closure/data/torso-lateral-skip-instrument.json": "17e1e74aa319f20f02c6f537c9eab97f06bbf1502202f5c1389584d5e0b27f4f",
+  "TORSO-proof-closure/data/torso-phantom-seam-certified-counterexample.json": "e776b4fd8e1ea08f4d2da002d5a70096c0ea043d320654d8ad72091bf84ef864",
+  "TORSO-proof-closure/data/torso-prototype-defect-witnesses-v2.json": "ef866ea72a921e79a1ed8d28a3c3d8f03e381f20f0298b6650636ea42bf227ad",
+  "TORSO-proof-closure/data/torso-prototype-defect-witnesses.json": "02fa7155a2ba6f374ab849c1b8418c4116b7327c1df441be308f9e1471f65245",
+  "TORSO-proof-closure/data/torso-pseudo-root-branch-origin.json": "71d23e6a3e9bf4a99e335c7e35f46121267245a8da17f6887fe6d1371cc09a5e",
+  "TORSO-proof-closure/data/torso-pseudo-root-residual-check.json": "012ccc607563e549a7977a3126811152449652e7cde767e5c3b814730fce9ef1",
+  "TORSO-proof-closure/data/torso-raw-resultant-degenerate_axis-seg2.json": "c9e9fb004e6269fdc362d0d58bcd2b1e441eb31b9d4dbf65936bd181ba69a441",
+  "TORSO-proof-closure/data/torso-raw-resultant-degenerate_axis-seg5.json": "1d39a958cef818193e7be09ee36f06367440d0447b013631d1cff56c1954e7fb",
+  "TORSO-proof-closure/data/torso-raw-resultant-sample_round2-seg2.json": "773bd8d403af7b42c544f9e751ed30a26531e881de9814745a19bae4cca556ab",
+  "TORSO-proof-closure/data/torso-raw-resultant-sample_round2-seg5.json": "4a6d8ee59293eb125e1408d43215daa8733b68f40d589729c504dffef4ff416a",
+  "TORSO-proof-closure/data/torso-res-audit-degenerate_axis-seg2.json": "33b322391f0a40e664223fb8b15b6e135bd86b9fb1aea7d39e228f5a3fe21c46",
+  "TORSO-proof-closure/data/torso-res-audit-degenerate_axis-seg5.json": "b9329d5915d12cb02475ae212097eabd7998885e2ae2d446f026b15136b3ed54",
+  "TORSO-proof-closure/data/torso-res-audit-sample_round2-seg2.json": "596ad5890f3d2ab95c049fe131daa093153768fe20c63e38e47221324218923e",
+  "TORSO-proof-closure/data/torso-res-audit-sample_round2-seg5.json": "e87556cfe944e48c7513a3c4aa551d9e720ad217f25ba050c6d956e6d103e9a6",
+  "TORSO-proof-closure/data/torso-res-audit-summary.json": "25c6706bb94675a8cce2e2ca94e56c9e73ab5c789b80ee5eae7a26a610e735b3",
+  "R2_READ_ONLY/q12_exact_prototype.py": "a293935b6b914068b46531445f04203809a1d26e7e63573d58bee47111e308ba",
+  "R2_READ_ONLY/vendor/torso_exact.py": "be47a0378910af49cb1675a0d3674bb296883cc062a05c0ded15b3b9441a9974",
+  "R2_READ_ONLY/results/torso-symmetry-verification.json": "0444236a1598c10113678393f4d34681e7fde7b748f062cb26ec15302969ceb4"
+ }
+}

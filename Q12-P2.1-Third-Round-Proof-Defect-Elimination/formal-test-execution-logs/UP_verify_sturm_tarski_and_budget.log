@@ -1,0 +1,5 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -B C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-p1-adjudication-integration-p2-1-research\scripts\verify_sturm_tarski_and_budget.py
+=== CWD: C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-p1-adjudication-integration-p2-1-research\scripts
+=== START_UTC: 2026-12-25T06:48:29.985890+00:00
+
+{"kind": "sturm-tarski-and-explicit-budget-verification/v1", "seed": 20261225, "random_non_tie_root_cases_examined_target": 1000, "non_tie_mismatches_vs_independent_interval_sign": 0, "exact_tie_cases": 1000, "exact_tie_returned_zero": 1000, "max_depth_cap_observed": 103, "max_nodes_processed_observed": 17, "independent_oracle_note": "Non-tie cross-check uses exact QIv interval evaluation of S on narrowed brackets until S interval excludes 0 (does not call taq_sturm_tarski). Exact ties construct S(r)=0 algebraically.", "all_ok": true}

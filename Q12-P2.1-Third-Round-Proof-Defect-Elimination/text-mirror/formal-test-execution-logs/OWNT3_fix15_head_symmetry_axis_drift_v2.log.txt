@@ -1,0 +1,12 @@
+=== COMMAND: python -X utf8 -B -I scripts/head_symmetry_axis_drift_verify.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/HEAD-resultant-degree-proof
+=== START_UTC: 2026-12-25T08:20:40.824699+00:00
+
+Traceback (most recent call last):
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts\head_symmetry_axis_drift_verify.py", line 240, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts\head_symmetry_axis_drift_verify.py", line 124, in main
+    assert E_dot == E_tau
+           ^^^^^^^^^^^^^^
+AssertionError

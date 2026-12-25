@@ -1,0 +1,39 @@
+{
+ "id": "T3_verify_authenticity_audit_r2",
+ "command": [
+  "python",
+  "-B",
+  "-X",
+  "utf8",
+  "-I",
+  "C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/research-evidence-authenticity-audit/scripts/verify_authenticity_audit.py"
+ ],
+ "cwd": "C:/Users/SHAONVDEMENG/Desktop/Jarvis",
+ "timeout_s": 120,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T16:35:04.271620+00:00",
+ "end_utc": "2026-12-25T16:35:04.432712+00:00",
+ "duration_s": 0.1611,
+ "exit_code": 1,
+ "timed_out": false,
+ "log_file": "T3_verify_authenticity_audit_r2.log",
+ "log_sha256": "a9704119ce1082b19a344793a424273c479f44fdc471c35d32f8739735e35266",
+ "log_bytes": 496,
+ "files_created": [],
+ "files_modified": [
+  "authenticity-audit-verification.json"
+ ],
+ "files_deleted": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {
+  "authenticity-audit-verification.json": "1ba7fe28f64e2555c437472b617e70d03c96cee59a47e2c3fc41b378a17c8a49"
+ },
+ "saved_artifacts": {
+  "authenticity-audit-verification.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/T3_verify_authenticity_audit_r2/f000_authenticity-audit-verification.json",
+   "sha256": "1ba7fe28f64e2555c437472b617e70d03c96cee59a47e2c3fc41b378a17c8a49",
+   "bytes": 1718
+  }
+ }
+}

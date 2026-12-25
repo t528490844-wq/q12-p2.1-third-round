@@ -1,0 +1,57 @@
+# 144 项研究证据状态口径统一与字段词典（专项 2.4）
+
+> 本文件与 `status-dictionary.json`、`144-obligations-preparation.json`（SHA-256 `432417fa862050633e47b354ab6f9313fd113d7c156eea68b237a898717138c7`）由同一构建脚本从底层记录生成并交叉校验；不修改任何历史包（R1/R2 SHA256SUMS 复核 0 失配）。
+
+## 1. 三个核心字段的严格定义与区别
+
+| 字段 | 严格定义 | R2 实际赋值规则（行号经核） | R2 值 | 为什么不能提升 |
+| --- | --- | --- | --- | --- |
+| `research_prototype` / `research_prototype_verified` | 研究原型可运行并产出结构化结果（存在性/可运行性） | `build_certificates_144.py` L123 对每格固定赋 `RESEARCH_PROTOTYPE_VERIFIED`；L152 按字符串计数 | 144/144 | 原型可对部分分支 fail-closed（如 `UNRESOLVED_PALM_TIE`、`UNRESOLVED_SYMMETRY_BRANCH`）仍产出结果；且 TORSO 原型在 `status='OK'` 下存在漏根/phantom 接缝反例（见 TORSO 报告）。“可运行” ≠ “结果已全域验证” |
+| `research_validation` / `research_validation_verified` | 研究验证义务在研究范围内完成（R2 标签） | L49–62 硬编码 `RESEARCH_VAL` **仅按 `sc_class`** 查表：5 个 SC 类 `SC-01,02,03,05,11` 给 VERIFIED，7 个 SC 类给 PARTIAL；不按部件差异或逐格测试断言动态计算 | 60 | 5×12=60 是表驱动的类级标签，不是 144 格逐格独立测试通过的证据；其中 SC-11 等格虽有研究证据，也不构成生产软件证书 |
+| `research_validation_partial` | 研究验证部分完成 | 同一字典其余 7 个 SC 类：`SC-04,06,07,08,09,10,12`（各 12 格） | 84 | 84 = 144 − 60，两类互斥且穷尽 |
+
+补充上游血缘（本轮新查明的口径漂移根源）：
+- UP R1 `03-144-SOFTWARE-CERTIFICATES/certificates-144.json` 的原始统计字段是 **`research_evidence_present = 60`** 与 **`research_evidence_partial = 84`**，对应 entry 字段 `proof_conclusion_research` 的前缀 **“研究证据已具备”**（5 个 SC 类）与 **“研究证据部分”**（7 个 SC 类）。
+- R2 `build_certificates_144.py` 继承完全相同的 5/7 SC 划分，但把名称升级为 **`RESEARCH_VALIDATION_VERIFIED` / `RESEARCH_VALIDATION_PARTIAL`**（从“证据存在度”变成“验证通过度”），同时另设 `research_prototype = RESEARCH_PROTOTYPE_VERIFIED`（144/144）。因此 **144 / 60 / 84 三个数字都可从 R2 底层 144 条 `entries` 重算**（本包 `status-dictionary.json` 已给出重算值并与 `summary` 逐项相等），但它们分属三个不同语义层级，绝不可互换。
+
+## 2. 60 项完整与 84 项部分的具体判定规则（精确到 SC 类）
+
+| SC 类 | 名称 | R2 `research_validation` | 每类格数 | 各 SC 类在 12 部件上的分布 |
+| --- | --- | --- | --- | --- |
+| SC-01 | KKT 正则驻点与闭域边界一致性证书 | `RESEARCH_VALIDATION_VERIFIED` | 12 | 12 简单部件 `[2, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 18]` 全部相同 |
+| SC-02 | KKT 奇异分支与极点约除证书 | `RESEARCH_VALIDATION_VERIFIED` | 12 | 12 简单部件 `[2, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 18]` 全部相同 |
+| SC-03 | 重根切触、平方自由分解与回转重根证书 | `RESEARCH_VALIDATION_VERIFIED` | 12 | 12 简单部件 `[2, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 18]` 全部相同 |
+| SC-04 | 实根隔离显式预算与有限终止证书 | `RESEARCH_VALIDATION_PARTIAL` | 12 | 12 简单部件 `[2, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 18]` 全部相同 |
+| SC-05 | 候选映射、区间归属与圆台有理超集恢复证书 | `RESEARCH_VALIDATION_VERIFIED` | 12 | 12 简单部件 `[2, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 18]` 全部相同 |
+| SC-06 | 二进制输入精确解释与坐标口径证书 | `RESEARCH_VALIDATION_PARTIAL` | 12 | 12 简单部件 `[2, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 18]` 全部相同 |
+| SC-07 | Math.hypot / sqrt / pow 非正确舍入规避证书 | `RESEARCH_VALIDATION_PARTIAL` | 12 | 12 简单部件 `[2, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 18]` 全部相同 |
+| SC-08 | FIA 向外舍入与区间算术包含性证书 | `RESEARCH_VALIDATION_PARTIAL` | 12 | 12 简单部件 `[2, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 18]` 全部相同 |
+| SC-09 | nextUpDouble / nextDownDouble 内部原语精确行为证书 | `RESEARCH_VALIDATION_PARTIAL` | 12 | 12 简单部件 `[2, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 18]` 全部相同 |
+| SC-10 | 退化、零值与极端参数鲁棒性证书 | `RESEARCH_VALIDATION_PARTIAL` | 12 | 12 简单部件 `[2, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 18]` 全部相同 |
+| SC-11 | 精确等号 d_P(p)=δ 判定与比较器符号映射证书 | `RESEARCH_VALIDATION_VERIFIED` | 12 | 12 简单部件 `[2, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 18]` 全部相同 |
+| SC-12 | 独立 Oracle、负向变异与划分不变量交叉验证证书 | `RESEARCH_VALIDATION_PARTIAL` | 12 | 12 简单部件 `[2, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 18]` 全部相同 |
+
+合计：`VERIFIED` = 5×12 = **60**；`PARTIAL` = 7×12 = **84**。`sc_class_r2_research_validation_map` 中重算结果与此表完全一致。
+
+## 3. 上游 DOC-07 与 T3 五层级口径
+
+- **上游 DOC-07（`Q12-P1-12部件软件证书计划.md`）原文字面**（L19、L235、L265）：
+  > “全部 12 类软件证书当前状态一律为 `NOT-PROVEN`；全部生产实现状态为 `NOT-IMPLEMENTED`；全部生产测试与新增测试向量执行状态为 `NOT-RUN`。”
+  > “144 个部件-证书单元格，状态全部为 `NOT-PROVEN`；不存在任何‘软件证书部分通过’或‘条件性通过生产’的说法。”
+- **T3 五层级严格区分**（见 `144-obligations-preparation.json` 每格 `five_level_separation`）：
+  1. **L1 研究证据存在**：本包 144/144 = `true`（均有真实脚本、执行记录与证据文件 SHA）。
+  2. **L2 研究验证通过（研究范围）**：本包 60/144 在研究范围内成立（沿用 R2 五类 SC 研究范围结论，附逐项 `scope_and_caveats`；复杂部件另负 72 格中 L2 通过数为 **0**）；注意这不等于全域生产验证。
+  3. **L3 软件证书准备完成**：本包 144/144 = `true`（13 项准备要素闭环成文）。
+  4. **L4 生产软件证书完成**：本包 **0/144**（全部 `false`；正式软件证书状态字面量 `NOT-PROVEN`，生产实现 `NOT-IMPLEMENTED`）。
+  5. **L5 正式测试通过**：本包 **0/144**（全部 `false`；正式测试状态 `NOT-RUN`）。Phase 1 冻结 runner 本轮实测 656/656 PASS 测的是冻结基线旧 `near_boundary` 语义，**不是** P2-1 精确 iff 的生产正式测试。
+- 所有 144 格与复杂 72 格的 `production_authorization_marker` 均为 **`待生产实施授权`**。
+- 门禁表专用状态字面量（带空格 `PASS` / `NOT PASS` / `NOT RUN` / `NOT PROVEN` / `BLOCKED`）与证书格连字符字面量（`NOT-PROVEN` / `NOT-RUN`）分属两个命名空间，禁止混用。
+
+## 4. JSON / Markdown / 汇总报告 / 门禁报告一致性核查结果
+
+1. **数值自洽但标签易误读**：R2 `certificates-144.json` summary、`Q12-P2.1-最终门禁审查报告.md` L11/L39、门禁总表 JSON 在 `144 / 60 / 84` 上数值一致，均可由 144 条 `entries` 重算。
+2. **发现实质不一致 A（检查器历史 PASS 与本轮重跑 FAIL 冲突）**：
+   - R2 门禁报告 L11 声称 144 证书“独立检查器 `all_ok=true`”，R2 包内归档 `10-RESEARCH-VALIDATION/results/certificates-144-check.json` 确实为 `all_ok=true, fail_count=0`（166 B，SHA-256 `771797b62676c94dea291f9b696371e613730ee17e983be0a835095a39eb7acb`）。
+   - 本轮在 `fakeJ` 沙箱内真实重跑同一 `check_certificates_144.py`（run id `R2_check_certificates_144`，`exit_code=1`，`timed_out=false`），产出 `all_ok=False, fail_count=288`（`fails` 字段只存前 50 条，50/50 均为 `kfield-oracle-verification.json` 与 `torso-symmetry-verification.json` 的 `sha_mismatch`；`288 = 2×144`）。根因是 fresh 测试重跑改写了这两个含时间戳/耗时字段的 `results/*.json`，导致证书内嵌 SHA 过期。证据：`research-evidence-authenticity-audit/sandbox-artifacts/R2_check_certificates_144/f000_certificates-144-check.json`（SHA 见真实性审计）。
+3. **发现实质不一致 B（Schema/δ 域漂移）**：R2 144 entries 的 `output_semantics` 与 `input_domain` 写 `partExactSdf` 返回 `{distance_sign, cmp, proof_kind}`、`δ∈{δ_dec,δ_f64}`，与 DOC-11 `q12-part-exact-sdf-certificate/v1` 证书字段集及比较器统一规格冲突（统一规格已在 `strict-iff-comparator-unified-spec/` 闭合，R2 原 JSON 不改）。
+4. **修订记录而非静默覆盖**：R2 全部状态原样保留在 `r2_status_verbatim` / `r2_overall_status_verbatim` 与 `r2_summary_verbatim` 中；T3 修订结论单独成字段并由 `automated-consistency-audit/run_consistency_audit.py` 每次重算核对。

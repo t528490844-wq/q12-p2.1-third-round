@@ -1,0 +1,31 @@
+{
+ "id": "EXT_torso_frac_tie_prototype",
+ "command": [
+  "C:\\Users\\SHAONVDEMENG\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "-X",
+  "utf8",
+  "-B",
+  "C:\\Users\\SHAONVDEMENG\\AppData\\Local\\Temp\\q12t3sbx\\fakeJ\\deliver\\v035\\s151\\Q12-P2.1-Second-Round-Full-Proof-Attack\\research\\torso_frac_tie_prototype.py"
+ ],
+ "cwd": "C:\\Users\\SHAONVDEMENG\\AppData\\Local\\Temp\\q12t3sbx\\fakeJ\\deliver\\v035\\s151\\Q12-P2.1-Second-Round-Full-Proof-Attack\\research",
+ "timeout_s": 200,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T06:51:28.400624+00:00",
+ "end_utc": "2026-12-25T06:54:48.415612+00:00",
+ "duration_s": 200.015,
+ "exit_code": null,
+ "timed_out": true,
+ "log_file": "EXT_torso_frac_tie_prototype.log",
+ "log_sha256": "54df9cc31cbc9af653e5de6943a6925fc2c5185b37609a2c25e099dfc63f4c8f",
+ "log_bytes": 473,
+ "files_created": [],
+ "files_modified": [],
+ "files_deleted": [],
+ "preexisting_json_unchanged": [
+  "research/results/clav-gamma-prototype-results.json"
+ ],
+ "created_file_sha256": {},
+ "modified_file_sha256": {},
+ "saved_artifacts": {}
+}

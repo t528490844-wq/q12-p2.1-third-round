@@ -1,0 +1,19 @@
+=== COMMAND: C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe -X utf8 -u -B torso_pseudo_root_residual_verify.py
+=== CWD: C://Users//SHAONVDEMENG//Desktop//Jarvis//deliver//v035//s151//Q12-P2.1-Third-Round-Proof-Defect-Elimination//TORSO-proof-closure//scripts
+=== START_UTC: 2026-12-25T07:55:58.836240+00:00
+
+degenerate_axis seg 2 roots found: 0 pigeonhole: True nonzero residual count: 0 elapsed: 0.74
+degenerate_axis seg 5 roots found: 0 pigeonhole: True nonzero residual count: 0 elapsed: 1.33
+Traceback (most recent call last):
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\scripts\torso_pseudo_root_residual_verify.py", line 221, in <module>
+    e_lo, e_hi = b_iv_eval(E1, t_lo, t_hi, ulo, uhi)
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\scripts\torso_pseudo_root_residual_verify.py", line 95, in b_iv_eval
+    cu_nz = any(not em.is_zero(c) for c in cu)
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\scripts\torso_pseudo_root_residual_verify.py", line 95, in <genexpr>
+    cu_nz = any(not em.is_zero(c) for c in cu)
+                    ~~~~~~~~~~^^^
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\scripts\vendor_torso\exact_math.py", line 19, in is_zero
+    return len(p) == 1 and p[0] == 0
+           ~~~^^^
+TypeError: object of type 'Fraction' has no len()

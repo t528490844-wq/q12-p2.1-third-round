@@ -1,0 +1,58 @@
+=== COMMAND: node C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-p1-adjudication-integration-p2-1-research\scripts\check_math_hypot_rounding.mjs
+=== CWD: C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-p1-adjudication-integration-p2-1-research\scripts
+=== START_UTC: 2026-12-25T06:48:35.054052+00:00
+
+{
+  "kind": "research_probe_math_hypot_rounding_not_production_test",
+  "runtime": "v22.23.4 V8 12.4.254.21-node.57",
+  "samples": 200000,
+  "math_hypot_non_correctly_rounded_count": 64436,
+  "naive_sqrt_a2b2c2_differs_from_exact_rounded_count": 35540,
+  "examples": [
+    {
+      "a": -0.1869730945615904,
+      "b": -0.6713156698603722,
+      "c": -0.06719535545781041,
+      "math_hypot": 0.700099194746801,
+      "exact_rounded": 0.7000991947468009,
+      "hypot_hex": "0.b339b36964b8d8",
+      "exact_hex": "0.b339b36964b8d"
+    },
+    {
+      "a": 0.37978863780376915,
+      "b": 0.9852297315305238,
+      "c": -0.44893741582005164,
+      "math_hypot": 1.1473717081311257,
+      "exact_rounded": 1.1473717081311254,
+      "hypot_hex": "1.25ba26fac7623",
+      "exact_hex": "1.25ba26fac7622"
+    },
+    {
+      "a": 0.4097414023288253,
+      "b": -0.7468671797527313,
+      "c": -0.9773587584390113,
+      "math_hypot": 1.2965063608296092,
+      "exact_rounded": 1.296506360829609,
+      "hypot_hex": "1.4be7d742d1b3a",
+      "exact_hex": "1.4be7d742d1b39"
+    },
+    {
+      "a": 0.2166556051078512,
+      "b": 0.5260291106654467,
+      "c": 0.14895200782872364,
+      "math_hypot": 0.5880756559562196,
+      "exact_rounded": 0.5880756559562197,
+      "hypot_hex": "0.968c204de7dca8",
+      "exact_hex": "0.968c204de7dcb"
+    },
+    {
+      "a": -0.7407922743543947,
+      "b": -0.2614831324953042,
+      "c": 0.6015908725567121,
+      "math_hypot": 0.989473698622788,
+      "exact_rounded": 0.9894736986227879,
+      "hypot_hex": "0.fd4e25f7d647e8",
+      "exact_hex": "0.fd4e25f7d647e"
+    }
+  ]
+}

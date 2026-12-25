@@ -1,0 +1,95 @@
+{
+  "kind": "q12_p2_1_unified_research_validation_summary",
+  "task": "Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS-02",
+  "timestamp_utc": "2026-12-25T06:54:14Z",
+  "research_only": true,
+  "not_production_validation": true,
+  "components": {
+    "kfield_oracle": {
+      "present": true,
+      "all_ok": true,
+      "path": "results/kfield-oracle-verification.json",
+      "summary": {
+        "all_ok": true
+      }
+    },
+    "palm_k_exact": {
+      "present": true,
+      "all_ok": true,
+      "path": "results/palm-k-verification.json",
+      "summary": {
+        "all_ok": true
+      }
+    },
+    "torso_symmetry": {
+      "present": true,
+      "all_ok": true,
+      "path": "results/torso-symmetry-verification.json",
+      "summary": {
+        "all_ok": true
+      }
+    },
+    "prototype_suite": {
+      "present": true,
+      "all_ok": true,
+      "path": "results/prototype-suite-results.json",
+      "summary": {
+        "status_counts": {
+          "OK": 65
+        }
+      }
+    },
+    "cross_validation_oracle": {
+      "present": true,
+      "all_ok": true,
+      "path": "results/prev/cross-validation-oracle.json",
+      "summary": {
+        "all_ok": true
+      }
+    },
+    "determinism_repeat": {
+      "present": true,
+      "all_ok": true,
+      "path": "results/prev/determinism-repeat-check.json",
+      "summary": {
+        "all_identical": true
+      }
+    },
+    "torso_sign_engine": {
+      "present": true,
+      "all_ok": true,
+      "path": "results/prev/torso-sign-engine-verification.json",
+      "summary": {
+        "all_ok": true
+      }
+    },
+    "torso_degree_analysis": {
+      "present": true,
+      "all_ok": true,
+      "path": "results/prev/torso-degree-analysis.json",
+      "summary": {}
+    },
+    "torso_resultant_bitwidth": {
+      "present": true,
+      "all_ok": true,
+      "path": "results/prev/torso-resultant-bitwidth.json",
+      "summary": {}
+    },
+    "tv_near_research_copy": {
+      "present": true,
+      "all_ok": true,
+      "path": "results/prev/tv-near-01-02-iii-i-research-copy.json",
+      "summary": {}
+    },
+    "node_production_facts": {
+      "present": true,
+      "all_ok": true,
+      "path": "results/prev/node-production-facts.json",
+      "summary": {
+        "hashes_ok": true
+      }
+    }
+  },
+  "all_ok": true,
+  "all_present": true
+}

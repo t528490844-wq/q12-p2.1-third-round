@@ -1,0 +1,141 @@
+{
+  "schema": "q12-t3-automated-consistency-audit/v1",
+  "task_order_matches_L406_L415": true,
+  "all_ok": true,
+  "passed": 10,
+  "total": 10,
+  "internal_consistency_only_not_gate_pass": true,
+  "gate_status_for_reference": "NOT PASS",
+  "checks": [
+    {
+      "index": 1,
+      "name": "JSON 和 Markdown 状态一致性",
+      "ok": true,
+      "detail": {
+        "gate_md_14": true,
+        "auth_verdicts_12": true,
+        "status_dict": true,
+        "matrix_18x6": true,
+        "main_report": true
+      }
+    },
+    {
+      "index": 2,
+      "name": "汇总数字可由底层记录重新计算",
+      "ok": true,
+      "detail": {
+        "gate_status_counts": {
+          "NOT PASS": 6,
+          "NOT PROVEN": 3,
+          "NOT RUN": 1,
+          "PASS": 1,
+          "BLOCKED": 3
+        },
+        "five_level": {
+          "L1_research_evidence_exists_true": 144,
+          "L2_research_validation_passed_research_scope_true": 60,
+          "L3_software_certificate_preparation_complete_true": 144,
+          "L4_production_software_certificate_complete_true": 0,
+          "L5_formal_test_passed_true": 0
+        },
+        "dag": [
+          125,
+          198
+        ],
+        "boundary_assertions": "10 global(category_index=0) + 98 in 22 categories = 108/108",
+        "exec_records": 94
+      }
+    },
+    {
+      "index": 3,
+      "name": "所有 PASS 都有证据",
+      "ok": true,
+      "detail": {
+        "gate_pass_items": [
+          "基线完整性"
+        ],
+        "verifiers_all_ok": true
+      }
+    },
+    {
+      "index": 4,
+      "name": "所有证据文件都存在且 SHA 正确",
+      "ok": true,
+      "detail": {
+        "gate_evidence_refs": 47,
+        "ce_registry_refs": 30,
+        "saved_artifacts": "58/58"
+      }
+    },
+    {
+      "index": 5,
+      "name": "所有测试状态都有真实执行记录",
+      "ok": true,
+      "detail": {
+        "meta_count": 98,
+        "recorded": 94,
+        "failures_with_meta": 34,
+        "guide_runs": 11
+      }
+    },
+    {
+      "index": 6,
+      "name": "所有证明状态都能定位到具体命题和证明材料",
+      "ok": true,
+      "detail": {
+        "dimensions": 16,
+        "parts": 18,
+        "six_columns": true,
+        "complex_reports": true
+      }
+    },
+    {
+      "index": 7,
+      "name": "所有 PENDING 均未被错误提升",
+      "ok": true,
+      "detail": {
+        "D15": "PENDING",
+        "cert_not_proven": 144,
+        "test_not_run": 144
+      }
+    },
+    {
+      "index": 8,
+      "name": "所有授权边界均未被突破",
+      "ok": true,
+      "detail": {
+        "frozen_ok": true,
+        "git_head": "e0171d8d45b189ed1034cab2a69570ecee786b44",
+        "diff_empty": true,
+        "regions_exports": 34,
+        "proposed_absent": true,
+        "g1_approved": false
+      }
+    },
+    {
+      "index": 9,
+      "name": "所有历史失败记录保留",
+      "ok": true,
+      "detail": {
+        "preserved_landmarks": 10,
+        "failed_runs_with_meta_log": 34,
+        "attempt1_files": [
+          "EXT_torso_frac_tie_prototype_long900.aborted_6s_for_isolation.log",
+          "EXT_torso_frac_tie_prototype_long900_oldver_e35eb06f.aborted_94s.log",
+          "torso_exact_resultant_audit.attempt1.log"
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "name": "所有文档中的关键数字和版本一致",
+      "ok": true,
+      "detail": {
+        "docs_checked": 7,
+        "numbers": true,
+        "versions": true,
+        "no_false_pass": true
+      }
+    }
+  ]
+}

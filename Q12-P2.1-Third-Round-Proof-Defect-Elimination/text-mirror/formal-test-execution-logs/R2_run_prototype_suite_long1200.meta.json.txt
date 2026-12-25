@@ -1,0 +1,39 @@
+{
+ "id": "R2_run_prototype_suite_long1200",
+ "command": [
+  "C:/Users/SHAONVDEMENG/AppData/Local/Programs/WorkBuddyAI/versions/5.12.5/resources/vendor/python/python",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "C:\\Users\\SHAONVDEMENG\\AppData\\Local/Temp/q12t3sbx/fakeJ/deliver/v035/s151/Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS/10-RESEARCH-VALIDATION/run_prototype_suite.py"
+ ],
+ "cwd": "C:\\Users\\SHAONVDEMENG\\AppData\\Local/Temp/q12t3sbx/fakeJ/deliver/v035/s151/Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS/10-RESEARCH-VALIDATION",
+ "timeout_s": 1200,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T06:55:53.372873+00:00",
+ "end_utc": "2026-12-25T07:02:59.240457+00:00",
+ "duration_s": 425.8676,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "R2_run_prototype_suite_long1200.log",
+ "log_sha256": "1dde173d28859597420c109915d21b17657849e7d5b31f04fa89ab6fd6c2ff27",
+ "log_bytes": 4413,
+ "files_created": [],
+ "files_modified": [
+  "10-RESEARCH-VALIDATION/results/prototype-suite-results.json"
+ ],
+ "files_deleted": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {
+  "10-RESEARCH-VALIDATION/results/prototype-suite-results.json": "303b8531ccd09065f6e2fe385dde66199a9030bf826823836707219d1461b02f"
+ },
+ "saved_artifacts": {
+  "10-RESEARCH-VALIDATION/results/prototype-suite-results.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/R2_run_prototype_suite_long1200/f000_prototype-suite-results.json",
+   "sha256": "303b8531ccd09065f6e2fe385dde66199a9030bf826823836707219d1461b02f",
+   "bytes": 59682
+  }
+ }
+}

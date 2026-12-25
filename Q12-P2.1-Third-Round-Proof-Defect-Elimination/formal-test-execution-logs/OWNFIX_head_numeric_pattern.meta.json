@@ -1,0 +1,39 @@
+{
+ "id": "OWNFIX_head_numeric_pattern",
+ "command": [
+  "C:\\Users\\SHAONVDEMENG\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis\\deliver\\v035\\s151\\Q12-P2.1-Third-Round-Proof-Defect-Elimination\\HEAD-resultant-degree-proof\\scripts\\head_numeric_pattern.py"
+ ],
+ "cwd": "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis\\deliver\\v035\\s151\\Q12-P2.1-Third-Round-Proof-Defect-Elimination\\HEAD-resultant-degree-proof\\scripts",
+ "timeout_s": 120,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T07:22:43.760838+00:00",
+ "end_utc": "2026-12-25T07:22:44.079359+00:00",
+ "duration_s": 0.3185,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "OWNFIX_head_numeric_pattern.log",
+ "log_sha256": "7472e82cca7465edef55168648739333859fcf603523c6f5a7bd492af025fef5",
+ "log_bytes": 805,
+ "files_created": [],
+ "files_modified": [
+  "head-candidate-crosscheck.json"
+ ],
+ "files_deleted": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {
+  "head-candidate-crosscheck.json": "bec6da8fea953b0c97ae85be094351d5b4f79493b5ebb66a2bed9113c5089b40"
+ },
+ "saved_artifacts": {
+  "head-candidate-crosscheck.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNFIX_head_numeric_pattern/f000_head-candidate-crosscheck.json",
+   "sha256": "bec6da8fea953b0c97ae85be094351d5b4f79493b5ebb66a2bed9113c5089b40",
+   "bytes": 836
+  }
+ }
+}

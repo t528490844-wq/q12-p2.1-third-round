@@ -1,0 +1,442 @@
+{
+  "kind": "q12_p2_1_torso_symmetry_verification",
+  "research_prototype_only": true,
+  "all_ok": true,
+  "check_count": 45,
+  "checks": [
+    {
+      "name": "seg1_c1_px0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg1_c1_pz0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg1_c1_px0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.098735,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg1_c1_pz0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.096898,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg1_c1_pz0_far_inside_x",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.128344,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg1_c93/100_px0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg1_c93/100_pz0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg1_c93/100_px0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.098899,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg1_c93/100_pz0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.097283,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg1_c93/100_pz0_far_inside_x",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.119525,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg1_c43/50_px0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg1_c43/50_pz0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg1_c43/50_px0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.099053,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg1_c43/50_pz0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.097649,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg1_c43/50_pz0_far_inside_x",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.110649,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg3_c1_px0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg3_c1_pz0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg3_c1_px0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.098555,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg3_c1_pz0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.096485,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg3_c1_pz0_far_inside_x",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.094379,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg3_c93/100_px0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg3_c93/100_pz0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg3_c93/100_px0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.098743,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg3_c93/100_pz0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.096918,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg3_c93/100_pz0_far_inside_x",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.087898,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg3_c43/50_px0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg3_c43/50_pz0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg3_c43/50_px0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.098919,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg3_c43/50_pz0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.097329,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg3_c43/50_pz0_far_inside_x",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.081376,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg4_c1_px0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg4_c1_pz0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg4_c1_px0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.099306,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg4_c1_pz0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.098266,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg4_c1_pz0_far_inside_x",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.091398,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg4_c93/100_px0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg4_c93/100_pz0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg4_c93/100_px0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.099397,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg4_c93/100_pz0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.098487,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg4_c93/100_pz0_far_inside_x",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.08504,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg4_c43/50_px0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg4_c43/50_pz0_boundary",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": -1,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg4_c43/50_px0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.099484,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg4_c43/50_pz0_far",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.098696,
+        "n": 3
+      }
+    },
+    {
+      "name": "seg4_c43/50_pz0_far_inside_x",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "cmp": 1,
+        "brute_dist": 0.078646,
+        "n": 3
+      }
+    }
+  ],
+  "elapsed_s": 0.494,
+  "note": "Exact 1-D reduction for polynomial segments 1/3/4 on symmetry planes px=0 and pz=0; primitive-integer Sturm sign at roots. Fractional segments 2/5 remain UNRESOLVED_SYMMETRY_BRANCH_FRAC in the prototype (math proof via QE)."
+}

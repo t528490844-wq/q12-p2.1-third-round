@@ -1,0 +1,55 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -B C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\10-RESEARCH-VALIDATION\run_cross_validation.py
+=== CWD: C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\10-RESEARCH-VALIDATION
+=== START_UTC: 2026-12-25T06:48:17.965574+00:00
+
+{
+  "margin": 1e-05,
+  "delta": 0.004330127018922193,
+  "timestamp_utc": "2026-12-25T06:48:18Z",
+  "ellipsoid": [
+    {
+      "summary": true,
+      "checked": 42,
+      "skipped": 0,
+      "mismatches": 0,
+      "ok": true
+    }
+  ],
+  "frustum": [
+    {
+      "summary": true,
+      "checked": 30,
+      "skipped": 0,
+      "mismatches": 0,
+      "ok": true
+    }
+  ],
+  "capsule": [
+    {
+      "summary": true,
+      "checked": 36,
+      "skipped": 0,
+      "mismatches": 0,
+      "ok": true
+    }
+  ],
+  "torso_side_poly": [
+    {
+      "summary": true,
+      "checked": 27,
+      "skipped": 0,
+      "mismatches": 0,
+      "ok": true
+    }
+  ],
+  "head": [
+    {
+      "summary": true,
+      "checked": 12,
+      "skipped": 0,
+      "mismatches": 0,
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "q12-package-cross-check-results/v1",
+  "package_id": "Q12-P1-ADJUDICATION-INTEGRATION-P2-1-RESEARCH",
+  "all_cross_checks_ok": true,
+  "generated_at_utc": "2026-12-24T17:09:09.195813+00:00",
+  "elapsed_minutes_measured_at_doc14": 104.0699,
+  "checks": {
+    "deliverables_13_and_README_lf_utf8_nobom_nonempty": {
+      "ok": true,
+      "detail": ""
+    },
+    "no_placeholder_tokens_in_14_docs_and_README": {
+      "ok": true,
+      "detail": "[]"
+    },
+    "doc04_draft_flags_unsigned": {
+      "ok": true,
+      "detail": ""
+    },
+    "doc04_nulls_exactly_13_whitelisted": {
+      "ok": true,
+      "detail": "found=13, wl=13, diff=set()"
+    },
+    "doc04_owner_and_p2f_values": {
+      "ok": true,
+      "detail": ""
+    },
+    "doc04_vector_index_template_5_and_13_keys_intervals": {
+      "ok": true,
+      "detail": ""
+    },
+    "doc04_checklist_109_seq_and_group_ranges": {
+      "ok": true,
+      "detail": ""
+    },
+    "doc04_frozen_anchors_production_sha_unchanged": {
+      "ok": true,
+      "detail": ""
+    },
+    "generate_g1_draft_deterministic_bytes": {
+      "ok": true,
+      "detail": ""
+    },
+    "doc05_has_all_18_capability_card_ids": {
+      "ok": true,
+      "detail": "p_cards=18"
+    },
+    "doc06_doc08_multiplication_rule_1_minus_X2_consistent": {
+      "ok": true,
+      "detail": ""
+    },
+    "doc10_table_26_rows_match_doc04_exactly": {
+      "ok": true,
+      "detail": "rows_found=26, equal=True"
+    },
+    "doc10_entry_key_count_13_explicit_and_ranges": {
+      "ok": true,
+      "detail": ""
+    },
+    "in_memory_exact_math_reverification": {
+      "ok": true,
+      "detail": "{\"rt_ok\": true, \"sig_zero_neg_pos\": [0, -1, 1], \"fia_ok\": true, \"surd_ok\": true, \"ell_ok\": true}"
+    },
+    "research_data_certificates_flags_and_negative_tie_evidence": {
+      "ok": true,
+      "detail": ""
+    },
+    "research_data_cited_sha256_match_disk": {
+      "ok": true,
+      "detail": ""
+    },
+    "doc07_evidence_table_sizes_and_shas_match_disk": {
+      "ok": true,
+      "detail": "checked_rows=7, bad=[]"
+    },
+    "production_and_runner_and_geometry_6_files_sha_unchanged": {
+      "ok": true,
+      "detail": ""
+    },
+    "frozen_r12_zip_vectors_and_phase0_lock_zip_sha_unchanged": {
+      "ok": true,
+      "detail": ""
+    },
+    "git_head_locked_and_tracked_diff_zero_bytes": {
+      "ok": true,
+      "detail": "head=e0171d8d45b189ed1034cab2a69570ecee786b44, diff=''"
+    },
+    "live_node_exports_32_34_18_8_and_near_fixtures_false": {
+      "ok": true,
+      "detail": "{\"counts\": [32, 34, 18, 8], \"near1\": false, \"near2\": false, \"band\": 0.004330127018922193, \"rvKeys\": 5, \"baseLock\": \"4f06165a4b8e01afc0288687c3a0cfc756671b465f7e5d2858dae1b2bd5f4a67\"}"
+    },
+    "no_new_baseline_json_or_zip_or_dryrun_file_on_disk": {
+      "ok": true,
+      "detail": "[]"
+    },
+    "elapsed_continuous_minutes_at_least_60_measured": {
+      "ok": true,
+      "detail": "104.0699 min"
+    }
+  },
+  "doc14_hash_listed_in": [
+    "package-manifest.json",
+    "SHA256SUMS.txt"
+  ],
+  "dryrun_demo_hash_present_on_disk": false,
+  "note_on_principal_ties_all_ok_false": "Expected negative-construction evidence: 42/42 p_exact_b64=false confirming non-dyadic exact tie impossibility, not comparator error."
+}

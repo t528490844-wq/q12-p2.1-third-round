@@ -1,0 +1,73 @@
+# Q-12 Phase 1 · OD-P2F-01～05 合并裁定表（含 D-18=M-VER-2 与 P2 开放问题映射）
+
+> 文档编号：`DOC-03`（交付清单第 3 份）  
+> 任务 ID：`Q12-P1-ADJUDICATION-INTEGRATION-P2-1-RESEARCH`  
+> 裁定状态：**OD-P2F-01～05 全部已由 Owner 裁定锁定**；D-18 已锁定为 **M-VER-2**。本表将二者与 OD-04、OD-08、OD-09、OD-10 以及 P2 包 `final-open-issues.md` 的 NP 清单合并对照。  
+> 被整合的历史文件（只读、不覆盖）：`deliver/v035/s151/q12-phase1-p2-math-proof-final/final-open-issues.md`（本地 P2 主报告当前版 SHA-256 `f925681624c678cdbe6f84679f0826e806991be68dcfd46887c552b7da34cbd2`）与 FPL-09（SHA-256 `a0449d01fe0e191723ed9016748913c976b8c8884e3c449b46225bbb0a2add73`）。  
+> **历史状态保护声明**：本表关闭的是“待 Owner 选择”的**决策状态**；P2 原报告中对路线 B 假命题、NP 未证明技术事实的证明结论（例如 NP-13 路线 B 不满足严格 iff 为 PROVEN、NP-10 旧路径 B 下 `L_HAND` 为 `CONDITIONAL`）**不因裁定而选择性地篡改为 PROVEN 或 PASS**。
+
+---
+
+## 1. 合并裁定主表
+
+| 编号 | Owner 锁定裁定 | 精确数学 / 工程语义 | 绑定与交叉引用 OD / D | 取代的历史状态或候选 | 生效门禁条件 |
+|---|---|---|---|---|---|
+| **OD-P2F-01** | **路线 A** | 选择严格路线 A（18 部件全部精确边界距离/精确 SDF 内核），与 OD-08=`P2-1` 自动一致。不采用路线 B（基于保守下界 `L` / 上界 `U` 的超集、子集、混合或三态代理）。 | OD-08=P2-1、OD-04=`C-4-A`、D-03、D-20 | P2 `final-open-issues.md` L31：“待 Owner 决定（本轮不自行选择；路线 B 不满足严格 iff 为 PROVEN）” → **Owner 已选路线 A**。路线 B 作为生产 near 候选被永久排除（除非 Owner 未来以重大语义变更另行签署例外文本；本任务明确排除）。 | 进入生产实现仍需 G1 签署 + OD-P2F-03 能力门 + D-20 实施授权。 |
+| **OD-P2F-02** | **精确等号判定目标** | 比较器对任意输入给出 `sign(d_P(p) - δ)` 的精确数学结果（`-1 / 0 / +1`），从而 near 严格 iff `near = (d_P(p) <= δ)` 等价于 `cmp <= 0`。**禁用 epsilon；禁用容差吸收；禁用未证明的 tie 规则**（包括固定 `<=` 方向偏向、`round-to-nearest` 后判 `<=δ`、把区间中点或 endpoint 当结果）。 | OD-04=`C-4-A`、OD-05=`C-5-A`、D-03（无 epsilon 红线） | P2 NP-01（`d_P(p)=δ` 在 binary64/区间方法下 `NOT-PROVEN`）与 L32 OD-P2F-02“待 Owner 决定：精确代数等号判定或批准容差/tie 规则” → **Owner 选定精确等号判定目标，明确排除容差与未经证明 tie 规则**。 | 精确等号的**数学算法**在 12 部件和有理/二次域代数框架下已设计完成（`DOC-08` Sturm–Tarski）；**生产软件证书**须逐部件完成（`DOC-07`/`DOC-08`），未完成前软件状态 `NOT-PROVEN`。 |
+| **OD-P2F-03** | **批准前置研究与软件证书工作；全部 18 部件能力证明完成前不进入 G2 全量内核实现** | ① 明确授权开展前置研究：数学算法推导、候选完备性证明、精确等号与根隔离软件证书设计、离线研究原型与独立 Oracle 验证。② 设置硬门禁 `G-P2F-PROOF`：**18/18 部件的精确能力证明与软件证书闭环之前，禁止进入 G2 全量生产内核实现**。 | OD-08=P2-1、FPL-06 G2 门禁、D-20 | P2 L33“是否批准六复杂部件研究及 12 部件软件级根隔离/误差证书后续任务；本轮不启动 / 待 Owner 决定” → **Owner 批准前置研究与证书工作，并明文冻结 G2 全量内核入口直到 18 部件能力证明全部完成**。 | 本包即为该授权下的前置研究成果之一（纯本地设计/研究）。G2 全量内核实现当前状态 **`BLOCKED-BY-OD-P2F-03`**。 |
+| **OD-P2F-04** | **`not_applicable`** | P2-1 不使用 HAND 保守下界 `L`、不使用 `K_safe=59`、不构造 `L_palm`/`L_HAND` 回退位，因此“binary64 `rotY(±0.21)` 矩阵范数偏差 `< 0.003`”这一为路径 B 保守 L 回退服务的条件在 P2-1 生产 near 规则中**不适用（`not_applicable`）**。 | OD-P2F-05=A0、OD-P2F-01=路线 A、OD-04=`C-4-A`、OD-08=P2-1 | P2 L34 / NP-10 / NP-14：路径 B 下 `L_palm` 与 `L_HAND` 整体 `CONDITIONAL` → 对 P2-1 路线该 L 回退条件 **N/A**。**注意**：NP-10 历史命题本身的 `CONDITIONAL` 标签只针对路径 B，保留为历史事实，不改写为 PROVEN。 | 精确路线下 HAND 的 palm 旋转在解析实模型中按**精确实数旋转**（R-DEC 模型下 `cos(21/100)`、`sin(21/100)` 精确实数）处理，不存在 binary64 `Math.cos` 近似旋转矩阵，但引入超越域精确符号证书义务（见 `DOC-06` §5），该义务未闭环前 HAND 16/17 精确能力仍为 `NOT-PROVEN`。 |
+| **OD-P2F-05** | **A0** | 不新增 `nearFallbackMask`、不新增 `nearIndeterminateMask`、不新增 `nearEvalValid`、不在 `run_metadata` 增任何回退子键；`attributeDense` 输出键结构严格保持 11 / 19 / 6 / 9。 | OD-09 最小白名单、OD-03=`C-3-A`、OD-07=`C-7-A` | P2 L35“接口与新增逐粒子回退/三态标识数组是否允许（待 Owner 决定）” → **Owner 选 A0：一律不新增**。同时替换 FPL-04/03 的 `FB-1`（`nearFallbackMask` 第 12 顶层键）、`FB-2`（`run_metadata.near_fallback_part_bits`）与三态数组提案。 | 已在 G1 DRAFT `output_structure` 与 `forbidden_arrays` 中写死；未来 G4/G5 用键集合精确断言守护。 |
+| **D-18（M-VER-2）** | **用 `form_constants_sha256` 绑定映射，不扩充 `RULE_FIELD_NAMES`** | 通过 `region_versions.near_sdf_rule` 与内部冻结表 `NEAR_SDF_RULE_BINDINGS` 关联到 `form_constants_sha256`（实测值 `82da3b384f38223768c7d45358ae6523c77a776358521de291b1f7fa80c990d8`），在 `validateRuleVersion` 中校验一致；`RULE_FIELD_NAMES` 保持 **14** 字段不变（其中 L165 已含 `form_constants_sha256`）。 | OD-10=RV-1、D-02c、D-13 | FPL-03 L400–404 给出 RV-1 模板但 D-18 绑定方式未定；FPL-09 D-18 行涉及 `form_id` 独立字段缺口 → 本裁定明确**不新增独立 `form_id` 字段、不扩充 `RULE_FIELD_NAMES`**，直接复用 `form_constants_sha256` 作为几何常量哈希绑定锚点。 | `RULE_FIELD_NAMES` 未导出（L162 `const`），内部绑定表 `NEAR_SDF_RULE_BINDINGS` 同样私有（不导出，避免扩大 `ruleVersion.js` 32 导出数）；`overrides.id` 禁用（详见 `DOC-11` §4）。 |
+
+---
+
+## 2. 合并后的逻辑闭环核验（为什么这 6 项彼此相容且无残留歧义）
+
+1. **路线唯一性闭环**：OD-P2F-01（路线 A）⇒ OD-08（P2-1）⇒ OD-04（`C-4-A`）⇒ 18 位全部 `d_P(p) <= δ`，无一回退位。
+2. **输出空间闭环**：既然无回退、无三态、无区间未定状态，每一位的结果只有确定布尔 0 或 1（由精确比较器 `-1/0/+1` 中的 `<=0` 决定），因此 OD-P2F-05（A0）不需要也不允许任何回退来源位或未定位数组；OD-09 最小导出白名单与 OD-03 `Uint32Array` 单掩码完全自洽。
+3. **比较器精度闭环**：OD-P2F-02 禁 epsilon/容差 ⇒ 不能依赖“FIA 区间缩窄直到分离”来处理恰好 `d = δ` 的点（因为当精确距离等于 δ 时，非退化有限宽区间永远跨 δ）；必须依靠**精确代数比较**（有理区间精确求值 + 判别式为 0 的精确检验 + Sturm–Tarski 商符号，见 `DOC-08` §4–§6）。FIA 向外舍入仅作为快速排除辅助或误差分析工具，**跨 δ 区间不得作为最终判决**。
+4. **实施节奏闭环**：OD-P2F-01 选定高成本路线 A 后，OD-P2F-03 明确先把研发/证书做透、18 部件能力证明齐全后再进 G2 全量内核，避免“先写半截内核再用回退填坑”的诱惑。这与 FPL-06 G2 原本只改 `regions.js` 的计划存在接口顺序差异：本包 `DOC-12` 在 G2 之前插入显式的**前置证书研究阶段 `P-R&D`**（属于研究与离线验证，不修改生产模块），并把 `ruleVersion.js` 纳入后续 G2 文件白名单。
+5. **HAND 条件性解耦闭环**：OD-P2F-04 `not_applicable` 解除的是“把 binary64 `Math.cos/Math.sin` 旋转矩阵误差 `<0.003` 绑在保守 L 上”的旧包袱；精确路线改为在**精确实数几何模型**下研究旋转椭球与 10 个二次锥形胶囊的并集距离，不调用 `Math.cos/sin` 计算近似距离。精确解析几何中旋转角 `α = ±0.21` 对应的 `c₀, s₀` 满足超越方程，其精确符号与零判定的代数/超越方法在 `DOC-06` §5 给出，其定量软件常数未闭环部分如实标 `NOT-PROVEN`。
+
+---
+
+## 3. 与 P2 `final-open-issues.md` NP-01～NP-14 的逐项映射（按原表 L12–L25 精确标题引用；不改历史文件）
+
+| P2 NP 编号（原表精确主题） | P2 原状态（历史保留） | 原命题针对对象 | 本包 P2-1 路线下的最新状态与说明 | 关联裁定 |
+|---|---|---|---|---|
+| **NP-01**（`d_P(p) = δ` 在 binary64 / 区间方法下的精确等号判定） | `NOT-PROVEN` | 纯 binary64 或有限宽区间判等号（数学上不可分） | **Owner 已选精确代数等号判定目标**；本包 `DOC-08` 给出精确代数判等设计（平方距离代数多项式 + 判别式精确判零 + Sturm–Tarski 商在孤立根处一次精确判号），数学机制可消除区间跨 δ 困境；但**生产 JS 软件证书仍 `NOT-PROVEN` / `NOT-IMPLEMENTED`**，palm 超越域非零定量下界常数表也待补。 | OD-P2F-02 |
+| **NP-02**（椭球软件级全分支根隔离证书） | `NOT-PROVEN` | 7 椭球部件 λ 平方自由 / Sturm 实现与舍入误差证书 | 椭球数学算法设计层 `PROVEN` 不变；本包研究原型 `TESTED-RESEARCH-PROTOTYPE`（`V-ELL-01..08`、`V-TIE-01..05`、重根 `V-ELL-06`、奇异分支、b64 `R=1/64` tie 族全部通过），但生产 BigInt/精确有理或 FIA 实现未写 ⇒ **软件证书仍 `NOT-PROVEN` / `NOT-IMPLEMENTED`**。 | OD-P2F-03 |
+| **NP-03**（圆台（线性 / 真二次 Bezier）软件级根隔离与误差证书） | `NOT-PROVEN` | NECK + ARM_UPPER×2 + FOREARM×2 | 圆台数学公式设计层 `PROVEN` 不变；本包用二次域 `K=ℚ(w)` 精确算术与 `F_sq = U² - ρ_p² V²` 完成 5 部件研究原型验证（444 例对照 0 失配，含 281 例非平方 `ρ_p²` Surd 情形），但生产软件证书未实现 ⇒ **软件仍 `NOT-PROVEN`**。 | OD-P2F-03 |
+| **NP-04**（HEAD 精确欧氏 SDF 完整算法） | `NOT-PROVEN` | 分段三次 `J`、接缝、顶点、根隔离 | 本包补出 `P_head` 单隐式表示、上段 `J≡1` 精确椭球片退化、极点 LICQ 非零梯度（`100/7` 与 `-64/7`）证明、Lagrange 消元 **次数上界 36 且实测精确达 36**；但接缝端点约束 KKT、特殊坐标分支与软件证书未闭环 ⇒ **总体仍 `NOT-PROVEN`**（已证子引理单独标 PROVEN）。 | OD-P2F-03 |
+| **NP-05**（CLAV 双圆台并集精确 SDF） | `NOT-PROVEN` | 遮挡面剔除、交线约束优化 | 本包证明 `rM=(ra+rb)/2` 使二次 Bezier 二次项 `a=0` 精确成立（退化为平端圆锥台、侧面二次锥面），左右共享 `A=(0,0.575,0)`；补出凸圆台性质、边界恒等式 `∂Ω=(∂F_L∪∂F_R)\\int Ω_3` 遮挡精确剔除与交线 Lagrange 候选框架；交线驻点与遮挡有效子集完备证明及软件证书未完成 ⇒ **总体仍 `NOT-PROVEN`**。 | OD-P2F-03 |
+| **NP-06**（TORSO_SHELL 精确 SDF） | `NOT-PROVEN` | 非整数幂 `R(y)` 五段、五类边界块、角点/接缝、内腔非凸 | 本包核实五段 `R(y)` 精确表达式与 C¹ 拼接（非 C²），3 个多项式段侧曲面 Lagrange 消元次数 **精确达 26**（k=1,0.93,0.86 各段均实测 26），2 个分数幂段给出显式 Sylvester 次数上界 **≤2066 / ≤7978**；五类边界块有效子集分类、遮挡与非凸内腔近边界判定未完全闭环 ⇒ **总体仍 `NOT-PROVEN`**。 | OD-P2F-03 |
+| **NP-07**（TORSO_INNER 精确 SDF） | `NOT-PROVEN` | 非整数幂 `R(y)`、`torsoTop` 顶截切换、接缝 | 本包核实 INNER 有效上界 `min(0.470, torsoTop(x))` 与切换三次方程 `10u³-15u²+2=0`（`(0,1)` 内 Sturm 根数精确为 1），侧面消元次数同 NP-06（26 / 2066 / 7978）；顶盖两曲面片与侧面交线约束候选完备证明及软件证书未完成 ⇒ **总体仍 `NOT-PROVEN`**。 | OD-P2F-03 |
+| **NP-08**（HAND_L / HAND_R 并集精确 SDF） | `NOT-PROVEN` | 11 子原语遮挡面、交线约束、palm 椭球 + 旋转 | 本包核实两函数 palm 旋转角完全相同（均为 `s*0.21`）；区分 `taperedCapsuleContains` 为“圆截面二次锥侧面 + 两端半球”而非公切锥包络（存在赤道圆形折痕）；给出 `K_palm` 上 `{1,s₀}` 基底精确零判据（免迭代的精确零判定）与非零符号区间判定框架；11 原语遮挡/交线完备证明与超越测度定量常数未闭环 ⇒ **总体仍 `NOT-PROVEN`**。 | OD-P2F-03 |
+| **NP-09**（`U`（`U_end` / `U_ball`）相对 `d` 的紧致加性误差界） | `NOT-PROVEN` | 路线 B / U 误差界 | P2-1 **不使用 `U` 做 near 判定** ⇒ 对 P2-1 路线为 **`not_applicable`（不采用该上界路线）**；原研究命题的 `NOT-PROVEN` 记录原样保留，不改写。 | OD-P2F-01 |
+| **NP-10**（palm `K_safe = 59` 对 binary64 三角矩阵偏差 `< 0.003` 的形式证书） | `CONDITIONAL` | 路径 B 下 `L_palm` 的三角条件 | 对 P2-1 按 OD-P2F-04 标 **`not_applicable`**（P2-1 不用 `L_palm` / `K_safe=59`）；历史路径 B 的 `CONDITIONAL` 标签不篡改。精确路线改用解析实数旋转，另生超越域精确符号证书义务（见 `DOC-06` §5）。 | OD-P2F-04 |
+| **NP-11**（生产 binary64 FIA 区间实现与运行期 `Math.pow / hypot / sqrt` 误差包络） | `NOT-PROVEN` | 生产 FIA / 数学函数舍入假设 | 保留 **`NOT-PROVEN`（软件层）**；本包探针实测 V8 `Math.hypot` 在 200,000 样本中有 **64,436** 例非正确舍入，`Math.sqrt(a²+b²+c²)` 朴素计算有 **35,540** 例与精确舍入不符（`math-hypot-rounding-probe.json`），故 `DOC-07` 强制证书中禁止依赖 `Math.hypot` 正确舍入；精确比较器核心路径直接走精确有理/BigInt 平方距离，避免 `pow/hypot/sqrt`。 | OD-P2F-03 / OD-P2F-02 |
+| **NP-12**（路线 A 在 N = 250,000、2s / 256MB 预算下的性能） | `NOT-RUN` | 正式性能基准 | 仍为 **`NOT-RUN`**；P2-1 精确代数内核单粒子成本远高于闭式近似，2s/256MB 仅为未验证设计目标，严禁承诺达标；列为风险 `R-P2-1-PERF-01`。 | OD-P2F-03 |
+| **NP-13**（路线 B 与冻结严格 iff 的等价性） | **假（已证不等价，PROVEN）** | 路线 B 数学性质 | 仍为 **假（PROVEN）**；OD-P2F-01 已选路线 A，路线 B 不再进入实施候选（仅历史追溯）。 | OD-P2F-01 |
+| **NP-14**（HAND_L / HAND_R 保守下界 `L_HAND` 整体作为 PROVEN 下界使用） | `CONDITIONAL`（随 NP-10） | 路径 B 下 `L_HAND` | 对 P2-1 因 OD-P2F-04 `not_applicable` 与 OD-P2F-05 A0 而不使用 `L_HAND`；原 `CONDITIONAL` 标签及其“10 段 tapered 单段 `K_k` PROVEN-IV（最大 `16593476939/16093476939 ≈ 1.031068`）不足以使整体升级”的证明事实原样保留。 | OD-P2F-04 / OD-P2F-05 |
+
+---
+
+## 4. 对 FPL-09（待 Owner 裁定事项清单）的收口说明
+
+- FPL-09 中 `OD-01`～`OD-12` 与 `OD-P2F-01`～`OD-P2F-05` 的状态全部由“待裁定 / 未决”更新为 **`RESOLVED_BY_OWNER_IN_TASK_Q12_P1_ADJUDICATION`**，选择值以 `DOC-01`、`DOC-02` 与本表为准。
+- FPL-09 中的流程问题 **`Q-FLW-01`（是否仍需独立 DeepSeek 方案复核或 Gate-DS 豁免）**：本任务 Owner 流程裁定已给出最终答案——**DeepSeek 不再是独立审批门，Gate-DS 不作为门禁保留（无需豁免手续，直接取消其独立门地位）**；DeepSeek 仅作辅助协作者。流程变为 `Gate-GPT`（独立审查）→ `Gate-Owner`（裁定与签署）。
+- FPL-09 中凡涉及**重大基线重制授权、G1 正式签署、D-20 实施授权、未来证据清理指令**的事项，**不属于**普通非重大技术细节，也不因本表 OD 裁定而自动获得批准；这些仍须 Owner 在后续对应时点明确签署。
+
+---
+
+## 5. 机器可核对一致性断言（供 G1 DRAFT JSON 与自检脚本引用）
+
+以下不变量写入 `Q12-P1-G1-approved-spec-lock-DRAFT.json` 并由 `scripts/build_and_verify_package.py` 自动断言：
+
+- `od_p2f["OD-P2F-01"] == "route_A"` 且 `od["OD-08"].choice == "P2-1"`；
+- `od_p2f["OD-P2F-02"] == "exact_algebraic_equality_no_epsilon_no_tolerance_no_unproven_tie"`；
+- `od_p2f["OD-P2F-03"].enter_G2_full_kernel_before_all_18_proven == false` 且 `.gate_id == "G-P2F-PROOF"`；
+- `od_p2f["OD-P2F-04"] == "not_applicable"`；
+- `od_p2f["OD-P2F-05"] == "A0"` 且 `output_structure.forbidden_arrays` 包含 `nearFallbackMask`、`nearIndeterminateMask`、`nearEvalValid`；
+- `d18.choice == "M-VER-2"` 且 `d18.rule_field_names_count == 14` 且 `d18.expand_rule_field_names == false`；
+- `process.deepseek_independent_gate == false` 且 `process.independent_reviewer == "GPT"` 且 `process.final_approver == "Owner"`。

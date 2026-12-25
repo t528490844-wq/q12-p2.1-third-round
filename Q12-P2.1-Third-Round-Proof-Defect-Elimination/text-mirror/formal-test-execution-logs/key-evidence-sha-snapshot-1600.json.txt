@@ -1,0 +1,272 @@
+[
+ {
+  "rel": "HEAD-resultant-degree-proof/head-candidate-crosscheck.json",
+  "bytes": 836,
+  "sha256": "bec6da8fea953b0c97ae85be094351d5b4f79493b5ebb66a2bed9113c5089b40"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/head-chartB-degree-bounds.json",
+  "bytes": 297,
+  "sha256": "8f3ba782bc0eecbbe106facea9068b87dd69e92c4ff4bc97c9acd5e4ace52652"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/head-degree-bounds-summary.json",
+  "bytes": 913,
+  "sha256": "a05ccc6771e9b39a17077a73ca827a90bd26838f180561b71626ea6cf6a73816"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/head-domain-interior-real-roots.json",
+  "bytes": 914,
+  "sha256": "6f8f6a9b094b1973eeb866094a45f0deaab25c9e6c9b93d3c5251266e69056aa"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/head-formal-sylvester-verification.json",
+  "bytes": 1508,
+  "sha256": "3f0b5fadc038b3b7930a3673136f5f588ae5e26b19706b3e4b6496e327e438a6"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/head-full-boundary-exact-verification.json",
+  "bytes": 10380,
+  "sha256": "3d55d07b751b72430e9ba21af24d0aaa4e6c256c1d495ddc48afd8a157efd9a0"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/head-global-min-crosscheck.json",
+  "bytes": 760,
+  "sha256": "6ad47e28e1e8c88efff492ee46afd6ba3d06217c489463393f6c346a5950d237"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/head-lagrange36-corrected-verification.json",
+  "bytes": 15250,
+  "sha256": "52fe703ee36d3c81293b71a1127ba6e36d6bb4380ce828f38f8c4615ba870faf"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/head-lagrange36-erratum.json",
+  "bytes": 3807,
+  "sha256": "539e1e0182a50f3029ace256c2b7dac8ac502635cb55a7b2d52f8dc48bd4151a"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/head-modular-3prime-results.json",
+  "bytes": 6730,
+  "sha256": "7f3e6552744f5068a44a74e7d749181814d1be377b8e918f5bf2b1c5fe01c83b"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/head-symbolic-leading-coefficients.json",
+  "bytes": 1187,
+  "sha256": "d2757be23e7ab360b5948da3fef6d501dda817fa297856154023193dc8f8f8c6"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/head_R_piece_II_exact_summary.json",
+  "bytes": 7672,
+  "sha256": "2deebd9075c55761160e7246c122eb5e445f192795fb04b7ea8c16ab17a6c640"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/head_R_piece_I_exact_summary.json",
+  "bytes": 53306,
+  "sha256": "e6eea7a9c486ffd3c25aa0affb3f60c63167596e698840f20d162251bb04d2db"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/scripts/exact_math.py",
+  "bytes": 18128,
+  "sha256": "fd4362d42adfe750e4dcb2aa427cd3ece7b432bb1c149f26c9e6811a7943c10d"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/scripts/head_candidate_crosscheck.py",
+  "bytes": 5450,
+  "sha256": "632d85d03f9517b7740e79aaf476517e23021885eb41a5da86cff6fa7a56c837"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/scripts/head_chartB_check.py",
+  "bytes": 2088,
+  "sha256": "44b48fad3565cb824ab933828ea8df56976d7ec9a36550ccc24cc718baf4794b"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/scripts/head_clean_roots.py",
+  "bytes": 2552,
+  "sha256": "aa8121a8e72353ffd689f691cf00a1180800ab748178f5bbeca2864d886ca2fc"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/scripts/head_degree_bounds.py",
+  "bytes": 4948,
+  "sha256": "9172b2dcc26c915d4b1efdbf186eeb1ab108704f57c9efab9dbee262b95dc8a0"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/scripts/head_exact_Q.py",
+  "bytes": 13524,
+  "sha256": "d75453f4ee1c9bcad59e3971044540027389c772bad5e354db465d2c28242282"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/scripts/head_formal_sylvester_verify.py",
+  "bytes": 7854,
+  "sha256": "ea817afd29890459c94a7dca397af71956df6a7a035c8d308bd60c8d0cbbbd39"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/scripts/head_full_boundary_exact_verify.py",
+  "bytes": 25380,
+  "sha256": "37985f2385b3473c5b42b1e56baa8a4cf37437531cbad96a90f385566e39003f"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/scripts/head_jaw_exact.py",
+  "bytes": 2665,
+  "sha256": "cbaf6e9a335b83b3681d59b504653421c8548276bcf0db47cebc823f7df7a902"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/scripts/head_lagrange36_corrected.py",
+  "bytes": 22064,
+  "sha256": "84b390a7342f8209d255db8faa31025f299474a82e546b3c6d29357fa52f7404"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/scripts/head_modular_3prime_check.py",
+  "bytes": 1752,
+  "sha256": "c39a253bb5d53bed4fea2de9d5dc6a768409b2ab748122204c4d9ee2546e7ec2"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/scripts/head_numeric_pattern.py",
+  "bytes": 5444,
+  "sha256": "3070d4922af2c6c32d7299031efb25fe7f4ea29eb7ac0e7315f2d3df0771d43d"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/scripts/head_refine_roots.py",
+  "bytes": 2730,
+  "sha256": "8b5037adbc1a2580c57eaed556164a986391ec5d6c9cd02812b9d690d211a424"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/scripts/head_resultant_mod.py",
+  "bytes": 8947,
+  "sha256": "fb20829f62c6bd0687bdf417059cdce1caaeda5b83480b68c76c14dd5419bb9b"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/scripts/head_symbolic_lc_and_globalmin.py",
+  "bytes": 7225,
+  "sha256": "590d6aa41f18d618d3733599c8de82e488791ba413b0bf2ec9b31ed72712515c"
+ },
+ {
+  "rel": "HEAD-resultant-degree-proof/scripts/poly3_mod.py",
+  "bytes": 8069,
+  "sha256": "5109a750edc7f26ca5fe828afc5c443a8e5d910186043d166a2d128bf1509b61"
+ },
+ {
+  "rel": "CLAV-boundary-set-proof/data/clav-set-verification.json",
+  "bytes": 4460,
+  "sha256": "96d1b49540585149aa092c224e55b1046c4e26cc67d16bbcb15f37ff9cfdd003"
+ },
+ {
+  "rel": "CLAV-boundary-set-proof/scripts/clav_geometry_probe.py",
+  "bytes": 5162,
+  "sha256": "d15e936bab306bc48de41aee3527240c22aa59ac66c307b40b6fc35c23050b49"
+ },
+ {
+  "rel": "CLAV-boundary-set-proof/scripts/clav_set_verification.py",
+  "bytes": 15405,
+  "sha256": "ca4884291fb83df4b3f48cf4cdaf3b0800049ba739ab5e2710f3475c5e30258f"
+ },
+ {
+  "rel": "TORSO-proof-closure/data/torso-cur-factor-identity-verify.json",
+  "bytes": 2039,
+  "sha256": "66b5fe2b1b832e66dd340342ea339ea4bb332a1142159725a0b9f0570030a472"
+ },
+ {
+  "rel": "TORSO-proof-closure/data/torso-frac-Nd-version-check.json",
+  "bytes": 4670,
+  "sha256": "c7b764a79f4e129dc89cef7ef6a7e1599202a10caec0bed1bc7280b57147eab5"
+ },
+ {
+  "rel": "TORSO-proof-closure/data/torso-frac-selfcheck-two-versions.json",
+  "bytes": 549,
+  "sha256": "d82423f2b23cba7f4f6b3ebf734d164541e3b1759d6a0c9516544014caf19e4a"
+ },
+ {
+  "rel": "TORSO-proof-closure/data/torso-pseudo-root-branch-origin.json",
+  "bytes": 5137,
+  "sha256": "71d23e6a3e9bf4a99e335c7e35f46121267245a8da17f6887fe6d1371cc09a5e"
+ },
+ {
+  "rel": "TORSO-proof-closure/data/torso-pseudo-root-residual-check.json",
+  "bytes": 5144,
+  "sha256": "012ccc607563e549a7977a3126811152449652e7cde767e5c3b814730fce9ef1"
+ },
+ {
+  "rel": "TORSO-proof-closure/data/torso-raw-resultant-degenerate_axis-seg2.json",
+  "bytes": 24344,
+  "sha256": "c9e9fb004e6269fdc362d0d58bcd2b1e441eb31b9d4dbf65936bd181ba69a441"
+ },
+ {
+  "rel": "TORSO-proof-closure/data/torso-raw-resultant-degenerate_axis-seg5.json",
+  "bytes": 32205,
+  "sha256": "1d39a958cef818193e7be09ee36f06367440d0447b013631d1cff56c1954e7fb"
+ },
+ {
+  "rel": "TORSO-proof-closure/data/torso-raw-resultant-sample_round2-seg2.json",
+  "bytes": 24307,
+  "sha256": "773bd8d403af7b42c544f9e751ed30a26531e881de9814745a19bae4cca556ab"
+ },
+ {
+  "rel": "TORSO-proof-closure/data/torso-raw-resultant-sample_round2-seg5.json",
+  "bytes": 32504,
+  "sha256": "4a6d8ee59293eb125e1408d43215daa8733b68f40d589729c504dffef4ff416a"
+ },
+ {
+  "rel": "TORSO-proof-closure/data/torso-res-audit-degenerate_axis-seg2.json",
+  "bytes": 30812,
+  "sha256": "33b322391f0a40e664223fb8b15b6e135bd86b9fb1aea7d39e228f5a3fe21c46"
+ },
+ {
+  "rel": "TORSO-proof-closure/data/torso-res-audit-degenerate_axis-seg5.json",
+  "bytes": 42497,
+  "sha256": "b9329d5915d12cb02475ae212097eabd7998885e2ae2d446f026b15136b3ed54"
+ },
+ {
+  "rel": "TORSO-proof-closure/data/torso-res-audit-sample_round2-seg2.json",
+  "bytes": 41650,
+  "sha256": "596ad5890f3d2ab95c049fe131daa093153768fe20c63e38e47221324218923e"
+ },
+ {
+  "rel": "TORSO-proof-closure/data/torso-res-audit-sample_round2-seg5.json",
+  "bytes": 57959,
+  "sha256": "e87556cfe944e48c7513a3c4aa551d9e720ad217f25ba050c6d956e6d103e9a6"
+ },
+ {
+  "rel": "TORSO-proof-closure/data/torso-res-audit-summary.json",
+  "bytes": 3822,
+  "sha256": "25c6706bb94675a8cce2e2ca94e56c9e73ab5c789b80ee5eae7a26a610e735b3"
+ },
+ {
+  "rel": "TORSO-proof-closure/scripts/torso_cur_factor_identity_verify.py",
+  "bytes": 5256,
+  "sha256": "83dee5c8bff819fe8ee1d3996efae00681d2cf00ad4acce033f73ba118652111"
+ },
+ {
+  "rel": "TORSO-proof-closure/scripts/torso_exact_resultant_audit.py",
+  "bytes": 10118,
+  "sha256": "086f5b71341f5f079fd47b19d55486c1392d65b0240b297e0b7d976f84586767"
+ },
+ {
+  "rel": "TORSO-proof-closure/scripts/torso_frac_formula_version_check.py",
+  "bytes": 5491,
+  "sha256": "948848f05d5454f47136b41f1372ebbf222206a1fb6c32ac624c9182b8c15301"
+ },
+ {
+  "rel": "TORSO-proof-closure/scripts/torso_pseudo_root_branch_origin_verify.py",
+  "bytes": 9588,
+  "sha256": "472d6f70250baf7f7e8d9c1ecdd3a90e8d534da2d87a07ebb7041d475c9ede46"
+ },
+ {
+  "rel": "TORSO-proof-closure/scripts/torso_pseudo_root_residual_verify.py",
+  "bytes": 11258,
+  "sha256": "9d3ee051bb6e8630e4bf5dd06e03ad3169adff38697aa516e43908fa5f3515d9"
+ },
+ {
+  "rel": "TORSO-proof-closure/scripts/_frac_formula_worker.py",
+  "bytes": 2261,
+  "sha256": "85e7e341b36bb7d5a34c2513f703b94f3d7a19a3b9e8172b90b228be1b8d8d4e"
+ },
+ {
+  "rel": "TORSO-proof-closure/scripts/vendor_torso/exact_math.py",
+  "bytes": 18128,
+  "sha256": "fd4362d42adfe750e4dcb2aa427cd3ece7b432bb1c149f26c9e6811a7943c10d"
+ },
+ {
+  "rel": "TORSO-proof-closure/scripts/vendor_torso/torso_exact.py",
+  "bytes": 51127,
+  "sha256": "be47a0378910af49cb1675a0d3674bb296883cc062a05c0ded15b3b9441a9974"
+ }
+]

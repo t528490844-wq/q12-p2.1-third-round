@@ -1,0 +1,22 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -u -B C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts\head_formal_sylvester_verify.py
+=== CWD: C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts
+=== START_UTC: 2026-12-25T07:25:08.318778+00:00
+
+piece I formal node 20/142 elapsed=0.2s
+piece I formal node 40/142 elapsed=0.4s
+piece I formal node 60/142 elapsed=0.6s
+piece I formal node 80/142 elapsed=0.8s
+piece I formal node 100/142 elapsed=1.0s
+piece I formal node 120/142 elapsed=1.2s
+piece I formal node 140/142 elapsed=1.4s
+Traceback (most recent call last):
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts\head_formal_sylvester_verify.py", line 135, in <module>
+    R_formal_interp = h.interp_newton_Q(xs, formal_vals)
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts\head_exact_Q.py", line 194, in interp_newton_Q
+    coef[i] = (coef[i] - coef[i - 1]) / (xs[i] - xs[i - j])
+              ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+  File "C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\fractions.py", line 668, in forward
+    return monomorphic_operator(a, b)
+  File "C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\fractions.py", line 816, in _div
+    raise ZeroDivisionError('Fraction(%s, 0)' % db)
+ZeroDivisionError: Fraction(1, 0)

@@ -1,0 +1,61 @@
+{
+ "id": "R2_verify_palm_exact",
+ "command": [
+  "C:\\Users\\SHAONVDEMENG\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "-X",
+  "utf8",
+  "-B",
+  "C:\\Users\\SHAONVDEMENG\\AppData\\Local\\Temp\\q12t3sbx\\fakeJ\\deliver\\v035\\s151\\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\\10-RESEARCH-VALIDATION\\verify_palm_exact.py"
+ ],
+ "cwd": "C:\\Users\\SHAONVDEMENG\\AppData\\Local\\Temp\\q12t3sbx\\fakeJ\\deliver\\v035\\s151\\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\\10-RESEARCH-VALIDATION",
+ "timeout_s": 120,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T06:48:08.717899+00:00",
+ "end_utc": "2026-12-25T06:48:17.820879+00:00",
+ "duration_s": 9.103,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "R2_verify_palm_exact.log",
+ "log_sha256": "2e76f20c743a70863f1db67844846de017b9f84e6379a9fb8ee62dfcbbf14fdc",
+ "log_bytes": 2114,
+ "files_created": [],
+ "files_modified": [
+  "10-RESEARCH-VALIDATION/results/palm-k-verification.json"
+ ],
+ "files_deleted": [],
+ "preexisting_json_unchanged": [
+  "10-RESEARCH-VALIDATION/results/certificates-144-check.json",
+  "10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+  "10-RESEARCH-VALIDATION/results/prev/cross-validation-oracle.json",
+  "10-RESEARCH-VALIDATION/results/prev/determinism-repeat-check.json",
+  "10-RESEARCH-VALIDATION/results/prev/node-production-facts.json",
+  "10-RESEARCH-VALIDATION/results/prev/prototype-suite-results.json",
+  "10-RESEARCH-VALIDATION/results/prev/torso-degree-analysis.json",
+  "10-RESEARCH-VALIDATION/results/prev/torso-resultant-bitwidth.json",
+  "10-RESEARCH-VALIDATION/results/prev/torso-sign-engine-verification.json",
+  "10-RESEARCH-VALIDATION/results/prev/tv-near-01-02-iii-i-research-copy.json",
+  "10-RESEARCH-VALIDATION/results/prototype-suite-results.json",
+  "10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+  "10-RESEARCH-VALIDATION/results/unified-validation-summary.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/cross-validation-oracle.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/determinism-repeat-check.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/node-production-facts.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/prototype-suite-results.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/torso-degree-analysis.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/torso-resultant-bitwidth.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/torso-sign-engine-verification.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/tv-near-01-02-iii-i-research-copy.json"
+ ],
+ "created_file_sha256": {},
+ "modified_file_sha256": {
+  "10-RESEARCH-VALIDATION/results/palm-k-verification.json": "d13b0b1c89b9f95381848762f06c17f027297e191cb40c7b5c1f47278705c817"
+ },
+ "saved_artifacts": {
+  "10-RESEARCH-VALIDATION/results/palm-k-verification.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/R2_verify_palm_exact/f000_palm-k-verification.json",
+   "sha256": "d13b0b1c89b9f95381848762f06c17f027297e191cb40c7b5c1f47278705c817",
+   "bytes": 3419
+  }
+ }
+}

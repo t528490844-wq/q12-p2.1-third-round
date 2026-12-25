@@ -1,0 +1,2407 @@
+{
+  "kind": "q12_p2_1_full_proof_closure_prototype_suite_results",
+  "research_prototype_only": true,
+  "not_production_test": true,
+  "timestamp_utc": "2026-12-25T07:02:59Z",
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "script_sha256": "5f398700cc5fdfaec196d19ace15cf71e1f1738b2cb9dcb5f6a4ecf1f7b02f39",
+  "prototype_sha256": "a293935b6b914068b46531445f04203809a1d26e7e63573d58bee47111e308ba",
+  "vendor_sha256": {
+    "exact_math.py": "fd4362d42adfe750e4dcb2aa427cd3ece7b432bb1c149f26c9e6811a7943c10d",
+    "quadratic_field.py": "c750e6e7899f278e1cdc3030a43472302d3ea0f4650d5ee14b86e590045d00c5",
+    "fia_interval.py": "c3c9e59b83df350dbbedbb8770d237531cc3cb668150a18682272b306a4aae2c",
+    "p2_exact_algorithms.py": "a064df69fbab34547479749f59892c63e54e2722738eaa5ce0fe93869604ebc3",
+    "exact_frustum.py": "12d7d1d53441f077f24c8414fa006478bdf77994dac300bd19dcd7763eeaa5ee",
+    "torso_exact.py": "be47a0378910af49cb1675a0d3674bb296883cc062a05c0ded15b3b9441a9974"
+  },
+  "case_count": 65,
+  "status_counts": {
+    "OK": 65
+  },
+  "total_elapsed_s": 425.709,
+  "results": [
+    {
+      "seq": 1,
+      "part_id": 4,
+      "part_name": "DELT_L",
+      "label": "center_interior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "-9/40",
+        "113/250",
+        "1/250"
+      ],
+      "elapsed_s": 0.0018,
+      "result": {
+        "part_id": 4,
+        "part_name": "DELT_L",
+        "p": [
+          "-9/40",
+          "113/250",
+          "1/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 0,
+          "regular_root_count": 0,
+          "singular_feasible_count": 3
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 2,
+      "part_id": 4,
+      "part_name": "DELT_L",
+      "label": "vertex_plus_delta_tie",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "-181669872981077807/1000000000000000000",
+        "113/250",
+        "1/250"
+      ],
+      "elapsed_s": 0.0217,
+      "result": {
+        "part_id": 4,
+        "part_name": "DELT_L",
+        "p": [
+          "-181669872981077807/1000000000000000000",
+          "113/250",
+          "1/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "regular_tie",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 3,
+      "part_id": 4,
+      "part_name": "DELT_L",
+      "label": "vertex_minus_delta_tie",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "-190330127018922193/1000000000000000000",
+        "113/250",
+        "1/250"
+      ],
+      "elapsed_s": 0.0208,
+      "result": {
+        "part_id": 4,
+        "part_name": "DELT_L",
+        "p": [
+          "-190330127018922193/1000000000000000000",
+          "113/250",
+          "1/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "regular_tie",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 4,
+      "part_id": 4,
+      "part_name": "DELT_L",
+      "label": "vertex_plus_2delta",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "-88669872981077807/500000000000000000",
+        "113/250",
+        "1/250"
+      ],
+      "elapsed_s": 0.0184,
+      "result": {
+        "part_id": 4,
+        "part_name": "DELT_L",
+        "p": [
+          "-88669872981077807/500000000000000000",
+          "113/250",
+          "1/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 5,
+      "part_id": 4,
+      "part_name": "DELT_L",
+      "label": "vertex_plus_3delta",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "-173009618943233421/1000000000000000000",
+        "113/250",
+        "1/250"
+      ],
+      "elapsed_s": 0.0185,
+      "result": {
+        "part_id": 4,
+        "part_name": "DELT_L",
+        "p": [
+          "-173009618943233421/1000000000000000000",
+          "113/250",
+          "1/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 6,
+      "part_id": 5,
+      "part_name": "DELT_R",
+      "label": "center_interior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "9/40",
+        "113/250",
+        "1/250"
+      ],
+      "elapsed_s": 0.0012,
+      "result": {
+        "part_id": 5,
+        "part_name": "DELT_R",
+        "p": [
+          "9/40",
+          "113/250",
+          "1/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 0,
+          "regular_root_count": 0,
+          "singular_feasible_count": 3
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 7,
+      "part_id": 5,
+      "part_name": "DELT_R",
+      "label": "vertex_plus_delta_tie",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "268330127018922193/1000000000000000000",
+        "113/250",
+        "1/250"
+      ],
+      "elapsed_s": 0.0176,
+      "result": {
+        "part_id": 5,
+        "part_name": "DELT_R",
+        "p": [
+          "268330127018922193/1000000000000000000",
+          "113/250",
+          "1/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "regular_tie",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 8,
+      "part_id": 5,
+      "part_name": "DELT_R",
+      "label": "vertex_minus_delta_tie",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "259669872981077807/1000000000000000000",
+        "113/250",
+        "1/250"
+      ],
+      "elapsed_s": 0.0195,
+      "result": {
+        "part_id": 5,
+        "part_name": "DELT_R",
+        "p": [
+          "259669872981077807/1000000000000000000",
+          "113/250",
+          "1/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "regular_tie",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 9,
+      "part_id": 5,
+      "part_name": "DELT_R",
+      "label": "vertex_plus_2delta",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "136330127018922193/500000000000000000",
+        "113/250",
+        "1/250"
+      ],
+      "elapsed_s": 0.0204,
+      "result": {
+        "part_id": 5,
+        "part_name": "DELT_R",
+        "p": [
+          "136330127018922193/500000000000000000",
+          "113/250",
+          "1/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 10,
+      "part_id": 5,
+      "part_name": "DELT_R",
+      "label": "vertex_plus_3delta",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "276990381056766579/1000000000000000000",
+        "113/250",
+        "1/250"
+      ],
+      "elapsed_s": 0.0196,
+      "result": {
+        "part_id": 5,
+        "part_name": "DELT_R",
+        "p": [
+          "276990381056766579/1000000000000000000",
+          "113/250",
+          "1/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 11,
+      "part_id": 10,
+      "part_name": "ELBOW_L",
+      "label": "center_interior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "-51/200",
+        "4/25",
+        "1/50"
+      ],
+      "elapsed_s": 0.0006,
+      "result": {
+        "part_id": 10,
+        "part_name": "ELBOW_L",
+        "p": [
+          "-51/200",
+          "4/25",
+          "1/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 0,
+          "regular_root_count": 0,
+          "singular_feasible_count": 2
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 12,
+      "part_id": 10,
+      "part_name": "ELBOW_L",
+      "label": "vertex_plus_delta_tie",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "-206669872981077807/1000000000000000000",
+        "4/25",
+        "1/50"
+      ],
+      "elapsed_s": 0.0185,
+      "result": {
+        "part_id": 10,
+        "part_name": "ELBOW_L",
+        "p": [
+          "-206669872981077807/1000000000000000000",
+          "4/25",
+          "1/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "regular_tie",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 13,
+      "part_id": 10,
+      "part_name": "ELBOW_L",
+      "label": "vertex_minus_delta_tie",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "-215330127018922193/1000000000000000000",
+        "4/25",
+        "1/50"
+      ],
+      "elapsed_s": 0.0207,
+      "result": {
+        "part_id": 10,
+        "part_name": "ELBOW_L",
+        "p": [
+          "-215330127018922193/1000000000000000000",
+          "4/25",
+          "1/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "regular_tie",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 14,
+      "part_id": 10,
+      "part_name": "ELBOW_L",
+      "label": "vertex_plus_2delta",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "-101169872981077807/500000000000000000",
+        "4/25",
+        "1/50"
+      ],
+      "elapsed_s": 0.0272,
+      "result": {
+        "part_id": 10,
+        "part_name": "ELBOW_L",
+        "p": [
+          "-101169872981077807/500000000000000000",
+          "4/25",
+          "1/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 15,
+      "part_id": 10,
+      "part_name": "ELBOW_L",
+      "label": "vertex_plus_3delta",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "-198009618943233421/1000000000000000000",
+        "4/25",
+        "1/50"
+      ],
+      "elapsed_s": 0.0181,
+      "result": {
+        "part_id": 10,
+        "part_name": "ELBOW_L",
+        "p": [
+          "-198009618943233421/1000000000000000000",
+          "4/25",
+          "1/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 16,
+      "part_id": 11,
+      "part_name": "ELBOW_R",
+      "label": "center_interior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "51/200",
+        "4/25",
+        "1/50"
+      ],
+      "elapsed_s": 0.0006,
+      "result": {
+        "part_id": 11,
+        "part_name": "ELBOW_R",
+        "p": [
+          "51/200",
+          "4/25",
+          "1/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 0,
+          "regular_root_count": 0,
+          "singular_feasible_count": 2
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 17,
+      "part_id": 11,
+      "part_name": "ELBOW_R",
+      "label": "vertex_plus_delta_tie",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "303330127018922193/1000000000000000000",
+        "4/25",
+        "1/50"
+      ],
+      "elapsed_s": 0.0179,
+      "result": {
+        "part_id": 11,
+        "part_name": "ELBOW_R",
+        "p": [
+          "303330127018922193/1000000000000000000",
+          "4/25",
+          "1/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "regular_tie",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 18,
+      "part_id": 11,
+      "part_name": "ELBOW_R",
+      "label": "vertex_minus_delta_tie",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "294669872981077807/1000000000000000000",
+        "4/25",
+        "1/50"
+      ],
+      "elapsed_s": 0.0221,
+      "result": {
+        "part_id": 11,
+        "part_name": "ELBOW_R",
+        "p": [
+          "294669872981077807/1000000000000000000",
+          "4/25",
+          "1/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "regular_tie",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 19,
+      "part_id": 11,
+      "part_name": "ELBOW_R",
+      "label": "vertex_plus_2delta",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "153830127018922193/500000000000000000",
+        "4/25",
+        "1/50"
+      ],
+      "elapsed_s": 0.0178,
+      "result": {
+        "part_id": 11,
+        "part_name": "ELBOW_R",
+        "p": [
+          "153830127018922193/500000000000000000",
+          "4/25",
+          "1/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 20,
+      "part_id": 11,
+      "part_name": "ELBOW_R",
+      "label": "vertex_plus_3delta",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "311990381056766579/1000000000000000000",
+        "4/25",
+        "1/50"
+      ],
+      "elapsed_s": 0.0172,
+      "result": {
+        "part_id": 11,
+        "part_name": "ELBOW_R",
+        "p": [
+          "311990381056766579/1000000000000000000",
+          "4/25",
+          "1/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 21,
+      "part_id": 14,
+      "part_name": "WRIST_L",
+      "label": "center_interior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "-51/200",
+        "-41/500",
+        "3/50"
+      ],
+      "elapsed_s": 0.0011,
+      "result": {
+        "part_id": 14,
+        "part_name": "WRIST_L",
+        "p": [
+          "-51/200",
+          "-41/500",
+          "3/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 0,
+          "regular_root_count": 0,
+          "singular_feasible_count": 3
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 22,
+      "part_id": 14,
+      "part_name": "WRIST_L",
+      "label": "vertex_plus_delta_tie",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "-216669872981077807/1000000000000000000",
+        "-41/500",
+        "3/50"
+      ],
+      "elapsed_s": 0.0173,
+      "result": {
+        "part_id": 14,
+        "part_name": "WRIST_L",
+        "p": [
+          "-216669872981077807/1000000000000000000",
+          "-41/500",
+          "3/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "regular_tie",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 23,
+      "part_id": 14,
+      "part_name": "WRIST_L",
+      "label": "vertex_minus_delta_tie",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "-225330127018922193/1000000000000000000",
+        "-41/500",
+        "3/50"
+      ],
+      "elapsed_s": 0.0194,
+      "result": {
+        "part_id": 14,
+        "part_name": "WRIST_L",
+        "p": [
+          "-225330127018922193/1000000000000000000",
+          "-41/500",
+          "3/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "regular_tie",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 24,
+      "part_id": 14,
+      "part_name": "WRIST_L",
+      "label": "vertex_plus_2delta",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "-106169872981077807/500000000000000000",
+        "-41/500",
+        "3/50"
+      ],
+      "elapsed_s": 0.0178,
+      "result": {
+        "part_id": 14,
+        "part_name": "WRIST_L",
+        "p": [
+          "-106169872981077807/500000000000000000",
+          "-41/500",
+          "3/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 25,
+      "part_id": 14,
+      "part_name": "WRIST_L",
+      "label": "vertex_plus_3delta",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "-208009618943233421/1000000000000000000",
+        "-41/500",
+        "3/50"
+      ],
+      "elapsed_s": 0.0182,
+      "result": {
+        "part_id": 14,
+        "part_name": "WRIST_L",
+        "p": [
+          "-208009618943233421/1000000000000000000",
+          "-41/500",
+          "3/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 26,
+      "part_id": 15,
+      "part_name": "WRIST_R",
+      "label": "center_interior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "51/200",
+        "-41/500",
+        "3/50"
+      ],
+      "elapsed_s": 0.0011,
+      "result": {
+        "part_id": 15,
+        "part_name": "WRIST_R",
+        "p": [
+          "51/200",
+          "-41/500",
+          "3/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 0,
+          "regular_root_count": 0,
+          "singular_feasible_count": 3
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 27,
+      "part_id": 15,
+      "part_name": "WRIST_R",
+      "label": "vertex_plus_delta_tie",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "293330127018922193/1000000000000000000",
+        "-41/500",
+        "3/50"
+      ],
+      "elapsed_s": 0.0179,
+      "result": {
+        "part_id": 15,
+        "part_name": "WRIST_R",
+        "p": [
+          "293330127018922193/1000000000000000000",
+          "-41/500",
+          "3/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "regular_tie",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 28,
+      "part_id": 15,
+      "part_name": "WRIST_R",
+      "label": "vertex_minus_delta_tie",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "284669872981077807/1000000000000000000",
+        "-41/500",
+        "3/50"
+      ],
+      "elapsed_s": 0.0241,
+      "result": {
+        "part_id": 15,
+        "part_name": "WRIST_R",
+        "p": [
+          "284669872981077807/1000000000000000000",
+          "-41/500",
+          "3/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "regular_tie",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 29,
+      "part_id": 15,
+      "part_name": "WRIST_R",
+      "label": "vertex_plus_2delta",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "148830127018922193/500000000000000000",
+        "-41/500",
+        "3/50"
+      ],
+      "elapsed_s": 0.0196,
+      "result": {
+        "part_id": 15,
+        "part_name": "WRIST_R",
+        "p": [
+          "148830127018922193/500000000000000000",
+          "-41/500",
+          "3/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 30,
+      "part_id": 15,
+      "part_name": "WRIST_R",
+      "label": "vertex_plus_3delta",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "301990381056766579/1000000000000000000",
+        "-41/500",
+        "3/50"
+      ],
+      "elapsed_s": 0.0183,
+      "result": {
+        "part_id": 15,
+        "part_name": "WRIST_R",
+        "p": [
+          "301990381056766579/1000000000000000000",
+          "-41/500",
+          "3/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 31,
+      "part_id": 18,
+      "part_name": "PELVIS",
+      "label": "center_interior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "0",
+        "-3/25",
+        "0"
+      ],
+      "elapsed_s": 0.0011,
+      "result": {
+        "part_id": 18,
+        "part_name": "PELVIS",
+        "p": [
+          "0",
+          "-3/25",
+          "0"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 0,
+          "regular_root_count": 0,
+          "singular_feasible_count": 3
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 32,
+      "part_id": 18,
+      "part_name": "PELVIS",
+      "label": "vertex_plus_delta_tie",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "162330127018922193/1000000000000000000",
+        "-3/25",
+        "0"
+      ],
+      "elapsed_s": 0.018,
+      "result": {
+        "part_id": 18,
+        "part_name": "PELVIS",
+        "p": [
+          "162330127018922193/1000000000000000000",
+          "-3/25",
+          "0"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "regular_tie",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 33,
+      "part_id": 18,
+      "part_name": "PELVIS",
+      "label": "vertex_minus_delta_tie",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "153669872981077807/1000000000000000000",
+        "-3/25",
+        "0"
+      ],
+      "elapsed_s": 0.0247,
+      "result": {
+        "part_id": 18,
+        "part_name": "PELVIS",
+        "p": [
+          "153669872981077807/1000000000000000000",
+          "-3/25",
+          "0"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "regular_tie",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 34,
+      "part_id": 18,
+      "part_name": "PELVIS",
+      "label": "vertex_plus_2delta",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "83330127018922193/500000000000000000",
+        "-3/25",
+        "0"
+      ],
+      "elapsed_s": 0.0183,
+      "result": {
+        "part_id": 18,
+        "part_name": "PELVIS",
+        "p": [
+          "83330127018922193/500000000000000000",
+          "-3/25",
+          "0"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 35,
+      "part_id": 18,
+      "part_name": "PELVIS",
+      "label": "vertex_plus_3delta",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "170990381056766579/1000000000000000000",
+        "-3/25",
+        "0"
+      ],
+      "elapsed_s": 0.0181,
+      "result": {
+        "part_id": 18,
+        "part_name": "PELVIS",
+        "p": [
+          "170990381056766579/1000000000000000000",
+          "-3/25",
+          "0"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_ellipsoid_K=Q_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "P_clean_deg": 2,
+          "regular_root_count": 2,
+          "singular_feasible_count": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 36,
+      "part_id": 2,
+      "part_name": "NECK",
+      "label": "axis_mid_interior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "0",
+        "27/40",
+        "-1/250"
+      ],
+      "elapsed_s": 0.0007,
+      "result": {
+        "part_id": 2,
+        "part_name": "NECK",
+        "p": [
+          "0",
+          "27/40",
+          "-1/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_frustum_K=Q(sqrt(rho2))_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "rho2_is_square": true,
+          "lateral_root_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 37,
+      "part_id": 2,
+      "part_name": "NECK",
+      "label": "far_exterior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "2",
+        "279/100",
+        "499/250"
+      ],
+      "elapsed_s": 0.0043,
+      "result": {
+        "part_id": 2,
+        "part_name": "NECK",
+        "p": [
+          "2",
+          "279/100",
+          "499/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_frustum_K=Q(sqrt(rho2))_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "rho2_is_square": false,
+          "lateral_root_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 38,
+      "part_id": 8,
+      "part_name": "ARM_UPPER_L",
+      "label": "axis_mid_interior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "-47/200",
+        "3/10",
+        "13/1000"
+      ],
+      "elapsed_s": 0.0024,
+      "result": {
+        "part_id": 8,
+        "part_name": "ARM_UPPER_L",
+        "p": [
+          "-47/200",
+          "3/10",
+          "13/1000"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_frustum_K=Q(sqrt(rho2))_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "rho2_is_square": true,
+          "lateral_root_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 39,
+      "part_id": 8,
+      "part_name": "ARM_UPPER_L",
+      "label": "far_exterior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "349/200",
+        "54/25",
+        "101/50"
+      ],
+      "elapsed_s": 0.0292,
+      "result": {
+        "part_id": 8,
+        "part_name": "ARM_UPPER_L",
+        "p": [
+          "349/200",
+          "54/25",
+          "101/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_frustum_K=Q(sqrt(rho2))_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "rho2_is_square": false,
+          "lateral_root_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 40,
+      "part_id": 9,
+      "part_name": "ARM_UPPER_R",
+      "label": "axis_mid_interior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "47/200",
+        "3/10",
+        "13/1000"
+      ],
+      "elapsed_s": 0.0025,
+      "result": {
+        "part_id": 9,
+        "part_name": "ARM_UPPER_R",
+        "p": [
+          "47/200",
+          "3/10",
+          "13/1000"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_frustum_K=Q(sqrt(rho2))_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "rho2_is_square": true,
+          "lateral_root_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 41,
+      "part_id": 9,
+      "part_name": "ARM_UPPER_R",
+      "label": "far_exterior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "451/200",
+        "54/25",
+        "101/50"
+      ],
+      "elapsed_s": 0.0287,
+      "result": {
+        "part_id": 9,
+        "part_name": "ARM_UPPER_R",
+        "p": [
+          "451/200",
+          "54/25",
+          "101/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_frustum_K=Q(sqrt(rho2))_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "rho2_is_square": false,
+          "lateral_root_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 42,
+      "part_id": 12,
+      "part_name": "FOREARM_L",
+      "label": "axis_mid_interior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "-51/200",
+        "39/1000",
+        "1/25"
+      ],
+      "elapsed_s": 0.0024,
+      "result": {
+        "part_id": 12,
+        "part_name": "FOREARM_L",
+        "p": [
+          "-51/200",
+          "39/1000",
+          "1/25"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_frustum_K=Q(sqrt(rho2))_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "rho2_is_square": true,
+          "lateral_root_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 43,
+      "part_id": 12,
+      "part_name": "FOREARM_L",
+      "label": "far_exterior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "349/200",
+        "959/500",
+        "103/50"
+      ],
+      "elapsed_s": 0.0284,
+      "result": {
+        "part_id": 12,
+        "part_name": "FOREARM_L",
+        "p": [
+          "349/200",
+          "959/500",
+          "103/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_frustum_K=Q(sqrt(rho2))_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "rho2_is_square": false,
+          "lateral_root_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 44,
+      "part_id": 13,
+      "part_name": "FOREARM_R",
+      "label": "axis_mid_interior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "51/200",
+        "39/1000",
+        "1/25"
+      ],
+      "elapsed_s": 0.0026,
+      "result": {
+        "part_id": 13,
+        "part_name": "FOREARM_R",
+        "p": [
+          "51/200",
+          "39/1000",
+          "1/25"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_frustum_K=Q(sqrt(rho2))_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "rho2_is_square": true,
+          "lateral_root_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 45,
+      "part_id": 13,
+      "part_name": "FOREARM_R",
+      "label": "far_exterior",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "451/200",
+        "959/500",
+        "103/50"
+      ],
+      "elapsed_s": 0.0252,
+      "result": {
+        "part_id": 13,
+        "part_name": "FOREARM_R",
+        "p": [
+          "451/200",
+          "959/500",
+          "103/50"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_frustum_K=Q(sqrt(rho2))_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "rho2_is_square": false,
+          "lateral_root_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 46,
+      "part_id": 2,
+      "part_name": "NECK",
+      "label": "neck_bottom_cap_tie_dec",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "0",
+        "555669872981077807/1000000000000000000",
+        "-1/250"
+      ],
+      "elapsed_s": 0.0007,
+      "result": {
+        "part_id": 2,
+        "part_name": "NECK",
+        "p": [
+          "0",
+          "555669872981077807/1000000000000000000",
+          "-1/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "exact_frustum_K=Q(sqrt(rho2))_sturm_tarski",
+        "detail": {
+          "proof_kind": "disk_tie",
+          "rho2_is_square": true,
+          "lateral_root_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 47,
+      "part_id": 2,
+      "part_name": "NECK",
+      "label": "neck_top_cap_tie_dec",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "0",
+        "794330127018922193/1000000000000000000",
+        "-1/250"
+      ],
+      "elapsed_s": 0.0007,
+      "result": {
+        "part_id": 2,
+        "part_name": "NECK",
+        "p": [
+          "0",
+          "794330127018922193/1000000000000000000",
+          "-1/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "exact_frustum_K=Q(sqrt(rho2))_sturm_tarski",
+        "detail": {
+          "proof_kind": "disk_tie",
+          "rho2_is_square": true,
+          "lateral_root_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 48,
+      "part_id": 2,
+      "part_name": "NECK",
+      "label": "neck_bottom_cap_plus2d",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "0",
+        "275669872981077807/500000000000000000",
+        "-1/250"
+      ],
+      "elapsed_s": 0.0006,
+      "result": {
+        "part_id": 2,
+        "part_name": "NECK",
+        "p": [
+          "0",
+          "275669872981077807/500000000000000000",
+          "-1/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_frustum_K=Q(sqrt(rho2))_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "rho2_is_square": true,
+          "lateral_root_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 49,
+      "part_id": 2,
+      "part_name": "NECK",
+      "label": "neck_bottom_cap_tie_b64",
+      "expectation_tag": "expect_tie_cmp0",
+      "p": [
+        "0",
+        "2002011706318874283/3602879701896396800",
+        "-1/250"
+      ],
+      "elapsed_s": 0.0007,
+      "result": {
+        "part_id": 2,
+        "part_name": "NECK",
+        "p": [
+          "0",
+          "2002011706318874283/3602879701896396800",
+          "-1/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "exact_frustum_K=Q(sqrt(rho2))_sturm_tarski",
+        "detail": {
+          "proof_kind": "all_candidates_strictly_gt",
+          "rho2_is_square": true,
+          "lateral_root_count": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 50,
+      "part_id": 3,
+      "part_name": "CLAV",
+      "label": "clav_top_shared",
+      "expectation_tag": "expect_near_false_or_overlap",
+      "p": [
+        "0",
+        "29/50",
+        "0"
+      ],
+      "elapsed_s": 0.0122,
+      "result": {
+        "part_id": 3,
+        "part_name": "CLAV",
+        "p": [
+          "0",
+          "29/50",
+          "0"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": -1,
+        "method": "clav_union_exterior_min_exact",
+        "detail": {
+          "in_L": false,
+          "in_R": false,
+          "cmp_L": -1,
+          "cmp_R": -1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 51,
+      "part_id": 3,
+      "part_name": "CLAV",
+      "label": "clav_side_right",
+      "expectation_tag": "observe",
+      "p": [
+        "13/50",
+        "1/2",
+        "1/500"
+      ],
+      "elapsed_s": 0.0112,
+      "result": {
+        "part_id": 3,
+        "part_name": "CLAV",
+        "p": [
+          "13/50",
+          "1/2",
+          "1/500"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "clav_union_exterior_min_exact",
+        "detail": {
+          "in_L": false,
+          "in_R": false,
+          "cmp_L": 1,
+          "cmp_R": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 52,
+      "part_id": 3,
+      "part_name": "CLAV",
+      "label": "clav_far",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "elapsed_s": 0.0115,
+      "result": {
+        "part_id": 3,
+        "part_name": "CLAV",
+        "p": [
+          "1/2",
+          "1/2",
+          "1/2"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "clav_union_exterior_min_exact",
+        "detail": {
+          "in_L": false,
+          "in_R": false,
+          "cmp_L": 1,
+          "cmp_R": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 53,
+      "part_id": 16,
+      "part_name": "HAND_L",
+      "label": "hand_l_palm_center",
+      "expectation_tag": "observe",
+      "p": [
+        "-63/250",
+        "-7/50",
+        "17/250"
+      ],
+      "elapsed_s": 0.0064,
+      "result": {
+        "part_id": 16,
+        "part_name": "HAND_L",
+        "p": [
+          "-63/250",
+          "-7/50",
+          "17/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "hand_union_all_gt_lower_bound",
+        "detail": {
+          "pieces_containing_p": 1,
+          "palm_terms": 16,
+          "piece_cmp": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 54,
+      "part_id": 17,
+      "part_name": "HAND_R",
+      "label": "hand_r_palm_center",
+      "expectation_tag": "observe",
+      "p": [
+        "63/250",
+        "-7/50",
+        "17/250"
+      ],
+      "elapsed_s": 0.007,
+      "result": {
+        "part_id": 17,
+        "part_name": "HAND_R",
+        "p": [
+          "63/250",
+          "-7/50",
+          "17/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "hand_union_all_gt_lower_bound",
+        "detail": {
+          "pieces_containing_p": 1,
+          "palm_terms": 16,
+          "piece_cmp": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 55,
+      "part_id": 16,
+      "part_name": "HAND_L",
+      "label": "hand_l_far",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "-1/2",
+        "-7/50",
+        "17/250"
+      ],
+      "elapsed_s": 0.2097,
+      "result": {
+        "part_id": 16,
+        "part_name": "HAND_L",
+        "p": [
+          "-1/2",
+          "-7/50",
+          "17/250"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "hand_union_exterior_min_exact",
+        "detail": {
+          "pieces_containing_p": 0,
+          "palm_terms": 16,
+          "piece_cmp": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 56,
+      "part_id": 17,
+      "part_name": "HAND_R",
+      "label": "palm_plus_delta",
+      "expectation_tag": "expect_near_true",
+      "p": [
+        "70904965925364894919093517433/250000000000000000000000000000",
+        "-7/50",
+        "37369767520186489449823341139/500000000000000000000000000000"
+      ],
+      "elapsed_s": 0.1351,
+      "result": {
+        "part_id": 17,
+        "part_name": "HAND_R",
+        "p": [
+          "70904965925364894919093517433/250000000000000000000000000000",
+          "-7/50",
+          "37369767520186489449823341139/500000000000000000000000000000"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": -1,
+        "method": "hand_union_exterior_min_exact",
+        "detail": {
+          "pieces_containing_p": 0,
+          "palm_terms": 16,
+          "piece_cmp": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 57,
+      "part_id": 17,
+      "part_name": "HAND_R",
+      "label": "palm_plus_2delta",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "35981857723830894919093517433/125000000000000000000000000000",
+        "-7/50",
+        "18910548221264489449823341139/250000000000000000000000000000"
+      ],
+      "elapsed_s": 0.2675,
+      "result": {
+        "part_id": 17,
+        "part_name": "HAND_R",
+        "p": [
+          "35981857723830894919093517433/125000000000000000000000000000",
+          "-7/50",
+          "18910548221264489449823341139/250000000000000000000000000000"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "hand_union_exterior_min_exact",
+        "detail": {
+          "pieces_containing_p": 0,
+          "palm_terms": 16,
+          "piece_cmp": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 58,
+      "part_id": 1,
+      "part_name": "HEAD",
+      "label": "head_pole_plus_delta",
+      "expectation_tag": "expect_near_true",
+      "p": [
+        "0",
+        "1044330127018922193/1000000000000000000",
+        "1/100"
+      ],
+      "elapsed_s": 0.0042,
+      "result": {
+        "part_id": 1,
+        "part_name": "HEAD",
+        "p": [
+          "0",
+          "1044330127018922193/1000000000000000000",
+          "1/100"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": 0,
+        "method": "certified_interval_bnb_head",
+        "detail": {
+          "witness": [
+            "1",
+            "-1",
+            "A"
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 59,
+      "part_id": 1,
+      "part_name": "HEAD",
+      "label": "head_pole_plus_2delta",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "0",
+        "524330127018922193/500000000000000000",
+        "1/100"
+      ],
+      "elapsed_s": 0.0051,
+      "result": {
+        "part_id": 1,
+        "part_name": "HEAD",
+        "p": [
+          "0",
+          "524330127018922193/500000000000000000",
+          "1/100"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "certified_interval_bnb_head",
+        "detail": {
+          "boxes": 0,
+          "pruned_all": true
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 60,
+      "part_id": 1,
+      "part_name": "HEAD",
+      "label": "head_center",
+      "expectation_tag": "expect_near_false",
+      "p": [
+        "0",
+        "9/10",
+        "1/100"
+      ],
+      "elapsed_s": 0.0146,
+      "result": {
+        "part_id": 1,
+        "part_name": "HEAD",
+        "p": [
+          "0",
+          "9/10",
+          "1/100"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "certified_interval_bnb_head",
+        "detail": {
+          "boxes": 9,
+          "pruned_all": true
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 61,
+      "part_id": 1,
+      "part_name": "HEAD",
+      "label": "head_spurious_point",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "0",
+        "111/100",
+        "1/100"
+      ],
+      "elapsed_s": 0.005,
+      "result": {
+        "part_id": 1,
+        "part_name": "HEAD",
+        "p": [
+          "0",
+          "111/100",
+          "1/100"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "certified_interval_bnb_head",
+        "detail": {
+          "boxes": 0,
+          "pruned_all": true
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 62,
+      "part_id": 1,
+      "part_name": "HEAD",
+      "label": "head_far",
+      "expectation_tag": "expect_far_cmp1",
+      "p": [
+        "1",
+        "1",
+        "1"
+      ],
+      "elapsed_s": 0.005,
+      "result": {
+        "part_id": 1,
+        "part_name": "HEAD",
+        "p": [
+          "1",
+          "1",
+          "1"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "certified_interval_bnb_head",
+        "detail": {
+          "boxes": 0,
+          "pruned_all": true
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 63,
+      "part_id": 7,
+      "part_name": "TORSO_INNER",
+      "label": "torso_inner_generic",
+      "expectation_tag": "observe",
+      "p": [
+        "1/10",
+        "0",
+        "1/20"
+      ],
+      "elapsed_s": 80.3083,
+      "result": {
+        "part_id": 7,
+        "part_name": "TORSO_INNER",
+        "p": [
+          "1/10",
+          "0",
+          "1/20"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "torso_side_exact_flat_exact_curved_bnb",
+        "detail": {
+          "candidate_cmps": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 64,
+      "part_id": 6,
+      "part_name": "TORSO_SHELL",
+      "label": "torso_shell_cavity_generic",
+      "expectation_tag": "observe",
+      "p": [
+        "1/10",
+        "0",
+        "1/20"
+      ],
+      "elapsed_s": 144.0149,
+      "result": {
+        "part_id": 6,
+        "part_name": "TORSO_SHELL",
+        "p": [
+          "1/10",
+          "0",
+          "1/20"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": true,
+        "cmp": -1,
+        "method": "torso_side_exact_flat_exact_curved_bnb",
+        "detail": {
+          "candidate_cmps": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "seq": 65,
+      "part_id": 6,
+      "part_name": "TORSO_SHELL",
+      "label": "torso_shell_outer_near_y0",
+      "expectation_tag": "observe",
+      "p": [
+        "49847233567490312199/343000000000000000000",
+        "0",
+        "1/100"
+      ],
+      "elapsed_s": 199.9347,
+      "result": {
+        "part_id": 6,
+        "part_name": "TORSO_SHELL",
+        "p": [
+          "49847233567490312199/343000000000000000000",
+          "0",
+          "1/100"
+        ],
+        "delta": "4330127018922193/1000000000000000000",
+        "delta_kind": "decimal_0.004330127018922193",
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "torso_side_exact_flat_exact_curved_bnb",
+        "detail": {
+          "candidate_cmps": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+=== COMMAND: C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe -X utf8 -u -B torso_inner_switch_and_smoothness_verify.py
+=== CWD: C://Users//SHAONVDEMENG//Desktop//Jarvis//deliver//v035//s151//Q12-P2.1-Third-Round-Proof-Defect-Elimination//TORSO-proof-closure//scripts
+=== START_UTC: 2026-12-25T08:05:47.095635+00:00
+
+WROTE C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\data\torso-inner-switch-and-smoothness.json
+s0 iv: 0.43293107714773177 0.43293107714773177 x0 iv: 0.13240949235823965 0.13240949235823965
+away node crosscheck: 1389 mismatches: 0 boundary zone: 4611 band mismatches: 0
+lateral lb: 0.04629509 > delta default: 0.004330127018922193 True

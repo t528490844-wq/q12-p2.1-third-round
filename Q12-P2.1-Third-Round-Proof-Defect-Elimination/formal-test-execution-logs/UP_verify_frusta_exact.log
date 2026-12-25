@@ -1,0 +1,14 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -B C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-p1-adjudication-integration-p2-1-research\scripts\verify_frusta_exact.py
+=== CWD: C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-p1-adjudication-integration-p2-1-research\scripts
+=== START_UTC: 2026-12-25T06:48:08.261719+00:00
+
+PASS CAP TIE 2 cap_bottom_exact_tie disk_tie
+PASS CAP TIE 2 cap_top_exact_tie disk_tie
+PART 2: checked=88, surd_cases=37, mismatches=0, ok=True
+PART 8: checked=89, surd_cases=82, mismatches=0, ok=True
+PART 9: checked=89, surd_cases=82, mismatches=0, ok=True
+PART 12: checked=89, surd_cases=40, mismatches=0, ok=True
+PART 13: checked=89, surd_cases=40, mismatches=0, ok=True
+NECK binary64 delta exact cap tie: -1 True disk_tie ok= True
+NECK binary64 delta exact cap tie: 1 True disk_tie ok= True
+FRUSTA ALL_OK = True

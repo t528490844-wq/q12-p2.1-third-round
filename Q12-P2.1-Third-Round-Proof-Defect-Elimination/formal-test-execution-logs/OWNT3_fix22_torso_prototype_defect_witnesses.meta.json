@@ -1,0 +1,30 @@
+{
+ "id": "OWNT3_fix22_torso_prototype_defect_witnesses",
+ "command": [
+  "python",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "-I",
+  "scripts/torso_prototype_defect_witnesses.py"
+ ],
+ "cwd": "C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/TORSO-proof-closure",
+ "timeout_s": 900,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T15:34:11.030070+00:00",
+ "end_utc": "2026-12-25T15:34:11.113032+00:00",
+ "duration_s": 0.083,
+ "exit_code": 1,
+ "timed_out": false,
+ "log_file": "OWNT3_fix22_torso_prototype_defect_witnesses.log",
+ "log_sha256": "9d7ccb9f1f9dc9438498bc1f7d6247242f1a9402acc1692b00c26e9a6b3c52b6",
+ "log_bytes": 629,
+ "files_created": [],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {},
+ "saved_artifacts": {}
+}

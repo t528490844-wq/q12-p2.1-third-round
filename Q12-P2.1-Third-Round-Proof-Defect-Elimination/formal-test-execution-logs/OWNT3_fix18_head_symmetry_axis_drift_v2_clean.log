@@ -1,0 +1,9 @@
+=== COMMAND: python -X utf8 -B -I scripts/head_symmetry_axis_drift_verify.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/HEAD-resultant-degree-proof
+=== START_UTC: 2026-12-25T08:21:19.415213+00:00
+
+WROTE C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\head-symmetry-axis-drift-verification.json
+deg_tau E_theta = 4 coeffs = ['-18972/359375', '2101809411/24414062500', '0', '2032565589/24414062500', '18972/359375']
+tangent dot cross-check identical = True
+L64 b²-a² = 34621911/97656250000 L66 f(1)-f(u*) = 22137571369/144433593750000
+ALL_OK = True

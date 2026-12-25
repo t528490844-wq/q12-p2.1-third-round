@@ -1,0 +1,42 @@
+{
+ "id": "UP_verify_ellipsoid_exact",
+ "command": [
+  "C:\\Users\\SHAONVDEMENG\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "-X",
+  "utf8",
+  "-B",
+  "C:\\Users\\SHAONVDEMENG\\AppData\\Local\\Temp\\q12t3sbx\\fakeJ\\deliver\\v035\\s151\\q12-p1-adjudication-integration-p2-1-research\\scripts\\verify_ellipsoid_exact.py"
+ ],
+ "cwd": "C:\\Users\\SHAONVDEMENG\\AppData\\Local\\Temp\\q12t3sbx\\fakeJ\\deliver\\v035\\s151\\q12-p1-adjudication-integration-p2-1-research\\scripts",
+ "timeout_s": 180,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T06:48:07.948544+00:00",
+ "end_utc": "2026-12-25T06:48:08.155826+00:00",
+ "duration_s": 0.2073,
+ "exit_code": 1,
+ "timed_out": false,
+ "log_file": "UP_verify_ellipsoid_exact.log",
+ "log_sha256": "d815e4851c1e18283d040989eb826bbb2380ecdb0b50a9fb5713f3649801a067",
+ "log_bytes": 1036,
+ "files_created": [],
+ "files_modified": [],
+ "files_deleted": [],
+ "preexisting_json_unchanged": [
+  "research-data/consolidated-verification.json",
+  "research-data/ellipsoid-b64-principal-ties.json",
+  "research-data/ellipsoid-random-stress.json",
+  "research-data/ellipsoid-verification.json",
+  "research-data/frusta-verification.json",
+  "research-data/hand-capsule-nonconvexity-certificate.json",
+  "research-data/head-spurious-point-certificate.json",
+  "research-data/math-hypot-rounding-probe.json",
+  "research-data/node-facts-verification.json",
+  "research-data/sturm-tarski-and-budget-verification.json",
+  "research-data/synthetic-sphere-tie-family.json",
+  "research-data/torso-segments-exact.json"
+ ],
+ "created_file_sha256": {},
+ "modified_file_sha256": {},
+ "saved_artifacts": {}
+}

@@ -1,0 +1,50 @@
+# -*- coding: utf-8 -*-
+"""head_chartB_check.py — 图卡 B（u = tan((theta-pi)/2)，cos=(u^2-1)/(1+u^2), sin=-2u/(1+u^2)）次数界核对与 JSON 清理。"""
+import sys, os, json
+from fractions import Fraction as Fr
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import head_exact_Q as h
+
+out = {}
+for piece in ["I", "II"]:
+    if piece == "I":
+        t = [Fr(4,5), Fr(4,5)]
+        t2 = [t[0]*t[0], 2*t[0]*t[1], t[1]*t[1]]
+        t3 = [t2[0]*t[0], t2[1]*t[0]+t2[0]*t[1], t2[2]*t[0]+t2[1]*t[1], t2[2]*t[1]]
+        S = [3*(t2[i] if i<3 else 0) - 2*t3[i] for i in range(4)]
+        jc = [Fr(4,5)+S[i]/5 for i in range(4)]
+    else:
+        jc = [Fr(1)]
+    jaw = {(i,0,0): c for i, c in enumerate(jc) if c}
+    A_u, B_u = h.p3_scale(jaw, Fr(49,400)), h.p3_scale(jaw, Fr(31,250))
+    r, w, v = h.p3_v(2), h.p3_v(1), h.p3_v(0)
+    den = h.p3_add(h.p3_c(1), h.p3_pow(r, 2))
+    u2 = h.p3_pow(r, 2)
+    X = h.p3_sub(h.p3_mul(h.p3_mul(w, A_u), h.p3_sub(u2, h.p3_c(1))), h.p3_scale(den, Fr(3,17)))
+    # sin = -2r/(1+r^2): Z = w*B_u*(-2r) - dz*(1+r^2)
+    Z = h.p3_sub(h.p3_mul(h.p3_mul(w, B_u), h.p3_scale(r, -2)), h.p3_scale(den, Fr(-5,19)))
+    G = h.p3_add(h.p3_pow(X, 2), h.p3_pow(Z, 2))
+    A_eq = h.p3_sub(h.p3_mul(h.p3_diff(G, 2), den), h.p3_scale(h.p3_mul(r, G), 4))
+    Y = h.p3_sub(h.p3_scale(v, Fr(7,50)), h.p3_c(Fr(2,23)))
+    B_raw = h.p3_add(h.p3_mul(w, h.p3_diff(G, 0)), h.p3_neg(h.p3_mul(v, h.p3_diff(G, 1))), h.p3_mul(h.p3_mul(h.p3_scale(Y, Fr(7,25)), w), h.p3_pow(den, 2)))
+    B_eq = h.p3_reduce_w2(B_raw)
+    dvA, dwA, drA = max((k[0] for k in A_eq), default=-1), max((k[1] for k in A_eq), default=-1), max((k[2] for k in A_eq), default=-1)
+    dvB, dwB, drB = max((k[0] for k in B_eq), default=-1), max((k[1] for k in B_eq), default=-1), max((k[2] for k in B_eq), default=-1)
+    vR1 = drB*dvA + drA*dvB
+    wR1 = drB*dwA + drA*dwB
+    vR = 2*vR1 + wR1*2
+    out[piece] = {"deg_A": [dvA, dwA, drA], "deg_B": [dvB, dwB, drB], "vR1_bound": vR1, "wR1_bound": wR1, "vR_sylvester_bound": vR}
+    print("chart B", piece, out[piece])
+
+with open(os.path.join(os.path.dirname(__file__), "..", "head-chartB-degree-bounds.json"), "w", encoding="utf-8", newline="\n") as f:
+    json.dump(out, f, ensure_ascii=False, indent=1)
+
+# 清理 R 系数 JSON 中冗长的 stringified isolate 列表
+for piece in ["I", "II"]:
+    p = os.path.join(os.path.dirname(__file__), "..", f"head_R_piece_{piece}_exact_summary.json")
+    d = json.load(open(p, encoding="utf-8"))
+    d.pop("isolated_real_roots_of_R_sf", None)
+    d["exact_factor_summary_note"] = "mult_at 给出 R 在该点的重数；squarefree_part(R) 将每个不同根保留一次（含端点根 v=±1）"
+    with open(p, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+print("cleaned R json files")

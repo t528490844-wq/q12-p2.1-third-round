@@ -1,0 +1,295 @@
+{
+  "schema": "q12-t3-144-status-dictionary/v1",
+  "purpose": "统一 144 项状态词典、字段字典、计数规则与历史修订链；禁止静默覆盖历史结论。",
+  "fields": {
+    "math_proof": {
+      "strict_definition": "R-DEC 精确几何模型下单部件或 SC 对应数学命题是否有完整证明；仅数学层标签，绝不蕴含生产软件证书。",
+      "allowed_values_in_r2": [
+        "PROVEN"
+      ],
+      "t3_rule": "必须标明数学适用范围；发现证明缺陷时降级并保留原标签历史（如 R2 math_proof=PROVEN 144 保留于 r2_status_verbatim，T3 另列重审结论）。"
+    },
+    "research_prototype": {
+      "strict_definition": "研究原型脚本是否存在并已能对该 SC 类跑出结构化结果；是存在性/可运行性标签，不是全域正确性验证标签。",
+      "r2_assignment_rule": "build_certificates_144.py L123 对全部 144 格无条件赋 'RESEARCH_PROTOTYPE_VERIFIED'（其中 entries 来源 certificates-144-round1-source.json，R2 聚合 144/144）。",
+      "why_144_is_not_full_verification": "可运行性由脚本是否存在与能否产出结果决定；原型可对部分分支 fail-closed（如 UNRESOLVED_PALM_TIE / UNRESOLVED_SYMMETRY_BRANCH / UNRESOLVED_NEAR_TIE）而依然产出结构化结果，仍被计为 prototype verified。"
+    },
+    "research_prototype_verified": {
+      "strict_definition": "summary 计数 = 满足 status.research_prototype == 'RESEARCH_PROTOTYPE_VERIFIED' 的 entry 数（R2 build_certificates_144.py L152 重算公式）；R2 值=144。",
+      "counting_rule": "sum(1 for e in entries if e.status.research_prototype == 'RESEARCH_PROTOTYPE_VERIFIED')"
+    },
+    "research_validation": {
+      "strict_definition": "研究验证义务是否完成（R2 字段取值 RESEARCH_VALIDATION_VERIFIED / RESEARCH_VALIDATION_PARTIAL）。",
+      "r2_assignment_rule_exact": "build_certificates_144.py L49-62 硬编码字典 RESEARCH_VAL 仅按 sc_class 查表，与 part_id 和当次测试逐格断言结果无关：SC-01,SC-02,SC-03,SC-05,SC-11 五类为 VERIFIED（5×12=60），其余 SC-04,SC-06,SC-07,SC-08,SC-09,SC-10,SC-12 七类为 PARTIAL（7×12=84）。"
+    },
+    "research_validation_verified": {
+      "strict_definition": "entries 中 research_validation=='RESEARCH_VALIDATION_VERIFIED' 的单元格数；R2=60。只表示 5 个 SC 类被统一标为研究验证完整，不能解释为 144 格全部完成研究验证。",
+      "counting_rule": "sum(e.status.research_validation == 'RESEARCH_VALIDATION_VERIFIED' for e in entries)"
+    },
+    "research_validation_partial": {
+      "strict_definition": "entries 中 research_validation=='RESEARCH_VALIDATION_PARTIAL' 的单元格数；R2=84（=144-60，两类互斥且穷尽）。",
+      "counting_rule": "sum(e.status.research_validation == 'RESEARCH_VALIDATION_PARTIAL' for e in entries)"
+    },
+    "upstream_lineage_research_evidence_present_60_84": {
+      "strict_definition": "UP R1 certificates-144.json 原字段为 summary.research_evidence_present=60 与 research_evidence_partial=84（对应 entry.proof_conclusion_research 字符串前缀 '研究证据已具备' vs '研究证据部分'），本质是证据完备度描述。R2 在 build_certificates_144.py 继承同一 5/7 SC 划分并改称 research_validation VERIFIED/PARTIAL——从“证据已具备/部分”变为“验证通过/部分”，名称变强但底层仍是同一张按 SC 类硬编码的 5/7 表。"
+    },
+    "production_implementation_pending": {
+      "strict_definition": "生产代码中该证书对应精确 SDF 功能尚未实现；R2=144。",
+      "counting_rule": "sum(status.production_implementation == 'PRODUCTION_IMPLEMENTATION_PENDING')"
+    },
+    "production_certificate_pending": {
+      "strict_definition": "生产软件证书未签发数；R2=144（complete=0）。",
+      "counting_rule": "sum(production_certificate_complete is False)"
+    },
+    "formal_test_not_run": {
+      "strict_definition": "针对生产精确实现的正式测试未执行数；R2=144。Phase 1 冻结 runner 656/656 PASS 测的是旧 near_boundary 非精确语义，不是本 144 项正式测试。",
+      "counting_rule": "sum(formal_test_run is False)"
+    },
+    "DOC-07_status_tokens": {
+      "formal_software_certificate": "NOT-PROVEN（DOC-07 L19、L235、L265 明确全部 144 单元格一律 NOT-PROVEN，禁止‘部分通过’或‘条件性通过生产’）",
+      "production_implementation": "NOT-IMPLEMENTED",
+      "formal_test": "NOT-RUN"
+    },
+    "T3_five_level_separation": {
+      "L1_research_evidence_exists": "存在真实脚本、日志和结果文件（含 SHA）支撑该格研究命题。",
+      "L2_research_validation_passed_research_scope": "在研究模型（R-DEC、Python 精确算术原型）指定研究范围内验证通过；必须附 scope_and_caveats，不等于全域生产验证。",
+      "L3_software_certificate_preparation_complete": "数学命题、算法、接口语义、验证方案、反例、证据依赖、未完成原因与授权需求 13 项准备材料全部闭环成文。",
+      "L4_production_software_certificate_complete": "生产代码已实现且签发正式软件证书（当前 0/144，全部 false）。",
+      "L5_formal_test_passed": "生产实现正式测试实际运行并通过（当前 0/144，全部 false，状态 NOT-RUN）。"
+    },
+    "gate_literal_separation": "G-P2F-PROOF 14 项门禁表专用字面量为带空格的 PASS / NOT PASS / NOT RUN / NOT PROVEN / BLOCKED；证书单元格使用 DOC-07 连字符字面量 NOT-PROVEN / NOT-IMPLEMENTED / NOT-RUN，两个命名空间不得混用。"
+  },
+  "sc_class_r2_research_validation_map": {
+    "SC-01": [
+      [
+        "RESEARCH_VALIDATION_VERIFIED",
+        12
+      ]
+    ],
+    "SC-02": [
+      [
+        "RESEARCH_VALIDATION_VERIFIED",
+        12
+      ]
+    ],
+    "SC-03": [
+      [
+        "RESEARCH_VALIDATION_VERIFIED",
+        12
+      ]
+    ],
+    "SC-04": [
+      [
+        "RESEARCH_VALIDATION_PARTIAL",
+        12
+      ]
+    ],
+    "SC-05": [
+      [
+        "RESEARCH_VALIDATION_VERIFIED",
+        12
+      ]
+    ],
+    "SC-06": [
+      [
+        "RESEARCH_VALIDATION_PARTIAL",
+        12
+      ]
+    ],
+    "SC-07": [
+      [
+        "RESEARCH_VALIDATION_PARTIAL",
+        12
+      ]
+    ],
+    "SC-08": [
+      [
+        "RESEARCH_VALIDATION_PARTIAL",
+        12
+      ]
+    ],
+    "SC-09": [
+      [
+        "RESEARCH_VALIDATION_PARTIAL",
+        12
+      ]
+    ],
+    "SC-10": [
+      [
+        "RESEARCH_VALIDATION_PARTIAL",
+        12
+      ]
+    ],
+    "SC-11": [
+      [
+        "RESEARCH_VALIDATION_VERIFIED",
+        12
+      ]
+    ],
+    "SC-12": [
+      [
+        "RESEARCH_VALIDATION_PARTIAL",
+        12
+      ]
+    ]
+  },
+  "recomputed_from_r2_entries": {
+    "total": 144,
+    "research_prototype_verified": 144,
+    "research_validation_verified": 60,
+    "research_validation_partial": 84,
+    "math_proof_proven": 144,
+    "production_implementation_pending": 144,
+    "formal_test_not_run": 144,
+    "r2_summary_verbatim": {
+      "total": 144,
+      "parts": [
+        2,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18
+      ],
+      "part_count": 12,
+      "sc_classes": [
+        "SC-01",
+        "SC-02",
+        "SC-03",
+        "SC-04",
+        "SC-05",
+        "SC-06",
+        "SC-07",
+        "SC-08",
+        "SC-09",
+        "SC-10",
+        "SC-11",
+        "SC-12"
+      ],
+      "sc_class_count": 12,
+      "math_proof_proven": 144,
+      "research_prototype_verified": 144,
+      "research_validation_verified": 60,
+      "research_validation_partial": 84,
+      "production_implementation_pending": 144,
+      "production_certificate_pending": 144,
+      "formal_test_not_run": 144,
+      "production_certificates_complete": 0,
+      "entries_with_missing_evidence": 0
+    }
+  },
+  "r2_json_vs_md_vs_gate_consistency": {
+    "json_summary": {
+      "total": 144,
+      "parts": [
+        2,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18
+      ],
+      "part_count": 12,
+      "sc_classes": [
+        "SC-01",
+        "SC-02",
+        "SC-03",
+        "SC-04",
+        "SC-05",
+        "SC-06",
+        "SC-07",
+        "SC-08",
+        "SC-09",
+        "SC-10",
+        "SC-11",
+        "SC-12"
+      ],
+      "sc_class_count": 12,
+      "math_proof_proven": 144,
+      "research_prototype_verified": 144,
+      "research_validation_verified": 60,
+      "research_validation_partial": 84,
+      "production_implementation_pending": 144,
+      "production_certificate_pending": 144,
+      "formal_test_not_run": 144,
+      "production_certificates_complete": 0,
+      "entries_with_missing_evidence": 0
+    },
+    "gate_md_L11_and_L39": [
+      "Q12-P2.1-最终门禁审查报告.md L11: math_proof=PROVEN 144/144；research_prototype=RESEARCH_PROTOTYPE_VERIFIED 144/144；research_validation 60 VERIFIED / 84 PARTIAL",
+      "L39 同值复述，另在 L22 HG-01 标 PROVEN、L30 HG-09 标 PARTIAL"
+    ],
+    "consistency_findings": [
+      "数值层面 144/60/84 在 R2 JSON summary、Markdown L11/L39、门禁总表 JSON 之间自洽，且可由 144 条 entries 按同一硬编码 SC 规则重算。",
+      "实质不一致 1：R2 门禁报告 L11 写‘独立检查器 all_ok=true’；但本轮在 fakeJ 沙箱对同一 R2 脚本 check_certificates_144.py 真实重跑（run id R2_check_certificates_144，退出码 1），输出 fresh certificates-144-check.json all_ok=False、fail_count=288（样例 50 条全部为 kfield-oracle-verification.json 与 torso-symmetry-verification.json 的 sha_mismatch，288=2×144）。原因：证书构建后 fresh 研究测试重跑覆盖了 results 下两个 JSON（含时间戳/运行字段），而 certificates-144.json 内嵌的是旧 SHA。历史 R2 包内归档 check 文件仍 all_ok=true（166 B，SHA 771797b6…），R2 自身 SHA256SUMS 122 项 0 失配，说明不是 R2 静态包损坏，而是‘重跑测试→证据文件 SHA 变化→证书内嵌 SHA 失效’的版本绑定缺陷。",
+      "实质不一致 2：build_certificates_144.py 把 UP 的 research_evidence_present/partial（证据存在度）映射为 research_validation VERIFIED/PARTIAL（验证通过度），并在 summary/门禁文本中并列 144 prototype VERIFIED 与 60 validation VERIFIED，容易诱导读者把 144 原型可运行读成 144 验证通过（任务 §2.4 要求禁止）。",
+      "实质不一致 3：R2 entries 的 input_domain 与部分文本仍写 δ∈{δ_dec,δ_f64}、partExactSdf 返回 {distance_sign,cmp,proof_kind}，与统一比较器规格（任意有限 δ>0 的精确 dyadic 值、DOC-11 v1 证书 Schema）冲突。"
+    ],
+    "revision_policy": "不修改 R1/R2 任何文件；上述历史值原样保存在 r2_status_verbatim 与 r2_summary_verbatim；T3 结论写入本包新文件并以 automated-consistency-audit 机器校验。"
+  },
+  "t3_144_summary": {
+    "schema": "q12-t3-144-certificate-obligations-preparation/v1",
+    "total_entries": 144,
+    "parts": [
+      2,
+      4,
+      5,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      18
+    ],
+    "sc_classes": [
+      "SC-01",
+      "SC-02",
+      "SC-03",
+      "SC-04",
+      "SC-05",
+      "SC-06",
+      "SC-07",
+      "SC-08",
+      "SC-09",
+      "SC-10",
+      "SC-11",
+      "SC-12"
+    ],
+    "five_level_counts": {
+      "L1_research_evidence_exists_true": 144,
+      "L2_research_validation_passed_research_scope_true": 60,
+      "L3_software_certificate_preparation_complete_true": 144,
+      "L4_production_software_certificate_complete_true": 0,
+      "L5_formal_test_passed_true": 0
+    },
+    "formal_software_certificate_status_counts": {
+      "NOT-PROVEN": 144
+    },
+    "formal_test_status_counts": {
+      "NOT-RUN": 144
+    },
+    "production_authorization_marker_counts": {
+      "待生产实施授权": 144
+    }
+  },
+  "builder_evidence_sha256": {
+    "../../../../144-software-certificate-obligations/144-obligations-preparation.json": "432417fa862050633e47b354ab6f9313fd113d7c156eea68b237a898717138c7",
+    "../../../../144-software-certificate-obligations/complex-6-extra-72-obligations.json": "be7c6361e038b9eb06db85b9e9695e5fc75047ffd25ef97e5e7bc53aea38940b",
+    "R2_build_certificates_144.py_sha256": "2060c6f1fe226ac3fd0039026fac82b735a3b07db9c7c3071aaf5f0d417581f0"
+  }
+}

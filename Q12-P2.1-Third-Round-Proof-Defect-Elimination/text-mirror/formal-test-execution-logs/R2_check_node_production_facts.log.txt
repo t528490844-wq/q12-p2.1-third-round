@@ -1,0 +1,20 @@
+=== COMMAND: node C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\10-RESEARCH-VALIDATION\check_node_production_facts.mjs
+=== CWD: C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\10-RESEARCH-VALIDATION
+=== START_UTC: 2026-12-25T06:54:14.538805+00:00
+
+{
+  "outPath": "C:\\Users\\SHAONVDEMENG\\AppData\\Local\\Temp\\q12t3sbx\\fakeJ\\deliver\\v035\\s151\\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\\10-RESEARCH-VALIDATION\\results\\node-production-facts.json",
+  "checks": {
+    "hashes_ok": true,
+    "exports_32_34": true,
+    "default_versions_5": true,
+    "tv_near_both_false": true,
+    "baseline_zip_sha": true
+  },
+  "export_counts": {
+    "ruleVersion": 32,
+    "regions": 34
+  },
+  "sdf1": -0.004330127018922214,
+  "sdf2": 0.004330128018922297
+}

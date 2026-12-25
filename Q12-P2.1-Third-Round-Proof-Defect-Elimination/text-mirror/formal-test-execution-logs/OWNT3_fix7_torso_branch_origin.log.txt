@@ -1,0 +1,9 @@
+=== COMMAND: C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe -X utf8 -u -B torso_pseudo_root_branch_origin_verify.py
+=== CWD: C://Users//SHAONVDEMENG//Desktop//Jarvis//deliver//v035//s151//Q12-P2.1-Third-Round-Proof-Defect-Elimination//TORSO-proof-closure//scripts
+=== START_UTC: 2026-12-25T07:57:31.795525+00:00
+
+Traceback (most recent call last):
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\scripts\torso_pseudo_root_branch_origin_verify.py", line 133, in <module>
+    assert em.is_zero(rem)
+           ~~~~~~~~~~^^^^^
+AssertionError

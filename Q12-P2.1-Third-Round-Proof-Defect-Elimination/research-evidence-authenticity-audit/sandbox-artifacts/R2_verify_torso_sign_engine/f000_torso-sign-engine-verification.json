@@ -1,0 +1,197 @@
+{
+  "kind": "torso_sign_engine_verification",
+  "seed": 20261225,
+  "timestamp_utc": "2026-12-25T06:53:50Z",
+  "checks": {
+    "sturm_root_count_crosscheck": {
+      "cases": 177,
+      "mismatches": 0,
+      "ok": true
+    },
+    "sign_at_root_crosscheck": {
+      "cases": 82,
+      "mismatches": 0,
+      "ok": true
+    },
+    "exact_tie_unit_cases": {
+      "cases": [
+        {
+          "name": "S_equals_P",
+          "sign": 0,
+          "expected": 0,
+          "ok": true
+        },
+        {
+          "name": "S_P_times_linear",
+          "sign": 0,
+          "expected": 0,
+          "ok": true
+        },
+        {
+          "name": "S_P_times_quadratic",
+          "sign": 0,
+          "expected": 0,
+          "ok": true
+        },
+        {
+          "name": "S_positive_at_root",
+          "sign": 1,
+          "expected": 1,
+          "ok": true
+        },
+        {
+          "name": "S_endpoint_root_t_minus_1",
+          "sign": 1,
+          "expected": 1,
+          "ok": true
+        },
+        {
+          "name": "S_negative_at_root",
+          "sign": -1,
+          "expected": -1,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "interval_sign_boundary": {
+      "cases": 6,
+      "ok": true
+    },
+    "seg4_near_tie_cases": {
+      "cases": [
+        {
+          "z": "1/100",
+          "status": "OK",
+          "cmp": 1,
+          "proof": "certified_interval_plus_primitive_int_sturm_exact",
+          "candidate_count": 2,
+          "elapsed_s": 7.533
+        },
+        {
+          "z": "1/1000000",
+          "status": "OK",
+          "cmp": -1,
+          "proof": "certified_interval_plus_primitive_int_sturm_exact",
+          "candidate_count": 2,
+          "elapsed_s": 7.459
+        },
+        {
+          "z": "1/1000000000000",
+          "status": "OK",
+          "cmp": -1,
+          "proof": "certified_interval_plus_primitive_int_sturm_exact",
+          "candidate_count": 2,
+          "elapsed_s": 7.503
+        }
+      ],
+      "ok": true
+    },
+    "axis_lateral_lower_bound": {
+      "cases": [
+        {
+          "seg": 1,
+          "status": "OK",
+          "cmp": 1,
+          "proof": "axis_lateral_lower_bound_gt_delta",
+          "D_times_Rmin": "1519/12500",
+          "lb_gt_delta": true
+        },
+        {
+          "seg": 2,
+          "status": "OK",
+          "cmp": 1,
+          "proof": "axis_lateral_lower_bound_gt_delta",
+          "D_times_Rmin": "527/5000",
+          "lb_gt_delta": true
+        },
+        {
+          "seg": 3,
+          "status": "OK",
+          "cmp": 1,
+          "proof": "axis_lateral_lower_bound_gt_delta",
+          "D_times_Rmin": "217/2500",
+          "lb_gt_delta": true
+        },
+        {
+          "seg": 4,
+          "status": "OK",
+          "cmp": 1,
+          "proof": "axis_lateral_lower_bound_gt_delta",
+          "D_times_Rmin": "217/2500",
+          "lb_gt_delta": true
+        },
+        {
+          "seg": 5,
+          "status": "OK",
+          "cmp": 1,
+          "proof": "axis_lateral_lower_bound_gt_delta",
+          "D_times_Rmin": "527/10000",
+          "lb_gt_delta": true
+        }
+      ],
+      "ok": true
+    },
+    "axis_points_end_to_end": {
+      "cases": [
+        {
+          "name": "shell_axis_mid_far",
+          "part_id": 6,
+          "status": "OK",
+          "near": false,
+          "cmp": 1,
+          "expected_near": false,
+          "expected_cmp": 1,
+          "ok": true,
+          "elapsed_s": 0.096
+        },
+        {
+          "name": "inner_axis_top_tie",
+          "part_id": 7,
+          "status": "OK",
+          "near": true,
+          "cmp": 0,
+          "expected_near": true,
+          "expected_cmp": 0,
+          "ok": true,
+          "elapsed_s": 0.047
+        },
+        {
+          "name": "inner_axis_mid_far",
+          "part_id": 7,
+          "status": "OK",
+          "near": false,
+          "cmp": 1,
+          "expected_near": false,
+          "expected_cmp": 1,
+          "ok": true,
+          "elapsed_s": 0.048
+        },
+        {
+          "name": "inner_axis_bottom_tie",
+          "part_id": 7,
+          "status": "OK",
+          "near": true,
+          "cmp": 0,
+          "expected_near": true,
+          "expected_cmp": 0,
+          "ok": true,
+          "elapsed_s": 0.049
+        }
+      ],
+      "ok": true
+    }
+  },
+  "all_ok": true,
+  "total_elapsed_s": 22.854,
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "files": {
+    "verify_torso_sign_engine.py": "0c4a2f7c3e0116742bae4f8003626dbe654254a725bff3770065701dd23ba934",
+    "vendor/torso_exact.py": "be47a0378910af49cb1675a0d3674bb296883cc062a05c0ded15b3b9441a9974",
+    "vendor/exact_math.py": "fd4362d42adfe750e4dcb2aa427cd3ece7b432bb1c149f26c9e6811a7943c10d",
+    "q12_exact_prototype.py": "a293935b6b914068b46531445f04203809a1d26e7e63573d58bee47111e308ba"
+  }
+}

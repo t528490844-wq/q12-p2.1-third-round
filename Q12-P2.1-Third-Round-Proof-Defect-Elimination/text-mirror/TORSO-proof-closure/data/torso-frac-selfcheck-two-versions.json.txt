@@ -1,0 +1,12 @@
+{
+ "oldver_e35eb06f": {
+  "returncode": 0,
+  "stdout": "{\"selfcheck_max_rel_err\": [0.9564865926024275, 0.9564865926024275, 0.9564865926024275]}",
+  "stderr_tail": ""
+ },
+ "current_39e389d6": {
+  "returncode": 1,
+  "stdout": "",
+  "stderr_tail": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\n    e = m.frac_closeform_selfcheck(seg, te.Fraction(3,10), te.Fraction(2,5), te.Fraction(1,10), samples=6)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'p' has no attribute 'frac_closeform_selfcheck'\n"
+ }
+}

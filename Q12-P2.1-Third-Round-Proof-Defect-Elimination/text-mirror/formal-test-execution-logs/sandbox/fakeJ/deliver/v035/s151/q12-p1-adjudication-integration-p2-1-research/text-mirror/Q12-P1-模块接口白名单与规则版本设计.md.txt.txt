@@ -1,0 +1,344 @@
+# Q12-P1-模块接口白名单与规则版本设计
+
+- **文档编号**：DOC-11（包 `Q12-P1-ADJUDICATION-INTEGRATION-P2-1-RESEARCH` 固定交付第 11 份）
+- **文档状态**：全部为 **`【拟议设计】`**（除明确标注为“当前源码事实”的行号/导出计数外）；本轮生产模块 `q12/*.js` **0 字节修改**
+- **对应裁定与锁定项**：`OD-01 p_f32 (C-1-A)`、`OD-02 (C-2-A)`、`OD-03 (C-3-A)`、`OD-05 (C-5-A)`、`OD-07 (C-7-A)`、`OD-08 (P2-1)`、`OD-09`、`OD-10 (RV-1)`、`D-18 = M-VER-2`、`OD-P2F-05 = A0`
+- **四模块铁律**：生产模块严格限定既有 4 个文件（`q12/ruleVersion.js`、`q12/regions.js`、`q12/denseGrid.js`、`q12/hash.js`），**不新增生产模块文件**（DOC-04 `modules_and_files_whitelist.new_production_modules_allowed = false`）
+
+---
+
+## 1. 当前模块基线与导出计数事实（本轮只读实测）
+
+| 模块文件 | 字节数（当前） | 当前 SHA-256 | 当前导出数 | 允许修改阶段（DOC-04 白名单） |
+| :--- | ---: | :--- | ---: | :--- |
+| `q12/ruleVersion.js` | 10,560 | `8e32cc76d3146259cbb9158588113364f8c01d19439e7ff2528fb879ea6e73e4` | **32** | G2 / G3（且 `G-P2F-PROOF` 通过后） |
+| `q12/regions.js` | 23,460 | `655421d7960ae5afc32559d4a121eeb3ed0bd84b2be0ad91a3ad3dca2970b1d2` | **34** | G2 / G3（同上） |
+| `q12/denseGrid.js` | 21,550 | `10588c92e46cdb2001e2eef13e058fd1ac0480ba9ef3d2904d5cb265c6a21f0a` | **18** | G4 |
+| `q12/hash.js` | 7,948 | `8e5d136522bbf65eb081006a2998af76a05d621b9b78369cf13ed3d0f5624657` | **8** | **永不修改**（P2-1 全程禁改） |
+
+- 四模块导出总数当前为 `32 + 34 + 18 + 8 = 92`。
+- `regions.js` 当前 34 个导出行号（已逐一核对 `export function` 行）：L22 `clamp`、25 `smoothstep`、29 `rotY`、41 `torsoR`、58 `torsoTop`、63 `torsoRho`、71 `torsoSolidDiagnostic`、78 `torsoShellContains`、84 `torsoInnerContains`、91 `ellipsoidQ`、101 `ellipsoidContains`、120 `frustumFlatContains`、132 `taperedCapsuleContains`、143 `pelvisQ`、150 `pelvisContains`、155 `headContains`、166 `fingerSegs`、180 `fingertipGlowCenter`、186 `fingertipGlowContains`、192 `handRegionDetail`、229 `handSolidContains`、249 `regionContains`、284 `bodyMaskAt`、298 `exactPointMask`、315 `mergeClosedIntervals`、362 `headNeckEvaluateIntervals`、417 `headNeckMeasure`、439 `sphereSdf`、444 `nearBoundaryDiagnostic`、449 `spherePairRelation`、465 `makeZeroThicknessDisk`、476 `diskBoundaryContains`、489 `diskRegionDescriptor`、495 `identicalZeroThicknessDisksRelation`。
+- `regions.js` L43 内部导入 `Q12Error`、`partIdToMask`、`SEMANTIC_MASK`、`MUTEX_MASK` 等（来自 `./ruleVersion.js`），新增精确内核在同一文件内以非导出函数实现，不引入第五模块，也不产生循环依赖（`ruleVersion.js` 只导入 `./hash.js`，不导入 `regions.js`；`denseGrid.js` 同时导入二者）。
+
+---
+
+## 2. 导出白名单决策（OD-09 最小必要导出）
+
+### 2.1 新增导出（仅 3 个，全部放 `q12/regions.js`）
+
+与 DOC-04 `gpt_best_choice_proposals.exports_to_add_in_regions_js` 完全一致（均为 `【拟议设计】`，须经 GPT 独立审查认可、Owner 签署 G1 并满足 `G-P2F-PROOF` 后才允许实施）：
+
+| 导出名 | 精确签名 | 返回契约 | 坐标规则 | 错误码 |
+| :--- | :--- | :--- | :--- | :--- |
+| `partExactSdf` | `partExactSdf(partId, x, y, z)` | 深冻结的**精确带符号距离证书对象**（schema 见 §3.1）。**不是**用于 near 判定的 binary64 距离数值 | 直接使用传入的有限 binary64 坐标的有理值（**不 `fround`**，纯原语口径；内部审计用） | `E_INVALID_PART_ID` / `E_INVALID_COORD` / `E_NEAR_SDF_INVARIANT_VIOLATION`（不变量破坏时） |
+| `compareBoundaryDistanceToDelta` | `compareBoundaryDistanceToDelta(partId, x, y, z, delta)` | 精确整数 **`-1` / `0` / `+1`**（`-1` 表示无符号边界距离 `d_P(p) < delta`，`0` 表示 `==`，`+1` 表示 `>`）。部件的 `near` 真值为 `result <= 0` | 直接使用传入有限 binary64 坐标与 `delta` 的精确二进有理值（**不 `fround`**） | 同上 + `delta` 非有限正数抛 `E_INVALID_GEOMETRY` |
+| `nearBoundaryMaskExactAt` | `nearBoundaryMaskExactAt(x, y, z, rule)` | 低 18 位有效的 `uint32` 掩码（`>>> 0`）：对每个 `b = 1..18`，若部件 `b` 的边界距离 `<= rule.near_boundary_band_u` 则置位 `1 << (b-1)`；高 14 位（bit 18..31）恒为 0 | 内部先执行 `qx = Math.fround(x), qy = Math.fround(y), qz = Math.fround(z)`（`p_f32` 口径），再对 18 部件精确比较 | `E_INVALID_COORD` / `E_RULE_VERSION_MISMATCH`（经 `validateRuleVersion(rule)`）/ `E_GUARDED_DISABLED` |
+
+**为什么 `nearBoundaryMaskExactAt` 做 `Math.fround` 而 `compareBoundaryDistanceToDelta` 不做**：
+- `nearBoundaryMaskExactAt` 定位是 **E3 点级公开语义接口**（OD-01 `p_f32`），与 `attributeDense` E1 网格接口对齐：E1 传入的 `flat` 本身就是 `fround` 后的 `p_f32` 值（见 §5.1），因此 E1 直接调用它时 `fround` 是幂等的，两者结果**逐位一致**，从架构上消除“E1 用一套距离、E3 用另一套坐标”的漂移风险。
+- `compareBoundaryDistanceToDelta` 是底层单部件纯比较原语，供数学证书单测、代数边界 tie 测试与内部内核调用；它忠实比较传入的精确坐标，方便在二次域/有理构造点上做精确 tie 验证（DOC-08 §6）。
+
+### 2.2 原 34 个导出全部保留不变（包括 `sphereSdf` 与 `nearBoundaryDiagnostic`）
+
+- **明确保留** `sphereSdf`（L439）与 `nearBoundaryDiagnostic`（L444）为导出函数，签名与 binary64 行为均不变。
+  - 理由 1：`OD-06 = iii+i` 的纯球夹具 `synthetic_sphere_pure_sdf` 直接测试这两个导出函数（DOC-09 / DOC-10 §3.2），若退役它们会直接摧毁纯夹具轨道。
+  - 理由 2：保留原 34 个导出使 `regions.js` 导出数精确为 `34 + 3 = 37`，与 DOC-04 `expected_namespace_export_counts_after_G2_G4`（`regions.js: 37`）完全吻合。若退役其中任何一个，总数会变成 36 或 35，与 DOC-04 冲突。
+- 其余 32 个既有导出（含 `torsoR`、`torsoRho`、`regionContains`、`bodyMaskAt`、`exactPointMask`、`frustumFlatContains`、`taperedCapsuleContains` 等）签名与既有行为不变；`regionContains` 闭域布尔谓词**一行不改**（OD-05：不改归属四元组、不改体素语义哈希、不改 `summary`）。内部精确 near 内核与 `regionContains` 并行存在，near **绝不反向写入** `regionContains`、`bodyMaskAt` 或 `geomMask`。
+
+### 2.3 预期最终命名空间导出计数表（G2–G4 完成后，当前尚未发生）
+
+| 模块 | 当前导出数 | P2-1 后导出数 | 变化明细 |
+| :--- | ---: | ---: | :--- |
+| `q12/ruleVersion.js` | 32 | **32** | 不新增任何导出（`NEAR_SDF_RULE_BINDINGS` 内部私有；`RULE_FIELD_NAMES` 保持不导出，与当前一致） |
+| `q12/regions.js` | 34 | **37** | 新增 `partExactSdf`、`compareBoundaryDistanceToDelta`、`nearBoundaryMaskExactAt` |
+| `q12/denseGrid.js` | 18 | **18** | 不新增导出；`computeNearBoundaryMask` 与 `diagnosticSdfForPart` 本来就是非导出私有函数，移除不影响导出数 |
+| `q12/hash.js` | 8 | **8** | 永不修改 |
+| **合计** | **92** | **95** | 净增 3 |
+
+### 2.4 退役的 FPL-04 拟议符号与错误码（未实现、从未进入当前源码）
+
+FPL-04（`Q12-P1-模块接口与实施设计.md`）基于旧的“保守 L/U 界 + 三态回退”路线（与 `OD-08 = P2-1` 冲突）曾提出一组 `【拟议设计】` 符号。本轮经 `OD-08`/`OD-09`/`OD-P2F-05` 裁定后，明确**全部不实现、不导出**（它们当前本来就不存在于生产代码中，故“退役”指从方案蓝图中剔除而非删生产代码）：
+
+- 退役拟议导出/概念：`partDistanceBoundL`（保守 L 下界——`OD-08` 禁保守回退）、`partDistanceBoundU_g1Locked`、`partNearMaskAt`、`_partNearMaskAtUnchecked`（其纯点掩码角色由 `nearBoundaryMaskExactAt` 取代）、`partNearIndeterminateAt`（三态 indeterminate——被 `OD-P2F-05=A0` 与 P2-1 禁止）、`nextUpDouble` 与 `nextDownDouble` **作为公开导出**（若 FIA 需要，仅作为 `regions.js` 内非导出私有原语，且须满足位模式精确语义，绝不用 `x + Number.EPSILON*x`）。
+- 退役 FPL-04 拟议错误码：`E_SDF_UNAVAILABLE`（对应旧“不可用回退/三态”分支）、`E_SDF_PART_NOT_CERTIFIED`（对应旧“某部件未证则抛特定码由外层降级”逻辑）。P2-1 下 18 部件必须全部精确可用，`OD-P2F-03` 保证未证完不进 G2，因而不存在运行时“部件未证降级”分支。
+- `diagnosticSdfForPart`（`denseGrid.js` L279–295 当前私有函数）：G4 接入时连同 `computeNearBoundaryMask`（L297–308）一并从 `denseGrid.js` 移除，由 `nearBoundaryMaskExactAt` 替代；不抛 `E_SDF_*` 错误码。
+
+---
+
+## 3. 三个新增接口的详细规范（`【拟议设计】`）
+
+### 3.1 `partExactSdf(partId, x, y, z)` 证书对象 Schema
+
+设计目标：满足 OD-09“最小必要导出”与审计可验证性，返回一个**深冻结**（递归 `Object.freeze`）的普通对象，所有数值字段均为精确表示，杜绝把舍入后的浮点数伪装成精确距离。
+
+```text
+{
+  schema: "q12-part-exact-sdf-certificate/v1",
+  part_id: <整数 1..18>,
+  input_coord: [x, y, z] 的冻结副本（原 binary64 值）,
+  geometry_model: "R-DEC-ANALYTIC-CLOSURE-V1",
+  near_sdf_rule: ruleVersion 中的 near_sdf_rule 字符串常量（模块内常量或绑定值）,
+  distance_sign: <-1 | 0 | +1>  // 带符号意义：-1 点在部件内部（严格 Ω 内点，d_SDF<0 侧），0 在拓扑边界 ∂Ω 上，+1 在部件外部；字段名 distance_sign 在此明确指 SDF 内外符号
+  inside_or_on: <boolean>,      // regionContains 解析闭域语义：p ∈ Ω_P（内部或边界）
+  boundary_distance_sq: <精确距离平方描述对象>, // 见下
+  certificate_method: <字符串，如 "ellipsoid-lagrange-exact" / "frustum-k-sturm" / "algebraic-branch-exact" / "hand-union-exact">
+}
+```
+
+其中 `boundary_distance_sq` 是一个判别联合（discriminated union），`kind` 字段区分两种形式：
+
+1. `{ kind: "rational", n: "<十进制大整数字符串，分子>", d: "<十进制正整数字符串，分母>" }`（采用十进制字符串避免 JSON/打印精度丢失，`d > 0`，既约分数）；或
+2. `{ kind: "algebraic_sq", polynomial_numerator: ["<c0>","<c1>",...], isolating_interval: { lo_num: "<...>", lo_den: "<...>", hi_num: "<...>", hi_den: "<...>" } }`（表示某精确有理系数多项式的非零隔离根区间，区间内该多项式恰有一个实根即 `d_P(p)²`；当距离平方恰为有理数时优先用 `kind:"rational"`，使审计简洁）。
+
+**重要命名消歧**：
+- `distance_sign`（证书对象的内外符号）：`-1` 部件内部 / `0` 边界 / `+1` 部件外部。这与 P2 数学包中 SDF 符号惯例一致（在部件内部到边界的有符号距离为负）。在代码实现时必须把文档中的定义固定为唯一口径并写入 G1（**本包固定：`distance_sign = -1` 表内部、`0` 表边界、`+1` 表外部**，与 `compareBoundaryDistanceToDelta` 返回的“距离减 δ 的比较”严格区分！）。
+- `compareBoundaryDistanceToDelta` 返回值 `cmp_delta`：`-1` 表 `d < δ`、`0` 表 `d = δ`、`+1` 表 `d > δ`。**这两个三值函数语义完全不同**，调用方与测试断言严禁混用（建议在内部变量命名上使用 `sdf_side_sign` 与 `cmp_delta` 以防混淆；`partExactSdf` 证书字段名保持 `distance_sign` 并附本段说明写入 G1）。
+
+**性能与调用约束**：`partExactSdf` 返回对象需要构造若干字符串/BigInt 包装与深冻结，开销较大。**禁止在 `attributeDense` 的逐粒子循环（E1）中调用 `partExactSdf`**。E1 只调用零对象分配的数值掩码内核（内部私有函数或 `nearBoundaryMaskExactAt`，后者返回标量 `uint32` 也不分配对象）。
+
+### 3.2 `compareBoundaryDistanceToDelta(partId, x, y, z, delta)`
+
+执行顺序（严格）：
+
+1. 校验 `Number.isInteger(partId) && partId >= 1 && partId <= 18`，否则抛 `Q12Error("E_INVALID_PART_ID", ...)`。
+2. 校验 `typeof x === "number" && Number.isFinite(x)`（对 `y,z` 同），否则抛 `E_INVALID_COORD`。
+3. 校验 `typeof delta === "number" && Number.isFinite(delta) && delta > 0`，否则抛 `E_INVALID_GEOMETRY`（与 DOC-04 `error_codes_whitelist` 对 `E_INVALID_GEOMETRY` 的触发定义一致：`delta not a finite positive number`）。
+4. 边界点短路（仅在能精确判定 `p ∈ ∂Ω_P` 时）：若精确谓词证明 `p ∈ ∂Ω_P`（则 `d_P(p) = 0 < δ`），直接返回 `-1`。注意：不能用浮点 `regionContains` 代替精确 `p ∈ ∂Ω_P` 判定，因为 `p ∈ Ω_P` 内部点并不满足 `d=0`。
+5. 按部件类型调用 `regions.js` 内部私有精确候选符号聚合内核（DOC-05/06/08 的算法设计）：
+   - 7 个椭球部件（4,5,10,11,14,15,18）：Lagrange 乘子分组通分、去极点平方自由多项式 `P_sf`、Sturm 根隔离与 `sign_at_isolated_root(H_δ)` 判号聚合（DOC-08 §3）。设计层 `PROVEN`（须再完成软件证书 `SC-01..12`）。
+   - 5 个圆台部件（2,8,9,12,13）：`Surd` 二次域精确 `U(t)`、有理超集 `F_sq` 隔离与全局根数对账、逐候选 `k` 判号聚合（NECK `a=0` 线性母线 `deg F_sq <= 2`）。设计层 `PROVEN`。
+   - 6 个复杂部件（1 HEAD、3 CLAV、6 TORSO_SHELL、7 TORSO_INNER、16 HAND_L、17 HAND_R）：**在 `GAP-CPLX-*` 缺口与 `CERT-HAND-TRIG-ETA` 未闭环、软件证书未 `PROVEN` 前，G2 实现被 `OD-P2F-03` 硬阻断**。在 G2 被授权前测试若直接调用，模块保持未接入（不抛伪装成普通几何值的回退值）。未来完整实现时同样返回严格 `-1/0/+1`；任何内部不变量破坏抛 `E_NEAR_SDF_INVARIANT_VIOLATION`。
+6. 有限非空候选集的聚合规则固定为：任一候选 `s_k < 0` → `-1`；否则任一 `s_k === 0` → `0`；否则（全 `> 0`）→ `+1`（DOC-08 §3 定理，保证 `min_k a_k <= δ ⇔ ∃k(a_k <= δ)` 严格成立，无需比较代数数之间大小求全局 `min`）。
+
+### 3.3 `nearBoundaryMaskExactAt(x, y, z, rule)`
+
+执行顺序：
+
+1. `validateRuleVersion(rule)`（从 `./ruleVersion.js` 既有导入；会执行 `E_GUARDED_DISABLED` 与 M-VER-2 绑定白名单校验）。若 `rule` 对象伪造未过校验则直接抛错，绝不默认替换。
+2. 校验 `x,y,z` 为有限 number（`E_INVALID_COORD`），计算 `qx = Math.fround(x), qy = Math.fround(y), qz = Math.fround(z)`；若 `fround` 溢出为 `±Infinity` 也抛 `E_INVALID_COORD`（与 `axisCellIndex` L105–107 行为一致）。
+3. 内部热循环核 `_nearMaskExactAtCore(qx, qy, qz, rule.near_boundary_band_u)`（非导出私有函数，无临时对象分配，复用模块级 `DataView`）：
+   - 对每个 `b = 1..18` 计算 `cmp = _compareBoundaryExactCore(b, qx, qy, qz, deltaFrac)`（内部直接把 binary64 `delta` 转为精确 BigInt 分数，不在循环内重复解析十进制字符串）；
+   - 若 `cmp <= 0` 则 `mask = (mask | (1 << (b - 1))) >>> 0`；
+   - 返回 `mask >>> 0`（高 14 位天然为 0，且不需要 `regionContains` 预过滤来决定是否给该部件置 near 位！见下方关键说明）。
+
+**关键问题：`nearBoundaryMaskExactAt`（E3 纯点接口）是否需要按部件内部/外部屏蔽？**
+
+必须严格区分两种 near 语义并固定在 G1 中（本设计与 DOC-04/DOC-09/DOC-10 保持一致）：
+- `nearBoundaryMask`（`uint32` 每粒子一个 32 位字，18 个 bit 分别对应 18 个部件）的语义是：“粒子点 `p` 距离**部件 `b` 的边界** `∂Ω_b` 是否在 `δ` 带内（`d(p, ∂Ω_b) <= δ`）”，**无论 `p` 在部件 `b` 内部还是外部**，只要离边界足够近，该部件位就是 `1`。这符合“near boundary（靠近边界）”的字面与数学定义，也符合 `OD-05`（不改 `regionContains` 归属位）与 `OD-08`（`d_P(p) <= δ` 统一严格 iff，其中 `d_P` 为到部件闭域边界的距离）。
+- 只有**网格域外**（`domain_valid === 0`，即粒子点不在 `[-0.5,0.5)×[-0.4,1.1)×[-0.3,0.3)` 网格域内）才由 `attributeDense` 的 L356–363 `continue` 短路把 `nearBoundaryMask[p]` 留为 `0`（`OD-02`）。`nearBoundaryMaskExactAt` 作为纯点 E3 接口不检查网格域（DOC-04 明确写明 `"no grid-domain check"`），它只负责计算给定点处 18 个部件各自的边界 near 位。当 `attributeDense` 在网格域内调用它时，二者自然逐位相等（E1 == E3，DOC-10 §7.2 验证项）。
+
+### 3.4 内部 `nextUpDouble` / `nextDownDouble` 私有原语（不导出）
+
+若 FIA 向外取整需要 `nextUp`/`nextDown`，在 `regions.js` 内部实现为私有函数：模块顶层只创建一次 `const _f64Buf = new ArrayBuffer(8); const _f64View = new DataView(_f64Buf);`（或纯 BigInt 位运算：`Float64Array` 1 元素 + `BigUint64Array` 共享 buffer 读取位模式）。行为要求（G3 单元测试覆盖）：`+0` 的 `nextUp` 为最小正次正规数（位模式 `1n`）、`nextDown` 为负最小次正规数（位模式 `0x8000000000000001`）；跨越 `1.0`、`2^k`、最小正规数次正规数边界、`±Infinity` 精确正确；输入 `NaN` 按原样返回或抛 `E_INVALID_COORD`（私有纯位函数约定不接收 NaN，调用方已保证有限输入）。**严禁**以 `x + Number.EPSILON * x` 近似（FPL-04 的 `R-TF-04` 禁令延续有效）。
+
+---
+
+## 4. `ruleVersion.js` 规则版本设计（M-VER-2 / RV-1 / D-18）
+
+### 4.1 保持不动的项目（白名单硬约束）
+
+- `RULE_FIELD_NAMES`（L162–167）**不修改、不扩充、不导出**，仍为 **14** 个字段（`enc, h_u, origin_u, dims, occupancy_rule, boundary_rule_mode, boundary_guard_enabled, eps_boundary, eps_pos, near_boundary_mode, near_boundary_band_u, region_versions, form_constants_sha256, metric_registry_version`）。
+  - 原因（D-18 = M-VER-2）：`region_versions` 本身已是 14 字段之一，把 `near_sdf_rule` 放进 `region_versions` 对象内部就自动进入 `ruleCachePayload`（L170–174）和 `canonicalRuleKey`（L176–178），无需新增顶层规则字段，也不新增独立 `form_id` 字段。
+- `ruleCachePayload`、`canonicalRuleKey`、`ruleVersionEqual`、`RULE_FIELD_NAMES` 的代码实现逻辑不变。
+- `prefix_template` 保持 `"q12-r12-"`（与 DOC-04 `rule_version_design.prefix_template_unchanged` 一致；派生 `id` 的完整字符串因 `canonicalRuleKey` 内容变化而自动改变）。
+- `FORM_CONSTANTS_SHA256`（L150）计算方式不变，仍为 `SOURCE_FORM_CONSTANTS` 的规范 JSON SHA-256（当前实测 `82da3b38…d8`，即 `form_constants_sha256` 锚点）。
+
+### 4.2 修改点 1：`DEFAULT_REGION_VERSIONS`（L152–158）新增第 6 个子键
+
+当前 5 键：`part_regions`、`torso_n1`、`pelvis_ellipsoid`、`head_jaw`、`hand_solid_union`。
+
+拟新增第 6 个键（RV-1）：
+
+```js
+near_sdf_rule: "q12-p2-1-exact-sdf-strict-iff-v1"
+```
+
+- `DEFAULT_REGION_VERSIONS` 子键数由 5 变为 **6**（`Object.freeze` 保持）。
+- 子键数变化不影响 `RULE_FIELD_NAMES` 长度（仍为 14），但会改变 `region_versions` 的规范 JSON，从而改变 `canonicalRuleKey` 与派生 `rule.id`（`buildRuleVersion()` 在模块加载 L255 自动计算新 `DEFAULT_RULE_VERSION`，其 `id` 自动不同于当前 `"q12-r12-580b327dce6321feb979bef2"`）。DOC-04 中候选派生 id（`mode_0: q12-r12-61de...`, `mode_1: q12-r12-a730...`）与 canonical key 字节数 752 属于提案参考值，G1 正式签署前由实测核对填入，不在此处把预测 hex 当既成事实。
+
+### 4.3 修改点 2：私有绑定表 `NEAR_SDF_RULE_BINDINGS`（M-VER-2）
+
+在 `ruleVersion.js` 内定义**非导出**常量（D-18：`near_sdf_rule_binding_table_name_internal = "NEAR_SDF_RULE_BINDINGS"`，`binding_table_exported = false`）：
+
+```text
+const NEAR_SDF_RULE_BINDINGS = Object.freeze({
+  "q12-p2-1-exact-sdf-strict-iff-v1": Object.freeze({
+    form_constants_sha256: FORM_CONSTANTS_SHA256,
+    geometry_model: "R-DEC-ANALYTIC-CLOSURE-V1"
+  })
+});
+```
+
+- 绑定锚点：`near_sdf_rule ↔ form_constants_sha256`（外加内部说明性 `geometry_model` 字符串）。**绝不绑定 `near_boundary_band_u`（δ）**！因此 `buildRuleVersion({ near_boundary_band_u: 0.004330127018922193 + 1e-15 })`（runner L981 池化缓存测试）完全合法通过校验，同时因为 `near_boundary_band_u` 在 `RULE_FIELD_NAMES` 内，`canonicalRuleKey` 改变 → 池化 `resetPooledGrid` 返回 `reused: false`（`denseGrid.js` L180–185 既有逻辑天然满足）。
+- 几何常数白名单覆盖范围的补充锚定说明：`SOURCE_FORM_CONSTANTS`（L109–141）的哈希 `FORM_CONSTANTS_SHA256` **没有**完整覆盖所有源码字面量——例如 `regions.js` 内硬编码的 ELBOW 半轴 `[0.044,0.042,0.042]`（L270–271）、WRIST 半轴 `[0.034,0.030,0.032]`（L274–275）、HEAD jaw `0.80/0.20`（`headContains` L155–163，虽然版本串 `head_jaw` 提及但 `SOURCE_FORM_CONSTANTS` 字段须以 L109–141 实测为准）、torso `rho` 阈值 `0.93/0.86`（L79/L85）、HAND `0.002/0.008/0.46/0.21` 与旋转常数（L196/232 等）不一定全部作为独立键存在于 `SOURCE_FORM_CONSTANTS` 中。因此 G1 与 G2 证书除绑定 `form_constants_sha256` 外，**还必须同时锚定 `q12/regions.js` 源码文件的字节数与 SHA-256**（并锚定 `abstract_humanoid.js` SHA `144ab6df…4092`），确保任何硬编码字面量改动都触发哈希失配拒绝。这一点是对 `form_constants_sha256` 绑定的补强而非修改 `RULE_FIELD_NAMES`。
+
+### 4.4 修改点 3：`validateRuleVersion`（L186–217）白名单校验伪代码
+
+在 L213 `region_versions` 类型检查与 L214 `form_constants_sha256` 正则检查之后、`return rule`（L216）之前插入：
+
+```text
+const rvObj = rule.region_versions;
+const nsr = rvObj.near_sdf_rule;
+if (typeof nsr !== "string" || !Object.prototype.hasOwnProperty.call(NEAR_SDF_RULE_BINDINGS, nsr)) {
+  fail("region_versions.near_sdf_rule 不在 M-VER-2 白名单内"); // fail() 抛 E_RULE_VERSION_MISMATCH
+}
+const binding = NEAR_SDF_RULE_BINDINGS[nsr];
+if (rule.form_constants_sha256 !== binding.form_constants_sha256) {
+  fail("form_constants_sha256 与 near_sdf_rule 绑定不匹配（M-VER-2）");
+}
+```
+
+- 触发错误码统一为 `E_RULE_VERSION_MISMATCH`（复用 L193 `fail` 闭包）。`E_GUARDED_DISABLED` 检查在 L190–192 保持不变（优先触发 `E_GUARDED_DISABLED` 的既有语义不变，对应 DOC-10 seq 65）。
+- 效果：`validateRuleVersion` 同时保护了直接调用者（如 `denseGrid.js` L320、`createPooledGrid` L168、`resetPooledGrid` L178 均已调用它）以及 `buildRuleVersion`（L243 内部调用它）。未绑定 `near_sdf_rule`、未知 `near_sdf_rule` 字符串、或与 `form_constants_sha256` 不匹配的组合一律在入口拒绝。
+- 关于 `near_boundary_band_u`：L210–212 已有“正有限数”校验，本设计**不额外收紧**为“必须等于默认值”（保护池化缓存测试对 `δ + 1e-15` 的合法使用）。精确比较器在运行时把实际传入的 `rule.near_boundary_band_u` binary64 转成精确有理数作为阈值 `δ`。
+
+### 4.5 修改点 4：`buildRuleVersion`（L223–253）拒绝 `overrides.id`
+
+当前 L245–247 允许调用方通过 `overrides.id` 指定任意自定义 `id`（尽管缓存比较仍看 `canonicalRuleKey`）。在 P2-1 高保证环境下，伪造 `rule.id` 会使 `run_metadata.rule_id` 失真（虽然 `rule_cache_key` 仍在），构成审计混淆风险。
+
+拟修改：在 `buildRuleVersion(overrides = {})` 函数体首行（L224 之前）加入：
+
+```text
+if (overrides === null || typeof overrides !== "object" || Array.isArray(overrides)) {
+  throw new Q12Error("E_RULE_VERSION_MISMATCH", "buildRuleVersion overrides 必须为普通对象");
+}
+if (Object.prototype.hasOwnProperty.call(overrides, "id")) {
+  throw new Q12Error("E_RULE_VERSION_MISMATCH", "禁止 overrides.id 显式指定 rule_version.id（M-VER-2）");
+}
+```
+
+随后 L245–247 的三元表达式可简化为恒由 `"q12-r12-" + sha256Hex(utf8Bytes(derivedKey)).slice(0, 24)` 派生（`overrides.id` 分支成为不可达代码并删除）。`merged.id = id`（L248）保留（`id` 是返回对象的派生属性，不属于 `RULE_FIELD_NAMES` 的 14 个缓存键之一，`ruleCachePayload` 仍只取 14 字段）。
+
+**兼容性实测依据**：本轮用括号配对扫描器检查了 `tests/q12/run_phase1_tests.mjs` 全文所有 `buildRuleVersion(...)` 调用点，所有实参中**没有任何一处包含 `id` 标识符**；`denseGrid.js` 内部默认参数 `buildRuleVersion()`（L318）与 `createPooledGrid` 默认参数（L167）也不传 `id`。因此该拒绝策略对现有合法调用方 100% 兼容，并已反映在 DOC-10 seq 109 的正向拒绝测试中。
+
+### 4.6 其他导出计数核对
+
+`ruleVersion.js` 新增的是私有常量 `NEAR_SDF_RULE_BINDINGS` 和函数内局部校验逻辑，**不新增 `export`**，故导出数保持 **32** 不变。`BASELINE_LOCK`（L12–17）按 DOC-09 §6.2 推荐方案 **P-BASE-1 保持不变**（其 `baseline_zip_sha256` 继续表示几何规则起源的 r1.2 基线 ZIP 锚点，新测试向量基线 SHA 由运行器写入测试报告顶层元数据，见 §5.4）。
+
+---
+
+## 5. `denseGrid.js` 逐行接入设计（G4 阶段，G1 签署后才生效）
+
+### 5.1 import 与 L391 替换
+
+当前 L44：
+
+```js
+import { bodyMaskAt, exactPointMask, sphereSdf, nearBoundaryDiagnostic, torsoRho } from "./regions.js";
+```
+
+拟改为（移除只为旧近似诊断函数服务的 `torsoRho`、`sphereSdf`、`nearBoundaryDiagnostic`，导入新的 E3 公开纯点函数）：
+
+```js
+import { bodyMaskAt, exactPointMask, nearBoundaryMaskExactAt } from "./regions.js";
+```
+
+（`regions.js` 中 `sphereSdf`/`nearBoundaryDiagnostic` 本身保留导出供 T-05 纯球夹具使用，只是 `denseGrid.js` 不再 import 它们；`torsoRho` 同样保留导出供 T-07 等测试使用。）
+
+L391 当前为：
+
+```js
+if (nearBoundaryMask) nearBoundaryMask[p] = computeNearBoundaryMask(x, y, z, rule);
+```
+
+拟改为：
+
+```js
+if (nearBoundaryMask) nearBoundaryMask[p] = nearBoundaryMaskExactAt(x, y, z, rule);
+```
+
+**逐性质核验**：
+1. **mode=0 完全短路**：`nearBoundaryMask` 在 L347 仅当 `rule.near_boundary_mode === 1` 时为 `Uint32Array(n)`，mode=0 时为 `null`。L391 `if (nearBoundaryMask)` 在 mode=0 时恒为假，**一次 SDF/距离计算都不执行**，且不分配 `nearBoundaryMask`（返回 `null`，符合 `OD-03` 与 DOC-04 `nearBoundaryMask_mode_0_is_null`）。注意 L347 在循环前只分配一个长度为 `n` 的 TypedArray（不算逐粒子对象分配）。
+2. **坐标口径 `p_f32`**：L324 `preValidateAndFlattenPos(pos)` 在 L219 对每个坐标执行 `Math.fround(v)`，L209 `flat = new Float64Array(n*3)` 存储的是这些 float32 精确值的 double 提升。L353 取出的 `x,y,z` 已是 `p_f32`；`nearBoundaryMaskExactAt` 内部再做一次幂等的 `Math.fround`，结果不变。因此满足 `OD-01 = p_f32 (C-1-A)`。
+3. **域外 near 恒 0 且不执行 SDF**：L356–363 的域外分支在 `continue`（L363）处直接短路，根本不会到达 L391。由于 `nearBoundaryMask` 初始为全零填充（`new Uint32Array(n)` 默认全 0），域外粒子 `nearBoundaryMask[p]` 保持 `0`，且精确 SDF/边界距离内核**零调用**（`OD-02 = C-2-A`）。注意这与“部件外但网格域内”的点不同：网格域内部件外的点会到达 L391 并正常计算到部件边界的距离是否 `<= δ`。
+4. **删除私有近似函数**：删除 `diagnosticSdfForPart`（L278–295）和 `computeNearBoundaryMask`（L297–308）。二者从未导出，故删除后 `denseGrid.js` 导出数仍为 **18**。
+
+### 5.2 性能与分配纪律（为 NP-12 预留，但当前不宣称达标）
+
+- FPL-04 曾建议为极致内联性能导出 `_partNearMaskAtUnchecked` 以避免每点重复 `validateRuleVersion` 与 `fround`。本包为减少公开导出数（OD-09 最小白名单），E1 调用公开 `nearBoundaryMaskExactAt` 会在每点执行一次 `validateRuleVersion` 与 `fround`。在 N=250,000 的规模下，25 万次 `validateRuleVersion`（含正则匹配）与 BigInt 精确多项式/Sturm 计算相比，**性能开销存在重大不确定性**（NP-12：N=250k 在 2s / 256MB 内完成是 `NOT-RUN` / 未证明设计目标，本包绝不宣称达标）。
+- 若 G6 性能实测（NP-12）未达标，可选的合规优化路径（须 G1 批准或在 G1 中预先授权的内部结构）：
+  1. `nearBoundaryMaskExactAt` 内部把规则级校验结果缓存在 WeakMap（以 `rule` 对象为键，且 `rule` 已由 `Object.freeze` 冻结，不可变，缓存完全安全）——不改导出数；
+  2. 或 G1 预先批准将第 4 个导出 `_nearBoundaryMaskExactAtUnchecked` 加入白名单（默认**不批准**此方案，除非 Owner 明确修订 OD-09 白名单）。
+  优先推荐路径 1（WeakMap 缓存已冻结规则的校验结论 + 模块级复用 `DataView`），保持 3 个新增导出不变。
+
+### 5.3 输出结构、键数与 `arrays_bytes` 不变承诺（`OD-09`、`OD-P2F-05=A0`）
+
+`attributeDense` 返回值严格保持当前 11 个顶层键（L396–425）：`voxelMask, geomMask, domainValid, particleStatus, primaryGeom, originPart, exactMask, nearBoundaryMask, stats, summary, run_metadata`。
+
+- **严禁新增**顶层键 `nearFallbackMask`、`nearIndeterminateMask`、`nearEvalValid`（DOC-04 `forbidden_arrays`），严禁在任何位置新增 `verdict` 字段（`OD-07`）。
+- `summary` 保持 **19** 键（`summarizeAttribution` L395 只接收 `n, geomMask, domainValid, particleStatus, originPart`，不接收 near 参数，源码无需改动）。
+- `stats` 保持 **6** 键（L405–412 字段完全不变；near 的计算不增加 `firstComputeCount` 或 `region_predicate_calls_approx`，因为它不走体素 evaluator）。
+- `run_metadata` 保持 **9** 键（L414–423 字段列表不变）。其中 `arrays_bytes` 公式 L423：
+  `N_CELLS * 4 + n * 8 + (exactMask ? n * 4 : 0) + (nearBoundaryMask ? n * 4 : 0)`
+  **逐字不变**（`nearBoundaryMask` 仍为单个 `Uint32Array(n)`，分配字节数与旧版完全一致；模块内部临时缓冲若按粒子数增长才需另议，本设计模块级固定缓冲不随 `n` 增长，因此不计入该公式也不违反其物理意义——这一点在 G4 代码审查中核验）。
+- 所有 near 数组只写 `nearBoundaryMask[p]`，绝不写 `vox[idx]`、`geomMask`、`domainValid`、`particleStatus`、`primaryGeom`、`originOut`（只读或无关），保证 `OD-05` 的归属与哈希完全不受影响。
+
+### 5.4 `run_metadata.baseline_zip_sha256` 的口径说明（配合 DOC-09 §6.2）
+
+按推荐方案 **P-BASE-1**：`denseGrid.js` L417 保持 `baseline_zip_sha256: BASELINE_LOCK.baseline_zip_sha256` 不变，`ruleVersion.js` 的 `BASELINE_LOCK` 也保持不变（继续指向 r1.2 ZIP SHA `4f06165a…`）。其含义在 G1 规格说明中明确固定为“几何规则与区域版本起源所锁定的 Phase 0 / r1.2 基线 ZIP 哈希”。测试运行器（G5）在实际消费批准的新基线 `q12-test-vectors.json` 时，在落盘的 `phase1-test-results.json` **顶层测试元信息**（不是 `attributeDense` 返回对象的 `run_metadata`）中额外记录 `test_vectors_file_sha256` 与 `approved_new_baseline_zip_sha256`（均经启动时实测核对），从而使“规则几何锚点”与“测试向量基线锚点”各自清晰且互不篡改。
+
+---
+
+## 6. 错误码白名单汇总与抛出边界
+
+### 6.1 复用既有错误码（5 个与 near 直接相关；其余既有错误码不变）
+
+| 错误码 | near 精确内核中的精确触发条件 | 状态 |
+| :--- | :--- | :--- |
+| `E_INVALID_PART_ID` | `partId` 非整数或不在 `1..18`（含 19–24 粒子/非实体位编号！19–24 是粒子/辅助类位，绝不调用精确 SDF 内核） | 复用既有（`regions.js` `regionContains` L250 同码） |
+| `E_INVALID_COORD` | `x/y/z` 非 `number`、为 `NaN`/`±Infinity`，或 `nearBoundaryMaskExactAt` 中 `Math.fround` 后溢出为非有限 | 复用既有 |
+| `E_INVALID_GEOMETRY` | `delta` 非 `number`、非有限或 `<= 0`；或解析模型内部几何参数非法（如椭球半轴非正——正常常数下不可达，属防御性校验） | 复用既有 |
+| `E_RULE_VERSION_MISMATCH` | `rule` 未通过 `validateRuleVersion`（含未知/缺失 `near_sdf_rule`、`form_constants_sha256` 与 `NEAR_SDF_RULE_BINDINGS` 不匹配、传入 `overrides.id`、其他 14 字段非法） | 复用既有 |
+| `E_GUARDED_DISABLED` | `rule.boundary_guard_enabled === true`（或 `===1` 触发 L190 检查） | 复用既有（优先级保持在 `validateRuleVersion` 既有位置） |
+
+补充说明：`regions.js` 当前的 `partIdToMask` 等位函数若接收 `19..24` 可能返回非 body 掩码，但本精确 near 接口只服务 18 个身体部件（`part_id 1..18`，`OD-03` 低 18 位），所以 19–24 一律抛 `E_INVALID_PART_ID`。
+
+### 6.2 拟议新增错误码（仅 1 个，`【拟议设计】`）
+
+| 错误码 | 触发条件 | 强制约束 |
+| :--- | :--- | :--- |
+| `E_NEAR_SDF_INVARIANT_VIOLATION` | 内部精确代数/证书不变量失败：Sturm 计数与候选根数对账不符（如 `total_K_cnt != clean + isolated`）、根隔离 `node_budget`/`depth_cap` 异常触发、FIA 非零符号区间在已证明的 `K_CAP` 内仍跨 0、多项式次数超出已证上界（如椭球 `P_sf`、圆台 `F_sq`、HEAD Sylvester 次数 > 证明上界） | **fail-closed**：直接向上抛出使 `attributeDense` 整体失败。**严禁**任何调用方 `try { ... } catch { near = 0 }` 或改写成 near 1。在 G2 签署前，软件证书必须证明对合法输入该错误码的可达性为 **0**（不可达证明）；若软件无法证明 0 可达，则该部件未通过 G-P2F-PROOF |
+
+（`Q12Error` 类本身定义在 `ruleVersion.js` 并已被导出；`regions.js` 已通过既有 import 获得 `Q12Error`，抛出 `new Q12Error(code, message)` 即可，`denseGrid.js` 和 runner 通过 `e.code` 读取字符串——与 runner L188 的错误码读取逻辑 `e.code || ...` 完全兼容。）
+
+### 6.3 退役错误码（FPL-04 曾拟议，本包不采用）
+
+`E_SDF_UNAVAILABLE`、`E_SDF_PART_NOT_CERTIFIED` —— 均不实现、不出现在代码白名单中。
+
+---
+
+## 7. 与 FPL-04（`Q12-P1-模块接口与实施设计.md`）逐项差异对照表
+
+| 维度 | FPL-04 旧提案（基于 OD-08 未裁定前的保守 L/U 设想） | 本设计（基于 Owner 已裁定 `OD-08=P2-1` 等） | 差异原因 |
+| :--- | :--- | :--- | :--- |
+| 总体路线 | 保守 L 下界 + U 上界 + 三态/回退分支（受 NP-10 HAND `CONDITIONAL` 约束） | 18 部件全精确 SDF，`d_P(p) <= δ` 严格 iff，无保守回退 | `OD-08 = P2-1`（Owner 裁定） |
+| 部件 near 返回 | 可能含 `partNearIndeterminateAt` / 未定分支 | 严格布尔真值（`cmp <= 0`），内部不变量失败抛异常终止运行 | P2-1 + `OD-P2F-05=A0` |
+| 拟议新增公开导出 | `partExactSdf`（可能仅为可选）、`partDistanceBoundL`、`partNearMaskAt`、`_partNearMaskAtUnchecked`、`partNearIndeterminateAt`、`nextUpDouble`、`nextDownDouble` 等（多枚） | **仅 3 枚**：`partExactSdf`、`compareBoundaryDistanceToDelta`、`nearBoundaryMaskExactAt`（且 `partExactSdf` 返回精确证书对象而非回退用界） | `OD-09` 最小白名单、`OD-P2F-05` 禁回退/未定数组 |
+| `nextUpDouble`/`nextDownDouble` | 曾提案“仅当 OD-09 批准 FIA 内核时导出” | **不导出**，仅作 `regions.js` 私有内部函数 | OD-09 最小化 |
+| `regions.js` 导出数预期 | FPL-04 中未锁定为 37（含较多拟议导出） | **34 → 37**（原 34 全保留，含 `sphereSdf`/`nearBoundaryDiagnostic`） | 精确对齐 DOC-04 `expected_namespace_export_counts` |
+| E3 纯点公开函数坐标口径 | FPL-04 `partNearMaskAt` 内部 `qx = Math.fround(x)`（一致），但依赖 `partDistanceBoundL` 与 `rule.near_sdf_rule` 分支模式 | `nearBoundaryMaskExactAt` 内部 `Math.fround`，内部恒走精确比较器，无 `rule` 分支模式切换（只读 `rule.near_boundary_band_u` 与校验规则绑定） | P2-1 唯一精确模式 |
+| E1 网格接入点 | FPL-04 建议调用 `_partNearMaskAtUnchecked` 并允许 `p_f32`/`p_raw`/`cell_center` 三种坐标空间由 G1 选 | G4 直接替换 L391 为 `nearBoundaryMaskExactAt(x, y, z, rule)`（`x,y,z` 来自 `flat` 已是 `p_f32`）；坐标空间由 `OD-01` 锁定为 `p_f32`，不给三选一 | `OD-01 = p_f32 (C-1-A)` |
+| 平行数组与字段 | 曾讨论回退/三态平行数组或 `run_metadata` 记录 | 全部禁止；11/19/6/9 键与 `arrays_bytes` 公式原样不变 | `OD-09` 与 `OD-P2F-05=A0` |
+| 错误码 | 拟议 `E_SDF_UNAVAILABLE`、`E_SDF_PART_NOT_CERTIFIED` | 退役上述二者；复用 5 个既有错误码 + 拟新增 `E_NEAR_SDF_INVARIANT_VIOLATION`（fail-closed 不可吞） | P2-1 无降级分支 |
+| `ruleVersion` 绑定 | FPL-04 未完整锁定 M-VER-2 细节 | D-18 `M-VER-2`：私有 `NEAR_SDF_RULE_BINDINGS` 绑 `form_constants_sha256`（并辅以源码文件 SHA 锚定），`RULE_FIELD_NAMES` 恒 14 不导出，`DEFAULT_REGION_VERSIONS` 5→6，拒绝 `overrides.id`，不锁 δ | `D-18`、`RV-1`（`OD-10`） |
+| 测试期望来源 | 旧基线或规则内部常量 | 运行器从批准的新基线 JSON `expected` 读取（`OD-06=iii+i`），T-05 P3-B 形态② 109 断言 + `notes.vector_assertion_index` | `OD-06`、`OD-11` |
+
+---
+
+## 8. 源码 SHA 与硬编码常数锚定补充表
+
+为防止仅靠 `form_constants_sha256` 漏掉 `regions.js` 内嵌字面量修改，G1 与 G2/G4 验收时同时核验以下锚点：
+
+- `jarvis/ui/shapes/abstract_humanoid.js`：SHA-256 `144ab6dfb23a910e71452cde5ae500059bca428c241547ae5620490a1ed74092`（32,060 B，永不修改）。
+- 修改前 `q12/regions.js`：SHA-256 `655421d7960ae5afc32559d4a121eeb3ed0bd84b2be0ad91a3ad3dca2970b1d2`（23,460 B）。G2 修改后的新 `regions.js` SHA 须在 G2 交付时如实记录，并在 G4/G5 审查前锁定为已审查版本的实测 SHA（证明 G3/G4 后未再私自改动几何代码）。
+- 需要由源码文件哈希额外覆盖的典型内嵌常数（部分在 `SOURCE_FORM_CONSTANTS` 外或需核对）：ELBOW `[0.044,0.042,0.042]`、WRIST `[0.034,0.030,0.032]`、HEAD jaw 因子与 `torsoTop` 系数、`torsoShell/Inner` 阈值 `0.93/0.86`、INNER y 界 `-0.285/0.470`、HAND 手指偏移 `0.002/0.008/0.46/0.001/0.006`、palm/胶囊参数与 `rotY` 角 `0.21`、`fingerSegs` 的 `len`/`f` 数组等。G2 代码中应把 near 精确内核的常数表直接从这些既有源码常量表达式派生（或逐项与源码常数做启动断言比对），**禁止复制粘贴一份独立的“魔法数字”副本**导致几何谓词与精确 SDF 常数脱钩。
+
+---
+
+## 9. 生效条件声明
+
+本文件所有修改点只有在以下三个条件**全部满足**后才从 `【拟议设计】` 变为可实施状态：
+
+1. GPT 独立审查通过本包（对非重大技术细节按择优原则给出裁定）；
+2. Owner 裁定全部保留给 Owner 的事项、签署 `approved-spec-lock.json`（非本包 `DRAFT`），并下达 D-20 书面实施授权；
+3. 对 G2 全量内核实现，另须满足 **`OD-P2F-03` 硬门 `G-P2F-PROOF`**（18/18 部件能力证明与 12 类软件证书义务闭环、`GAP-CPLX-*` 清零）。在此之前，`regions.js`、`ruleVersion.js`、`denseGrid.js`、`hash.js` 与 `run_phase1_tests.mjs` 必须保持 §1 表中的原始 SHA-256 不变。

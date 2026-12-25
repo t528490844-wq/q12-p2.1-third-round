@@ -1,0 +1,5 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -B C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\10-RESEARCH-VALIDATION\make_validation_summary.py
+=== CWD: C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\10-RESEARCH-VALIDATION
+=== START_UTC: 2026-12-25T06:54:14.737365+00:00
+
+{"all_ok": true, "all_present": true, "components": {"kfield_oracle": true, "palm_k_exact": true, "torso_symmetry": true, "prototype_suite": true, "cross_validation_oracle": true, "determinism_repeat": true, "torso_sign_engine": true, "torso_degree_analysis": true, "torso_resultant_bitwidth": true, "tv_near_research_copy": true, "node_production_facts": true}}

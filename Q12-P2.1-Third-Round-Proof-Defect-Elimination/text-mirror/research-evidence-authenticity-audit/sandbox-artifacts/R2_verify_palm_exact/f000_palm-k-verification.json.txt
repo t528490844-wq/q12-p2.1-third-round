@@ -1,0 +1,159 @@
+{
+  "kind": "q12_p2_1_palm_k_exact_verification",
+  "research_prototype_only": true,
+  "all_ok": true,
+  "check_count": 16,
+  "checks": [
+    {
+      "name": "palm_center_contains_s-1",
+      "ok": true,
+      "detail": {
+        "sign": -1,
+        "proof": "palm_K_structural_zero_plus_taylor_interval"
+      }
+    },
+    {
+      "name": "palm_center_far_s-1",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "palm_K_interval_lipschitz_ellipsoid_exact",
+        "detail": {
+          "terms": 16,
+          "radius_bound": "0",
+          "decision": "center_gt_delta_plus_r"
+        }
+      }
+    },
+    {
+      "name": "palm_center_contains_s1",
+      "ok": true,
+      "detail": {
+        "sign": -1,
+        "proof": "palm_K_structural_zero_plus_taylor_interval"
+      }
+    },
+    {
+      "name": "palm_center_far_s1",
+      "ok": true,
+      "detail": {
+        "status": "OK",
+        "near": false,
+        "cmp": 1,
+        "method": "palm_K_interval_lipschitz_ellipsoid_exact",
+        "detail": {
+          "terms": 16,
+          "radius_bound": "0",
+          "decision": "center_gt_delta_plus_r"
+        }
+      }
+    },
+    {
+      "name": "membership_vs_float_0",
+      "ok": true,
+      "detail": {
+        "exact": false,
+        "Q_float": 5.875228
+      }
+    },
+    {
+      "name": "near_vs_float_0",
+      "ok": true,
+      "detail": {
+        "exact": false,
+        "float_dist": 0.037767,
+        "status": "OK"
+      }
+    },
+    {
+      "name": "membership_vs_float_1",
+      "ok": true,
+      "detail": {
+        "exact": false,
+        "Q_float": 8.674073
+      }
+    },
+    {
+      "name": "near_vs_float_1",
+      "ok": true,
+      "detail": {
+        "exact": false,
+        "float_dist": 0.038937,
+        "status": "OK"
+      }
+    },
+    {
+      "name": "membership_vs_float_2",
+      "ok": true,
+      "detail": {
+        "exact": false,
+        "Q_float": 95.164584
+      }
+    },
+    {
+      "name": "near_vs_float_2",
+      "ok": true,
+      "detail": {
+        "exact": false,
+        "float_dist": 0.262739,
+        "status": "OK"
+      }
+    },
+    {
+      "name": "membership_vs_float_3",
+      "ok": true,
+      "detail": {
+        "exact": false,
+        "Q_float": 1199.992195
+      }
+    },
+    {
+      "name": "near_vs_float_3",
+      "ok": true,
+      "detail": {
+        "exact": false,
+        "float_dist": 0.860685,
+        "status": "OK"
+      }
+    },
+    {
+      "name": "membership_vs_float_4",
+      "ok": true,
+      "detail": {
+        "exact": false,
+        "Q_float": 182.002946
+      }
+    },
+    {
+      "name": "near_vs_float_4",
+      "ok": true,
+      "detail": {
+        "exact": false,
+        "float_dist": 0.257286,
+        "status": "OK"
+      }
+    },
+    {
+      "name": "membership_vs_float_5",
+      "ok": true,
+      "detail": {
+        "exact": false,
+        "Q_float": 346.306081
+      }
+    },
+    {
+      "name": "near_vs_float_5",
+      "ok": true,
+      "detail": {
+        "exact": false,
+        "float_dist": 0.474508,
+        "status": "OK"
+      }
+    }
+  ],
+  "delta": "4330127018922193/1000000000000000000",
+  "elapsed_s": 8.956,
+  "note": "Membership uses exact K sign (structural zero + Taylor intervals). Distance uses certified rational interval Lipschitz reduction to rational ellipsoid exact near; exact ties are fail-closed (UNRESOLVED_PALM_TIE)."
+}

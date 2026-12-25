@@ -1,0 +1,7 @@
+=== COMMAND: C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe -X utf8 -u -B head_full_boundary_exact_verify.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/HEAD-resultant-degree-proof/scripts
+=== START_UTC: 2026-12-25T07:47:10.211759+00:00
+
+round3_pu_3_17_pv_neg5_19_pyoff_2_23 unique_min: interior_II proved: True seam roots: 2 exc empty: True elapsed: 1.131
+upstream_pu_3_17_pv_neg5_23_pyoff_4_19 unique_min: interior_II proved: True seam roots: 2 exc empty: True elapsed: 1.143
+ALL_OK True

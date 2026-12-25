@@ -1,0 +1,40 @@
+{
+ "id": "OWNT3_fix24_torso_prototype_defect_witnesses",
+ "command": [
+  "python",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "-I",
+  "scripts/torso_prototype_defect_witnesses.py"
+ ],
+ "cwd": "C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/TORSO-proof-closure",
+ "timeout_s": 900,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T15:38:51.306174+00:00",
+ "end_utc": "2026-12-25T15:38:53.657568+00:00",
+ "duration_s": 2.3514,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "OWNT3_fix24_torso_prototype_defect_witnesses.log",
+ "log_sha256": "59ef291944861496cbeafb0c72b5ee6445a8305d43e8eb57212c607703e8d143",
+ "log_bytes": 509,
+ "files_created": [
+  "data/torso-prototype-defect-witnesses.json"
+ ],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {
+  "data/torso-prototype-defect-witnesses.json": "02fa7155a2ba6f374ab849c1b8418c4116b7327c1df441be308f9e1471f65245"
+ },
+ "modified_file_sha256": {},
+ "saved_artifacts": {
+  "data/torso-prototype-defect-witnesses.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNT3_fix24_torso_prototype_defect_witnesses/f000_torso-prototype-defect-witnesses.json",
+   "sha256": "02fa7155a2ba6f374ab849c1b8418c4116b7327c1df441be308f9e1471f65245",
+   "bytes": 5792
+  }
+ }
+}

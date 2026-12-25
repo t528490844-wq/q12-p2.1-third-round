@@ -1,0 +1,63 @@
+{
+ "id": "R2_run_determinism_check",
+ "command": [
+  "C:\\Users\\SHAONVDEMENG\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "-X",
+  "utf8",
+  "-B",
+  "C:\\Users\\SHAONVDEMENG\\AppData\\Local\\Temp\\q12t3sbx\\fakeJ\\deliver\\v035\\s151\\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\\10-RESEARCH-VALIDATION\\run_determinism_check.py"
+ ],
+ "cwd": "C:\\Users\\SHAONVDEMENG\\AppData\\Local\\Temp\\q12t3sbx\\fakeJ\\deliver\\v035\\s151\\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\\10-RESEARCH-VALIDATION",
+ "timeout_s": 180,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T06:48:46.838783+00:00",
+ "end_utc": "2026-12-25T06:48:49.538650+00:00",
+ "duration_s": 2.6999,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "R2_run_determinism_check.log",
+ "log_sha256": "b1cc0524711185db48cc7593bdb3758930c10e7fd821e7f7428e834d19886e84",
+ "log_bytes": 1255,
+ "files_created": [
+  "10-RESEARCH-VALIDATION/results/determinism-repeat-check.json"
+ ],
+ "files_modified": [],
+ "files_deleted": [],
+ "preexisting_json_unchanged": [
+  "10-RESEARCH-VALIDATION/results/certificates-144-check.json",
+  "10-RESEARCH-VALIDATION/results/cross-validation-oracle.json",
+  "10-RESEARCH-VALIDATION/results/kfield-oracle-verification.json",
+  "10-RESEARCH-VALIDATION/results/palm-k-verification.json",
+  "10-RESEARCH-VALIDATION/results/prev/cross-validation-oracle.json",
+  "10-RESEARCH-VALIDATION/results/prev/determinism-repeat-check.json",
+  "10-RESEARCH-VALIDATION/results/prev/node-production-facts.json",
+  "10-RESEARCH-VALIDATION/results/prev/prototype-suite-results.json",
+  "10-RESEARCH-VALIDATION/results/prev/torso-degree-analysis.json",
+  "10-RESEARCH-VALIDATION/results/prev/torso-resultant-bitwidth.json",
+  "10-RESEARCH-VALIDATION/results/prev/torso-sign-engine-verification.json",
+  "10-RESEARCH-VALIDATION/results/prev/tv-near-01-02-iii-i-research-copy.json",
+  "10-RESEARCH-VALIDATION/results/prototype-suite-results.json",
+  "10-RESEARCH-VALIDATION/results/torso-symmetry-verification.json",
+  "10-RESEARCH-VALIDATION/results/unified-validation-summary.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/cross-validation-oracle.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/determinism-repeat-check.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/node-production-facts.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/prototype-suite-results.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/torso-degree-analysis.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/torso-resultant-bitwidth.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/torso-sign-engine-verification.json",
+  "11-TESTS-AND-COUNTEREXAMPLES/results/tv-near-01-02-iii-i-research-copy.json"
+ ],
+ "created_file_sha256": {
+  "10-RESEARCH-VALIDATION/results/determinism-repeat-check.json": "2ff3b1906241eeff0fb197ded4be909452c57e81272f6480fec75580afe6506c"
+ },
+ "modified_file_sha256": {},
+ "saved_artifacts": {
+  "10-RESEARCH-VALIDATION/results/determinism-repeat-check.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/R2_run_determinism_check/f000_determinism-repeat-check.json",
+   "sha256": "2ff3b1906241eeff0fb197ded4be909452c57e81272f6480fec75580afe6506c",
+   "bytes": 753
+  }
+ }
+}

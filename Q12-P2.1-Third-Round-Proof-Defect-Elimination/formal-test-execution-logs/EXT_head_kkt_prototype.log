@@ -1,0 +1,22 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -B C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-Second-Round-Full-Proof-Attack\research\head_kkt_prototype.py
+=== CWD: C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-Second-Round-Full-Proof-Attack\research
+=== START_UTC: 2026-12-25T06:51:28.201172+00:00
+
+Traceback (most recent call last):
+  File "C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-Second-Round-Full-Proof-Attack\research\head_kkt_prototype.py", line 493, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-Second-Round-Full-Proof-Attack\research\head_kkt_prototype.py", line 448, in main
+    case("tie_pole_top", (C0[0], POLE_TOP[1] + d, C0[2]), 0,
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         "p=极点顶+δ·e_y；q_y≤pole_y（jy∈[−1,1] 全局）⟹ |p−q|≥δ 且等号唯一点")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-Second-Round-Full-Proof-Attack\research\head_kkt_prototype.py", line 442, in case
+    r = head_near_v2(p[0], p[1], p[2], d)
+  File "C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-Second-Round-Full-Proof-Attack\research\head_kkt_prototype.py", line 379, in head_near_v2
+    Eq1s, Eq2s = build_eqs(px, py, pz, JB, JBp)
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-Second-Round-Full-Proof-Attack\research\head_kkt_prototype.py", line 122, in build_eqs
+    yt = em.trim(em.poly_add([ry * (C0[1] - py)], [F(0), ry]))
+                              ^^
+NameError: name 'ry' is not defined. Did you mean: 'py'?

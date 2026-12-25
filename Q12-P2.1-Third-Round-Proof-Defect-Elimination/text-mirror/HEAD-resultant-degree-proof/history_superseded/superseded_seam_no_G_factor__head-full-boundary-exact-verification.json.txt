@@ -1,0 +1,236 @@
+{
+ "schema": "q12-t3-head-full-boundary-exact/v1",
+ "queries": [
+  {
+   "query": "round3_pu_3_17_pv_neg5_19_pyoff_2_23",
+   "pu": "3/17",
+   "pv": "-5/19",
+   "py_off": "2/23",
+   "exception_branch": {
+    "v0_from_P0_zero": "100/161",
+    "dG_piece_I_at_v0": "-1659544122034398252416/1095320376210437890625",
+    "dG_piece_II_at_v0": "-200/161",
+    "exception_set_I_empty_exact": true,
+    "exception_set_II_empty_exact": true,
+    "meaning": "dG(v0)!=0 时 P1=-dG 的零点不满足 L_corr=0（除非 λ 无穷），故形式结式在该处的额外根全为 Sylvester 首项消失伪根。"
+   },
+   "piece_I": {
+    "deg_R": 36,
+    "open_interior_root_count_sturm": 1,
+    "isolated_count": 1
+   },
+   "piece_II": {
+    "deg_R": 6,
+    "open_interior_root_count_sturm": 1,
+    "isolated_count": 1
+   },
+   "seam_circle": {
+    "C_seam_coeffs_asc": [
+     "3098885355010776891/10432900000000000000000000",
+     "67414168549759199/2086580000000000000000",
+     "246365495085511/1669264000000000000",
+     "-121529/2000000",
+     "-1"
+    ],
+    "deg_C_seam": 4,
+    "C_seam_at_minus_rx2": "163558521/2560000000000000000",
+    "C_seam_at_minus_rz2": "2102130801/14440000000000000000",
+    "real_root_count_sturm": 2,
+    "recovered_nonpole_candidate_count": 2
+   },
+   "boundary_candidates_summary": [
+    {
+     "name": "interior_I",
+     "d2_lo_float": 0.1995169626677741,
+     "d2_hi_float": 0.1995169626677741,
+     "d2_width_float": 3.1536858269614095e-31,
+     "d2_exact_rational": null,
+     "meta": {
+      "v_iv_float": [
+       -0.07123562581733074,
+       -0.07123562581733074
+      ]
+     }
+    },
+    {
+     "name": "interior_II",
+     "d2_lo_float": 0.041582464633812495,
+     "d2_hi_float": 0.041582464633812495,
+     "d2_width_float": 1.2206262031765215e-31,
+     "d2_exact_rational": null,
+     "meta": {
+      "v_iv_float": [
+       0.2705506924340502,
+       0.2705506924340502
+      ]
+     }
+    },
+    {
+     "name": "seam_circle_v_quarter",
+     "d2_lo_float": 0.19664257207348096,
+     "d2_hi_float": 0.19664257207348096,
+     "d2_width_float": 2.2995724088419636e-24,
+     "d2_exact_rational": null,
+     "meta": {
+      "lambda_iv_float": [
+       -0.054406920021743785,
+       -0.054406920021743785
+      ]
+     }
+    },
+    {
+     "name": "seam_circle_v_quarter",
+     "d2_lo_float": 0.04007071817141075,
+     "d2_hi_float": 0.04007071817141075,
+     "d2_width_float": 1.0724210264456483e-24,
+     "d2_exact_rational": null,
+     "meta": {
+      "lambda_iv_float": [
+       0.02388048768240668,
+       0.02388048768240668
+      ]
+     }
+    },
+    {
+     "name": "pole_v_minus1",
+     "d2_lo_float": 0.15190320883436198,
+     "d2_hi_float": 0.15190320883436198,
+     "d2_width_float": 0.0,
+     "d2_exact_rational": "20958860809/137975102500",
+     "meta": {
+      "d2_exact": "20958860809/137975102500"
+     }
+    },
+    {
+     "name": "pole_v_plus1",
+     "d2_lo_float": 0.10320755666044894,
+     "d2_hi_float": 0.10320755666044894,
+     "d2_width_float": 0.0,
+     "d2_exact_rational": "14240073209/137975102500",
+     "meta": {
+      "d2_exact": "14240073209/137975102500"
+     }
+    }
+   ],
+   "unique_global_minimizer_name": "seam_circle_v_quarter",
+   "unique_global_min_proved_exact_intervals": true,
+   "elapsed_s": 1.119
+  },
+  {
+   "query": "upstream_pu_3_17_pv_neg5_23_pyoff_4_19",
+   "pu": "3/17",
+   "pv": "-5/23",
+   "py_off": "4/19",
+   "exception_branch": {
+    "v0_from_P0_zero": "200/133",
+    "dG_piece_I_at_v0": "-10166275354182625792/287555395918467578125",
+    "dG_piece_II_at_v0": "-400/133",
+    "exception_set_I_empty_exact": true,
+    "exception_set_II_empty_exact": true,
+    "meaning": "dG(v0)!=0 时 P1=-dG 的零点不满足 L_corr=0（除非 λ 无穷），故形式结式在该处的额外根全为 Sylvester 首项消失伪根。"
+   },
+   "piece_I": {
+    "deg_R": 36,
+    "open_interior_root_count_sturm": 1,
+    "isolated_count": 1
+   },
+   "piece_II": {
+    "deg_R": 6,
+    "open_interior_root_count_sturm": 1,
+    "isolated_count": 1
+   },
+   "seam_circle": {
+    "C_seam_coeffs_asc": [
+     "3376825743370743699/15288100000000000000000000",
+     "67754559655464311/3057620000000000000000",
+     "-466168625761121/2446096000000000000",
+     "-121529/2000000",
+     "-1"
+    ],
+    "deg_C_seam": 4,
+    "C_seam_at_minus_rx2": "163558521/2560000000000000000",
+    "C_seam_at_minus_rz2": "2102130801/21160000000000000000",
+    "real_root_count_sturm": 2,
+    "recovered_nonpole_candidate_count": 2
+   },
+   "boundary_candidates_summary": [
+    {
+     "name": "interior_I",
+     "d2_lo_float": 0.21996654527826837,
+     "d2_hi_float": 0.21996654527826837,
+     "d2_width_float": 1.515437162070597e-31,
+     "d2_exact_rational": null,
+     "meta": {
+      "v_iv_float": [
+       -0.7494273672654501,
+       -0.7494273672654501
+      ]
+     }
+    },
+    {
+     "name": "interior_II",
+     "d2_lo_float": 0.04885888197453829,
+     "d2_hi_float": 0.04885888197453829,
+     "d2_width_float": 5.845914393212631e-32,
+     "d2_exact_rational": null,
+     "meta": {
+      "v_iv_float": [
+       0.6128072328056482,
+       0.6128072328056482
+      ]
+     }
+    },
+    {
+     "name": "seam_circle_v_quarter",
+     "d2_lo_float": 0.1935504920071512,
+     "d2_hi_float": 0.1935504920071512,
+     "d2_width_float": 2.3837627946504342e-24,
+     "d2_exact_rational": null,
+     "meta": {
+      "lambda_iv_float": [
+       -0.04978665741427277,
+       -0.04978665741427277
+      ]
+     }
+    },
+    {
+     "name": "seam_circle_v_quarter",
+     "d2_lo_float": 0.055332733710891494,
+     "d2_hi_float": 0.055332733710891494,
+     "d2_width_float": 9.83056888342676e-25,
+     "d2_exact_rational": null,
+     "meta": {
+      "lambda_iv_float": [
+       0.019324106581868217,
+       0.019324106581868217
+      ]
+     }
+    },
+    {
+     "name": "pole_v_minus1",
+     "d2_lo_float": 0.2012695457791017,
+     "d2_hi_float": 0.2012695457791017,
+     "d2_width_float": 0.0,
+     "d2_exact_rational": "27770186209/137975102500",
+     "meta": {
+      "d2_exact": "27770186209/137975102500"
+     }
+    },
+    {
+     "name": "pole_v_plus1",
+     "d2_lo_float": 0.08337480893699645,
+     "d2_hi_float": 0.08337480893699645,
+     "d2_width_float": 0.0,
+     "d2_exact_rational": "11503647809/137975102500",
+     "meta": {
+      "d2_exact": "11503647809/137975102500"
+     }
+    }
+   ],
+   "unique_global_minimizer_name": "interior_II",
+   "unique_global_min_proved_exact_intervals": true,
+   "elapsed_s": 1.128
+  }
+ ],
+ "all_ok": true
+}

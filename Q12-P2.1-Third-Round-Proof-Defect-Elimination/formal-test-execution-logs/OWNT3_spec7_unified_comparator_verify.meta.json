@@ -1,0 +1,39 @@
+{
+ "id": "OWNT3_spec7_unified_comparator_verify",
+ "command": [
+  "python",
+  "-X",
+  "utf8",
+  "-B",
+  "-I",
+  "scripts/unified_comparator_spec_verify.py"
+ ],
+ "cwd": "C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/strict-iff-comparator-unified-spec",
+ "timeout_s": 180,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T15:35:13.571664+00:00",
+ "end_utc": "2026-12-25T15:35:13.723006+00:00",
+ "duration_s": 0.1513,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "OWNT3_spec7_unified_comparator_verify.log",
+ "log_sha256": "ee2126f3be90a1cd9232c588a102eb87fc58ea04115f8d14e77a75a7bc9ed20d",
+ "log_bytes": 517,
+ "files_created": [
+  "unified-comparator-verification.json"
+ ],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {
+  "unified-comparator-verification.json": "2d0c2a472bfdf481e1cc6bfc92e98f675d5337286d19cfea5507ec4e94532ac0"
+ },
+ "modified_file_sha256": {},
+ "saved_artifacts": {
+  "unified-comparator-verification.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNT3_spec7_unified_comparator_verify/f000_unified-comparator-verification.json",
+   "sha256": "2d0c2a472bfdf481e1cc6bfc92e98f675d5337286d19cfea5507ec4e94532ac0",
+   "bytes": 26220
+  }
+ }
+}

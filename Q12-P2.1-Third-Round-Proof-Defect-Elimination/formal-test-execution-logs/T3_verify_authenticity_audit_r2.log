@@ -1,0 +1,5 @@
+=== COMMAND: python -B -X utf8 -I C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/research-evidence-authenticity-audit/scripts/verify_authenticity_audit.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis
+=== START_UTC: 2026-12-25T16:35:04.271620+00:00
+
+{"all_ok": false, "passed": 14, "total": 16, "failed": ["records_cover_all_metas", "md_table_row_count"], "result_sha256": "1ba7fe28f64e2555c437472b617e70d03c96cee59a47e2c3fc41b378a17c8a49"}

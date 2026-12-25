@@ -1,0 +1,62 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -B C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-p1-adjudication-integration-p2-1-research\scripts\verify_complex_algebra_and_comparator.py
+=== CWD: C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-p1-adjudication-integration-p2-1-research\scripts
+=== START_UTC: 2026-12-25T06:48:29.186371+00:00
+
+{
+  "all_ok": true,
+  "head_deg": 36,
+  "torso_degrees": [
+    [
+      1,
+      "1",
+      26
+    ],
+    [
+      1,
+      "0.93",
+      26
+    ],
+    [
+      1,
+      "0.86",
+      26
+    ],
+    [
+      3,
+      "1",
+      26
+    ],
+    [
+      3,
+      "0.93",
+      26
+    ],
+    [
+      3,
+      "0.86",
+      26
+    ],
+    [
+      4,
+      "1",
+      26
+    ],
+    [
+      4,
+      "0.93",
+      26
+    ],
+    [
+      4,
+      "0.86",
+      26
+    ]
+  ],
+  "aux_bounds": [
+    2066,
+    7978
+  ],
+  "ulp_up": "1/1152921504606846976",
+  "rounding_counterexample": true,
+  "elapsed_s": 0.089
+}

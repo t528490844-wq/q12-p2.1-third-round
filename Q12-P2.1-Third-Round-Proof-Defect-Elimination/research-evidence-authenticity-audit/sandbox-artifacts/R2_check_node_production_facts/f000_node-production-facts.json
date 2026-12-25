@@ -1,0 +1,86 @@
+{
+  "kind": "node_production_facts_readonly_verification",
+  "timestamp_utc": "2026-12-25T06:54:14.591Z",
+  "node_version": "v22.23.4",
+  "hashes": {
+    "q12/ruleVersion.js": {
+      "expected": "8e32cc76d3146259cbb9158588113364f8c01d19439e7ff2528fb879ea6e73e4",
+      "actual": "8e32cc76d3146259cbb9158588113364f8c01d19439e7ff2528fb879ea6e73e4",
+      "ok": true
+    },
+    "q12/regions.js": {
+      "expected": "655421d7960ae5afc32559d4a121eeb3ed0bd84b2be0ad91a3ad3dca2970b1d2",
+      "actual": "655421d7960ae5afc32559d4a121eeb3ed0bd84b2be0ad91a3ad3dca2970b1d2",
+      "ok": true
+    },
+    "q12/denseGrid.js": {
+      "expected": "10588c92e46cdb2001e2eef13e058fd1ac0480ba9ef3d2904d5cb265c6a21f0a",
+      "actual": "10588c92e46cdb2001e2eef13e058fd1ac0480ba9ef3d2904d5cb265c6a21f0a",
+      "ok": true
+    },
+    "q12/hash.js": {
+      "expected": "8e5d136522bbf65eb081006a2998af76a05d621b9b78369cf13ed3d0f5624657",
+      "actual": "8e5d136522bbf65eb081006a2998af76a05d621b9b78369cf13ed3d0f5624657",
+      "ok": true
+    },
+    "tests/q12/run_phase1_tests.mjs": {
+      "expected": "e25b9d429a87fe24bc2cf51d17164b4b40644bd02da7b309d428d198e43a01d4",
+      "actual": "e25b9d429a87fe24bc2cf51d17164b4b40644bd02da7b309d428d198e43a01d4",
+      "ok": true
+    },
+    "jarvis/ui/shapes/abstract_humanoid.js": {
+      "expected": "144ab6dfb23a910e71452cde5ae500059bca428c241547ae5620490a1ed74092",
+      "actual": "144ab6dfb23a910e71452cde5ae500059bca428c241547ae5620490a1ed74092",
+      "ok": true
+    }
+  },
+  "hashes_ok": true,
+  "export_counts": {
+    "ruleVersion": 32,
+    "regions": 34
+  },
+  "near_boundary_band_u": 0.004330127018922193,
+  "near_boundary_band_u_hex": "0.011bc779ef0d4e8",
+  "default_region_versions_keys": [
+    "part_regions",
+    "torso_n1",
+    "pelvis_ellipsoid",
+    "head_jaw",
+    "hand_solid_union"
+  ],
+  "default_region_versions_key_count": 5,
+  "tv_near_01": {
+    "p": [
+      0.9956698729810778,
+      0,
+      0
+    ],
+    "sdf": -0.004330127018922214,
+    "sdf_hex": "-0.011bc779ef0d5",
+    "near_boundary_production": false,
+    "near_boundary_with_default_band": false
+  },
+  "tv_near_02": {
+    "p": [
+      1.0043301280189223,
+      0,
+      0
+    ],
+    "sdf": 0.004330128018922297,
+    "sdf_hex": "0.011bc77e3a905",
+    "near_boundary_production": false
+  },
+  "baseline_lock": {
+    "phase0_package": "q12-phase0-baseline-lock",
+    "baseline_zip": "Q12-Engineering-Readiness-r1.2-Evaluated-Integrity.zip",
+    "baseline_zip_sha256": "4f06165a4b8e01afc0288687c3a0cfc756671b465f7e5d2858dae1b2bd5f4a67",
+    "baseline_dir": "q12-engineering-readiness-r1.2-evaluated-integrity"
+  },
+  "checks": {
+    "hashes_ok": true,
+    "exports_32_34": true,
+    "default_versions_5": true,
+    "tv_near_both_false": true,
+    "baseline_zip_sha": true
+  }
+}

@@ -1,0 +1,14 @@
+=== COMMAND: C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe -X utf8 -u -B head_full_boundary_exact_verify.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/HEAD-resultant-degree-proof/scripts
+=== START_UTC: 2026-12-25T07:46:43.714385+00:00
+
+Traceback (most recent call last):
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts\head_full_boundary_exact_verify.py", line 471, in <module>
+    run_query("round3_pu_3_17_pv_neg5_19_pyoff_2_23", F(3, 17), F(-5, 19), F(2, 23)),
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts\head_full_boundary_exact_verify.py", line 402, in run_query
+    seam_ivs, seam_total = make_int_poly_roots_real(C_seam)
+                           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts\head_full_boundary_exact_verify.py", line 229, in make_int_poly_roots_real
+    n = te._ip_variations(te._ip_sturm_chain(pf), l, h)
+TypeError: _ip_variations() takes 2 positional arguments but 3 were given

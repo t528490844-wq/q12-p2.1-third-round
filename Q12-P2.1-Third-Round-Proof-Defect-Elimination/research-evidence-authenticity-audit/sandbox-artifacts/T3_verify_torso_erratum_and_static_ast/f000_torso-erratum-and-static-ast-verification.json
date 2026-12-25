@@ -1,0 +1,98 @@
+{
+ "schema": "q12-t3-torso-erratum-and-static-ast-verification/v1",
+ "all_ok": true,
+ "seam_source_exact_check": [
+  {
+   "yseam": "-3/25",
+   "yseam_float": -0.12,
+   "qp_Rs_exact": "79/500",
+   "regions_R_exact": "79/500",
+   "diff_Rs_minus_R": "0",
+   "equal": true
+  },
+  {
+   "yseam": "1/50",
+   "yseam_float": 0.02,
+   "qp_Rs_exact": "7/50",
+   "regions_R_exact": "7/50",
+   "diff_Rs_minus_R": "0",
+   "equal": true
+  },
+  {
+   "yseam": "9/50",
+   "yseam_float": 0.18,
+   "qp_Rs_exact": "28/125",
+   "regions_R_exact": "17/100",
+   "diff_Rs_minus_R": "27/500",
+   "equal": false
+  },
+  {
+   "yseam": "17/50",
+   "yseam_float": 0.34,
+   "qp_Rs_exact": "28/125",
+   "regions_R_exact": "28/125",
+   "diff_Rs_minus_R": "0",
+   "equal": true
+  }
+ ],
+ "erratum_D_T_SEAM_v2_text": {
+  "target_file": "TORSO-proof-closure/data/torso-prototype-defect-witnesses-v2.json",
+  "target_sha256_unchanged": "ef866ea72a921e79a1ed8d28a3c3d8f03e381f20f0298b6650636ea42bf227ad",
+  "field_corrected_by_reference": "code_logic_defects[0].code_fact (and mathematical_defect mention of omitted 0.02 seam circle)",
+  "reason": "v2 run process started before Edit to torso_prototype_defect_witnesses.py; in-memory string still contained pre-edit erroneous claim about yseam=0.02 (smoothstep(0.05,-0.12,0.02)). The v2 JSON's own seam_radius_source_check[1] proves qp_source_replica_Rs == regions_R_exact == 7/50 (equal=true). Correct statement: ONLY yseam=0.18 is wrong (Rs=28/125 vs R=17/100, diff 27/500); yseam=-0.12, 0.02, 0.34 are exact.",
+  "authoritative_correct_string_in_current_script": true,
+  "current_script_sha256": "b5681d9c0451818d484c1ecd60e7ade0f92d15054733ee16f40b68eaf8326866",
+  "original_json_preserved_unmodified": true
+ },
+ "torso_prototype_defects_verified": [
+  {
+   "id": "D-T-SEAM-RADIUS-PHANTOM",
+   "static_lines": "q12_exact_prototype.py L1155-1167 (specifically L1160-1161)",
+   "runtime_evidence": "3 certified status=OK near=true/cmp=-1 vs independent true near=false/cmp=+1 mismatches in v2 witnesses; plus single-witness delta=0.02 certified true d > 0.022109787383482137 > 0.02 with spy attributing both cmp=-1 votes to phantom R=28/125",
+   "severity": "critical_wrong_near_under_status_OK"
+  },
+  {
+   "id": "D-T-PROTO-POINT-ROOTS-OMITTED",
+   "static_lines": "vendor/torso_exact.py L1314 (call isolate_unit_int returning (intervals, point_roots)); point_roots AST Load count = 0 in torso_lateral_candidates (def L1162); L1318 if l==u body L1321 dead (0 executions in 11 traced runs)",
+   "runtime_evidence": "11 traced runs had n_isolated_point_roots=0 for frac segments so dynamic omission of a nonzero rational root was NOT triggered in those 11 samples (skip_cont=0 too); the static proof that any rational point root returned by isolate_unit_int in frac branch is ignored is unconditional",
+   "severity": "candidate_completeness_broken"
+  },
+  {
+   "id": "D-T-PROTO-UNCUGHT-DENOM-ASSERT",
+   "static_lines": "vendor/torso_exact.py L1236-1238 raise AssertionError('denominator zero inside candidate interval'); q12_exact_prototype.py torso_near L1129-1209 AST Try node count = 0 (no exception wrapper)",
+   "runtime_evidence": "2 full torso_near runs (tau=1/4,yoff=0 and tau=1/3,yoff=0, delta=0.012) terminated by uncaught AssertionError after 50.34s and 58.35s instead of returning structured UNRESOLVED status",
+   "severity": "crash_not_fail_closed_structured"
+  },
+  {
+   "id": "D-T-PROTO-SKIP-NO-COUNTER",
+   "static_lines": "vendor/torso_exact.py L1341 decided='skip', L1363 continue without unresolved increment; status default 'OK' (L1173)",
+   "runtime_evidence": "skip_if_continue_lines [1363] executed 0 times across 11 traced runs (static reachability + missing counter proved by code reading; dynamic occurrence not claimed)",
+   "severity": "latent_silent_drop_path"
+  },
+  {
+   "id": "D-T-PROTO-CMP0-UPPERBOUND",
+   "static_lines": "q12_exact_prototype.py torso_top_curved L1042-1049 best_ub == delta2 -> cmp=0",
+   "runtime_evidence": "code-level inequality logic: best_ub is an upper bound on d_min^2, so best_ub == delta^2 only proves cmp <= 0, not cmp == 0",
+   "severity": "exact_equality_semantics_broken"
+  },
+  {
+   "id": "D-T-PROTO-NONSF-BAILOUT",
+   "static_lines": "vendor/torso_exact.py L1310-1311 ip_squarefree_check (mod prime check squarefree_mod_prime) failure -> UNRESOLVED_NON_SQUAREFREE_RESULTANT with default near=False, cmp=1 residue in dict",
+   "runtime_evidence": "exact Q gcd squarefree factorization IS feasible (T3 integer_gcd audit proved gcd degrees 52/108/142/278), but prototype bails out on modular check",
+   "severity": "unresolved_on_valid_non_squarefree_inputs"
+  },
+  {
+   "id": "D-T-PROTO-SYMPLANE-UNIMPLEMENTED",
+   "static_lines": "vendor/torso_exact.py L1187-1191 px==0 or pz==0 (non-axis) -> UNRESOLVED_SYMMETRY_BRANCH; verified independently only for poly segs 1/3/4 (45/45 checks in separate script)",
+   "runtime_evidence": "fix26 runs 0,1,2 (tau=0, pz=0) returned status UNRESOLVED:...UNRESOLVED_SYMMETRY_BRANCH with near=None, cmp=None",
+   "severity": "unresolved_on_symmetry_planes"
+  }
+ ],
+ "input_file_sha256": {
+  "torso-prototype-defect-witnesses-v2.json": "ef866ea72a921e79a1ed8d28a3c3d8f03e381f20f0298b6650636ea42bf227ad",
+  "torso-lateral-skip-instrument-v2.json": "3c2e1a82a2d8ea8d5ac8903eca143c2110ab1e5c5035abce044ed354b321d8e6",
+  "torso-phantom-seam-certified-counterexample.json": "e776b4fd8e1ea08f4d2da002d5a70096c0ea043d320654d8ad72091bf84ef864",
+  "r2_torso_exact.py": "be47a0378910af49cb1675a0d3674bb296883cc062a05c0ded15b3b9441a9974",
+  "r2_q12_exact_prototype.py": "a293935b6b914068b46531445f04203809a1d26e7e63573d58bee47111e308ba"
+ }
+}

@@ -1,0 +1,8 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -B C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts\head_exact_Q.py
+=== CWD: C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts
+=== START_UTC: 2026-12-25T06:48:08.215457+00:00
+
+piece I first v eval ok, R1 deg=12, R(v) len=1
+{"piece": "I", "deg_R": 128, "deg_R_sf": 33, "max_R1_deg_w": 12, "R_sf_real_roots_all": 5, "R_sf_real_roots_in_piece_domain": 1, "mult_at_-1": 28, "mult_at_+1": 10, "mult_at_seam_1/4": 0, "mult_at_0": 0, "max_coeff_numerator_bits": 516, "isolated_root_interval_count": 2, "isolated_roots_in_piece_domain": 0, "extra_10_nodes_check_ok": true, "elapsed_s": 93.854}
+piece II first v eval ok, R1 deg=12, R(v) len=1
+{"piece": "II", "deg_R": 32, "deg_R_sf": 8, "max_R1_deg_w": 12, "R_sf_real_roots_all": 4, "R_sf_real_roots_in_piece_domain": 2, "mult_at_-1": 10, "mult_at_+1": 10, "mult_at_seam_1/4": 0, "mult_at_0": 0, "max_coeff_numerator_bits": 220, "isolated_root_interval_count": 2, "isolated_roots_in_piece_domain": 0, "extra_10_nodes_check_ok": true, "elapsed_s": 2.45}

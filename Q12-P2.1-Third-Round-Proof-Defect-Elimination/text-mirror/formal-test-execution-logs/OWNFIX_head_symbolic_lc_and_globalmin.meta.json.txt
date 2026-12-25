@@ -1,0 +1,46 @@
+{
+ "id": "OWNFIX_head_symbolic_lc_and_globalmin",
+ "command": [
+  "C:\\Users\\SHAONVDEMENG\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis\\deliver\\v035\\s151\\Q12-P2.1-Third-Round-Proof-Defect-Elimination\\HEAD-resultant-degree-proof\\scripts\\head_symbolic_lc_and_globalmin.py"
+ ],
+ "cwd": "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis\\deliver\\v035\\s151\\Q12-P2.1-Third-Round-Proof-Defect-Elimination\\HEAD-resultant-degree-proof\\scripts",
+ "timeout_s": 180,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T07:22:43.371404+00:00",
+ "end_utc": "2026-12-25T07:22:43.547985+00:00",
+ "duration_s": 0.1766,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "OWNFIX_head_symbolic_lc_and_globalmin.log",
+ "log_sha256": "1f77ee69468ef40e21d9c69b4850407a21b05500da3ce60a35f894d8ad25d968",
+ "log_bytes": 1405,
+ "files_created": [],
+ "files_modified": [
+  "head-global-min-crosscheck.json",
+  "head-symbolic-leading-coefficients.json"
+ ],
+ "files_deleted": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {
+  "head-global-min-crosscheck.json": "6ad47e28e1e8c88efff492ee46afd6ba3d06217c489463393f6c346a5950d237",
+  "head-symbolic-leading-coefficients.json": "d2757be23e7ab360b5948da3fef6d501dda817fa297856154023193dc8f8f8c6"
+ },
+ "saved_artifacts": {
+  "head-global-min-crosscheck.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNFIX_head_symbolic_lc_and_globalmin/f000_head-global-min-crosscheck.json",
+   "sha256": "6ad47e28e1e8c88efff492ee46afd6ba3d06217c489463393f6c346a5950d237",
+   "bytes": 760
+  },
+  "head-symbolic-leading-coefficients.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNFIX_head_symbolic_lc_and_globalmin/f001_head-symbolic-leading-coefficients.json",
+   "sha256": "d2757be23e7ab360b5948da3fef6d501dda817fa297856154023193dc8f8f8c6",
+   "bytes": 1187
+  }
+ }
+}

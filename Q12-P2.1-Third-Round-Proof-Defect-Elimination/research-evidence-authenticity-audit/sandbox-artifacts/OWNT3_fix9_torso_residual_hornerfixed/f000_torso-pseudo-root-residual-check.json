@@ -1,0 +1,146 @@
+{
+ "schema": "q12-t3-torso-pseudo-root-residual/v3",
+ "method": "Decimal 20000 网格提候选区间 -> 精确 ℚ 端点异号与互不重叠 + 精确 Sturm 锚点鸽巢 -> 精确有理二分 u 到 2^-100 -> 精确 S(t) 区间不变量恢复 t* -> 精确 Fraction 区间 Horner 判 E1 是否严格排除 0",
+ "cases": [
+  {
+   "query": "degenerate_axis",
+   "seg": 2,
+   "px": "0",
+   "py": "2/5",
+   "pz": "0",
+   "deg_cur": 180,
+   "expected_open_root_count_sturm_anchor_from_json": 0,
+   "grid_sign_change_interval_count": 0,
+   "exact_rational_sign_change_all_brackets": true,
+   "brackets_strictly_disjoint": true,
+   "pigeonhole_exactly_one_root_per_interval": true,
+   "roots": []
+  },
+  {
+   "query": "degenerate_axis",
+   "seg": 5,
+   "px": "0",
+   "py": "2/5",
+   "pz": "0",
+   "deg_cur": 340,
+   "expected_open_root_count_sturm_anchor_from_json": 0,
+   "grid_sign_change_interval_count": 0,
+   "exact_rational_sign_change_all_brackets": true,
+   "brackets_strictly_disjoint": true,
+   "pigeonhole_exactly_one_root_per_interval": true,
+   "roots": []
+  },
+  {
+   "query": "sample_round2",
+   "seg": 2,
+   "px": "3/10",
+   "py": "2/5",
+   "pz": "1/10",
+   "deg_cur": 180,
+   "expected_open_root_count_sturm_anchor_from_json": 3,
+   "grid_sign_change_interval_count": 3,
+   "exact_rational_sign_change_all_brackets": true,
+   "brackets_strictly_disjoint": true,
+   "pigeonhole_exactly_one_root_per_interval": true,
+   "roots": [
+    {
+     "root_index": 0,
+     "u_iv_float": [
+      0.8106612667034737,
+      0.8106612667034737
+     ],
+     "u_iv_width_float": 6.462348535570529e-31,
+     "t_iv_float": [
+      0.2187043610138562,
+      0.2187043610138562
+     ],
+     "t_iv_width_float": 9.537205084605592e-31,
+     "E1_iv_float": [
+      -4.0207331749905085e-32,
+      4.572949801173051e-32
+     ],
+     "E1_residual_nonzero_proved_exact_interval": false,
+     "meaning_if_true": "在 [0,1] 单调逆分支 t*∈[0,1] 上 E1(t*,u*)≠0 被精确区间证明 => 该结式实根 u* 对该逆分支是消元伪根（其公共根位于 t<0 或 t>1 分支）。",
+     "meaning_if_false": "区间含 0：不能仅凭本区间排除 t* 处 E1=0，需进一步精确代数 gcd/重根判等（如实标未决，绝不伪造 nonzero）。"
+    },
+    {
+     "root_index": 1,
+     "u_iv_float": [
+      0.9909714988662719,
+      0.9909714988662719
+     ],
+     "u_iv_width_float": 6.462348535570529e-31,
+     "t_iv_float": [
+      0.8186850643507868,
+      0.8186850643507868
+     ],
+     "t_iv_width_float": 6.687599138890238e-30,
+     "E1_iv_float": [
+      0.00014089868239486938,
+      0.00014089868239486938
+     ],
+     "E1_residual_nonzero_proved_exact_interval": true,
+     "meaning_if_true": "在 [0,1] 单调逆分支 t*∈[0,1] 上 E1(t*,u*)≠0 被精确区间证明 => 该结式实根 u* 对该逆分支是消元伪根（其公共根位于 t<0 或 t>1 分支）。",
+     "meaning_if_false": "区间含 0：不能仅凭本区间排除 t* 处 E1=0，需进一步精确代数 gcd/重根判等（如实标未决，绝不伪造 nonzero）。"
+    },
+    {
+     "root_index": 2,
+     "u_iv_float": [
+      0.9980184040895037,
+      0.9980184040895037
+     ],
+     "u_iv_width_float": 6.462348535570529e-31,
+     "t_iv_float": [
+      0.9167446754600567,
+      0.9167446754600567
+     ],
+     "t_iv_width_float": 1.3862843739699324e-29,
+     "E1_iv_float": [
+      -9.295768915369627e-30,
+      9.286746174725579e-30
+     ],
+     "E1_residual_nonzero_proved_exact_interval": false,
+     "meaning_if_true": "在 [0,1] 单调逆分支 t*∈[0,1] 上 E1(t*,u*)≠0 被精确区间证明 => 该结式实根 u* 对该逆分支是消元伪根（其公共根位于 t<0 或 t>1 分支）。",
+     "meaning_if_false": "区间含 0：不能仅凭本区间排除 t* 处 E1=0，需进一步精确代数 gcd/重根判等（如实标未决，绝不伪造 nonzero）。"
+    }
+   ]
+  },
+  {
+   "query": "sample_round2",
+   "seg": 5,
+   "px": "3/10",
+   "py": "2/5",
+   "pz": "1/10",
+   "deg_cur": 340,
+   "expected_open_root_count_sturm_anchor_from_json": 1,
+   "grid_sign_change_interval_count": 1,
+   "exact_rational_sign_change_all_brackets": true,
+   "brackets_strictly_disjoint": true,
+   "pigeonhole_exactly_one_root_per_interval": true,
+   "roots": [
+    {
+     "root_index": 0,
+     "u_iv_float": [
+      0.8939354745579773,
+      0.8939354745579773
+     ],
+     "u_iv_width_float": 6.462348535570529e-31,
+     "t_iv_float": [
+      0.20228165586862543,
+      0.20228165586862543
+     ],
+     "t_iv_width_float": 1.5869662741750823e-30,
+     "E1_iv_float": [
+      -0.02566189798534458,
+      -0.02566189798534458
+     ],
+     "E1_residual_nonzero_proved_exact_interval": true,
+     "meaning_if_true": "在 [0,1] 单调逆分支 t*∈[0,1] 上 E1(t*,u*)≠0 被精确区间证明 => 该结式实根 u* 对该逆分支是消元伪根（其公共根位于 t<0 或 t>1 分支）。",
+     "meaning_if_false": "区间含 0：不能仅凭本区间排除 t* 处 E1=0，需进一步精确代数 gcd/重根判等（如实标未决，绝不伪造 nonzero）。"
+    }
+   ]
+  }
+ ],
+ "all_pigeonhole_ok": true,
+ "any_nonzero_residual_certified": true
+}

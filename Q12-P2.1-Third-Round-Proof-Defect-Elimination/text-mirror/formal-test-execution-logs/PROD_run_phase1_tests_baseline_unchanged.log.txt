@@ -1,0 +1,54 @@
+=== COMMAND: node C:\Users\SHAONVDEMENG\Desktop\Jarvis\tests\q12\run_phase1_tests.mjs --out=C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\formal-test-execution-logs\phase1-baseline-run
+=== CWD: C:\Users\SHAONVDEMENG\Desktop\Jarvis
+=== START_UTC: 2026-12-25T06:56:00.827862+00:00
+
+[PASS] TV TV-GRID-01 · dense_index [0,0,0] — 断言 2/2 通过 (0.1 ms)
+[PASS] TV TV-GRID-02 · dense_index [199,0,0] — 断言 1/1 通过 (0.0 ms)
+[PASS] TV TV-GRID-03 · dense_index [0,1,0] — 断言 1/1 通过 (0.0 ms)
+[PASS] TV TV-GRID-04 · dense_index [0,0,1] — 断言 1/1 通过 (0.0 ms)
+[PASS] TV TV-GRID-05 · dense_index [199,299,119] — 断言 2/2 通过 (0.0 ms)
+[PASS] TV TV-GRID-06 · 稠密数组初始零填充与域外永不索引 — 断言 5/5 通过 (25.0 ms)
+[PASS] TV TV-BOUND-01 · half_open_negative_floor — 断言 5/5 通过 (1.7 ms)
+[PASS] TV TV-BOUND-02 · half_open_boundary_next_cell — 断言 5/5 通过 (1.3 ms)
+[PASS] TV TV-BOUND-03 · half_open_boundary_next_cell — 断言 5/5 通过 (0.3 ms)
+[PASS] TV TV-BOUND-04 · float32_both_sides — 断言 5/5 通过 (0.1 ms)
+[PASS] TV TV-BOUND-05 · float32_both_sides — 断言 5/5 通过 (0.2 ms)
+[PASS] TV TV-BOUND-06 · out_of_domain_negative — 断言 7/7 通过 (10.8 ms)
+[PASS] TV TV-BOUND-07 · out_of_domain_upper_exclusive — 断言 7/7 通过 (8.4 ms)
+[PASS] TV TV-BOUND-08 · out_of_domain_upper_exclusive — 断言 7/7 通过 (8.3 ms)
+[PASS] TV TV-BOUND-09 · out_of_domain_upper_exclusive — 断言 7/7 通过 (8.1 ms)
+[PASS] TV TV-BOUND-10 · exact_boundary_zero_subnormal — 断言 5/5 通过 (0.4 ms)
+[PASS] TV TV-BOUND-11 · exact_boundary_zero_subnormal — 断言 5/5 通过 (1.4 ms)
+[PASS] TV TV-PELVIS-01 · pelvis_double_bit — 断言 11/11 通过 (0.6 ms)
+[PASS] TV TV-PELVIS-02 · pelvis_double_bit — 断言 11/11 通过 (0.8 ms)
+[PASS] TV TV-PELVIS-03 · pelvis_only_outside_torso — 断言 11/11 通过 (0.2 ms)
+[PASS] TV TV-PELVIS-04 · 全部 7.2M 体素中心 SHELL/INNER 互斥穷举 — 断言 2/2 通过 (411.2 ms)
+[PASS] TV TV-PELVIS-05 · pelvis_geometry_boundary_degenerate — 断言 12/12 通过 (0.4 ms)
+[PASS] TV TV-CLAV-01 · CLAV–TORSO_INNER ALLOWED 双位 0x44 — 断言 6/6 通过 (0.2 ms)
+[PASS] TV TV-SUB-01 · 指尖冷光仅诊断不置 HAND 父 bit — 断言 5/5 通过 (0.2 ms)
+[PASS] TV TV-SUB-02 · HAND 父 bit 严格来自掌/指/拇指实心并集 — 断言 6/6 通过 (4601.6 ms)
+[PASS] TV TV-DEG-01 · NaN/Inf/null 坐标 → E_INVALID_COORD 且不写网格 — 断言 6/6 通过 (10.8 ms)
+[PASS] TV TV-DEG-02 · 空集合 N=0 null 与 NOT_EVALUABLE_EMPTY_SCOPE — 断言 8/8 通过 (0.2 ms)
+[PASS] TV TV-DEG-03 · 两闭球外切 CONTACT g=0 pen=0 — 断言 8/8 通过 (0.2 ms)
+[PASS] TV TV-DEG-04 · 零厚度 disk 内部为空/闭边界成员/pen=0 无 NaN — 断言 7/7 通过 (0.2 ms)
+[PASS] TV TV-DEG-05 · 两相同零厚度重合表面 CONTACT pen=0 确定性 — 断言 3/3 通过 (0.1 ms)
+[PASS] TV TV-DEG-06 · 头颈 0.03u 精确十进制等号 PASS 无 epsilon — 断言 6/6 通过 (0.6 ms)
+[PASS] TV TV-GRID-07 · EVALUATED 缓存生命周期全流程 — 断言 20/20 通过 (389.3 ms)
+[PASS] TV TV-GRID-08 · EVALUATED 缓存 10 状态合法性检查顺序 — 断言 43/43 通过 (2.4 ms)
+[PASS] T T-01 · 单部件内部归属与量化vs精确区分 — 断言 16/16 通过 (6.6 ms)
+[PASS] T T-02 · 双部件体素中心共享归属 — 断言 8/8 通过 (1.0 ms)
+[PASS] T T-03 · 多部件共享k≥3 — 断言 12/12 通过 (0.8 ms)
+[PASS] T T-04 · 域内未归属/域外/空集合/PARTIAL — 断言 30/30 通过 (3.3 ms)
+[PASS] T T-05 · 边界体素/边界点/float32两侧/strict — 断言 42/42 通过 (350.6 ms)
+[PASS] T T-07 · 嵌套N-1/躯干互斥 — 断言 17/17 通过 (0.3 ms)
+[PASS] T T-11 · 确定性复算/顺序无关/SHA — 断言 28/28 通过 (1884.2 ms)
+[PASS] T T-13 · R3-01编码与primary — 断言 210/210 通过 (19.6 ms)
+[PASS] T T-18 · 非法组合/越界/编码拒绝 — 断言 37/37 通过 (23.4 ms)
+[PASS] T T-19 · shared_part_contrib公式 — 断言 16/16 通过 (1.2 ms)
+========================================================================
+基线完整性：通过（37 成员匹配 37/37，ZIP SHA 4f06165a4b8e01af…）
+必需测试向量：33/33 PASS（断言失败 0）
+必需 T 验收：10/10 PASS（断言失败 0）
+SHA-256 交叉核对：一致
+Phase 1 本次验收测试判定：PASS（全部必需项通过）
+结果 JSON：C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\formal-test-execution-logs\phase1-baseline-run\phase1-test-results.json

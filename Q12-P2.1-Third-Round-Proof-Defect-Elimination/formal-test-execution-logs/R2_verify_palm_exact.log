@@ -1,0 +1,21 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -B C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\10-RESEARCH-VALIDATION\verify_palm_exact.py
+=== CWD: C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\10-RESEARCH-VALIDATION
+=== START_UTC: 2026-12-25T06:48:08.717899+00:00
+
+palm_center_contains_s-1 OK {'sign': -1, 'proof': 'palm_K_structural_zero_plus_taylor_interval'}
+palm_center_far_s-1 OK {'status': 'OK', 'near': False, 'cmp': 1, 'method': 'palm_K_interval_lipschitz_ellipsoid_exact', 'detail': {'terms': 16, 'radius_bound': '0', 'decision': 'center_gt_delta_plus_r'}}
+palm_center_contains_s1 OK {'sign': -1, 'proof': 'palm_K_structural_zero_plus_taylor_interval'}
+palm_center_far_s1 OK {'status': 'OK', 'near': False, 'cmp': 1, 'method': 'palm_K_interval_lipschitz_ellipsoid_exact', 'detail': {'terms': 16, 'radius_bound': '0', 'decision': 'center_gt_delta_plus_r'}}
+membership_vs_float_0 OK {'exact': False, 'Q_float': 5.875228}
+near_vs_float_0 OK {'exact': False, 'float_dist': 0.037767, 'status': 'OK'}
+membership_vs_float_1 OK {'exact': False, 'Q_float': 8.674073}
+near_vs_float_1 OK {'exact': False, 'float_dist': 0.038937, 'status': 'OK'}
+membership_vs_float_2 OK {'exact': False, 'Q_float': 95.164584}
+near_vs_float_2 OK {'exact': False, 'float_dist': 0.262739, 'status': 'OK'}
+membership_vs_float_3 OK {'exact': False, 'Q_float': 1199.992195}
+near_vs_float_3 OK {'exact': False, 'float_dist': 0.860685, 'status': 'OK'}
+membership_vs_float_4 OK {'exact': False, 'Q_float': 182.002946}
+near_vs_float_4 OK {'exact': False, 'float_dist': 0.257286, 'status': 'OK'}
+membership_vs_float_5 OK {'exact': False, 'Q_float': 346.306081}
+near_vs_float_5 OK {'exact': False, 'float_dist': 0.474508, 'status': 'OK'}
+WROTE C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\10-RESEARCH-VALIDATION\results\palm-k-verification.json all_ok= True

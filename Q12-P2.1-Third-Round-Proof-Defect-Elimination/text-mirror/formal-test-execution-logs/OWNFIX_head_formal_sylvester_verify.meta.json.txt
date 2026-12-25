@@ -1,0 +1,29 @@
+{
+ "id": "OWNFIX_head_formal_sylvester_verify",
+ "command": [
+  "C:\\Users\\SHAONVDEMENG\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis\\deliver\\v035\\s151\\Q12-P2.1-Third-Round-Proof-Defect-Elimination\\HEAD-resultant-degree-proof\\scripts\\head_formal_sylvester_verify.py"
+ ],
+ "cwd": "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis\\deliver\\v035\\s151\\Q12-P2.1-Third-Round-Proof-Defect-Elimination\\HEAD-resultant-degree-proof\\scripts",
+ "timeout_s": 1800,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T07:25:08.318778+00:00",
+ "end_utc": "2026-12-25T07:25:10.894485+00:00",
+ "duration_s": 2.5757,
+ "exit_code": 1,
+ "timed_out": false,
+ "log_file": "OWNFIX_head_formal_sylvester_verify.log",
+ "log_sha256": "192445a7727d3df7aa35791214dd366c7fe2d734f2265f29a8291bdb190661fb",
+ "log_bytes": 1732,
+ "files_created": [],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {},
+ "saved_artifacts": {}
+}

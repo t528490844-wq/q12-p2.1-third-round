@@ -1,0 +1,13 @@
+=== COMMAND: C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe -X utf8 -u -B torso_pseudo_root_branch_origin_verify.py
+=== CWD: C://Users//SHAONVDEMENG//Desktop//Jarvis//deliver//v035//s151//Q12-P2.1-Third-Round-Proof-Defect-Elimination//TORSO-proof-closure//scripts
+=== START_UTC: 2026-12-25T07:57:58.018511+00:00
+
+degenerate_axis seg 2 done 0.02
+degenerate_axis seg 5 done 0.07
+sample_round2 seg 2 done 1.23
+  root 0 u~ 0.8106613 {'N_t_negative': (True, 0.0395419), 'M_target_0_1': (True, 0.0134768), 'P_t_above_1': (True, 0.0008714)}
+  root 1 u~ 0.9909715 {'N_t_negative': (True, 0.2891212), 'M_target_0_1': (True, 0.0030108), 'P_t_above_1': (True, 0.0017824)}
+  root 2 u~ 0.9980184 {'N_t_negative': (True, 0.3259167), 'M_target_0_1': (True, 0.0012335), 'P_t_above_1': (True, 0.0010797)}
+sample_round2 seg 5 done 2.34
+  root 0 u~ 0.8939355 {'N_t_negative': (True, 0.0502632), 'M_target_0_1': (True, 0.0335689), 'P_t_above_1': (True, 0.0131122)}
+WROTE C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\data\torso-pseudo-root-branch-origin.json

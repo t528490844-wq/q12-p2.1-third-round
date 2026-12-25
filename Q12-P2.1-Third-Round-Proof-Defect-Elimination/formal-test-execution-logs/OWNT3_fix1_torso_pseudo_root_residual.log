@@ -1,0 +1,12 @@
+=== COMMAND: C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe -X utf8 -u -B torso_pseudo_root_residual_verify.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/TORSO-proof-closure/scripts
+=== START_UTC: 2026-12-25T07:47:12.828755+00:00
+
+Traceback (most recent call last):
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\scripts\torso_pseudo_root_residual_verify.py", line 143, in <module>
+    prev_x, prev_v = Decimal(0), fdec(Decimal(0))
+                                 ~~~~^^^^^^^^^^^^
+  File "C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\TORSO-proof-closure\scripts\torso_pseudo_root_residual_verify.py", line 139, in fdec
+    s = s * xd + c
+        ~~~~~~~^~~
+TypeError: unsupported operand type(s) for +: 'decimal.Decimal' and 'float'

@@ -1,0 +1,6 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -B C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-p1-adjudication-integration-p2-1-research\scripts\verify_hand_capsule_nonconvexity.py
+=== CWD: C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-p1-adjudication-integration-p2-1-research\scripts
+=== START_UTC: 2026-12-25T06:48:29.525826+00:00
+
+{"all_20_segments_nonconvex_certified": true, "count": 20}
+sample segment 0 margins (r^2 - dist^2): P1: True P2: True M (dist^2 - r^2 > 0): True

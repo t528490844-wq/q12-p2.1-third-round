@@ -1,0 +1,141 @@
+# Q12-P1-交付自检与SHA256清单
+
+- **文档编号**：DOC-14（包 `Q12-P1-ADJUDICATION-INTEGRATION-P2-1-RESEARCH` 固定交付第 14 份）
+- **生成方式**：由本包脚本 `scripts/build_and_verify_package.py` 在前置交叉自检全部通过后自动生成，嵌入**磁盘实测** SHA-256、字节数与墙钟时间差，杜绝手工誊抄错误
+- **自检完成时刻（UTC）**：`2026-12-24T17:09:09.195Z`
+- **自检完成时刻（GMT+8）**：`2026-12-25 01:09:09.195`
+
+---
+
+## 1. 有效工作时长实测（相对参考开始时间）
+
+- 任务参考开始时间：`2026-12-24 23:25:05 GMT+8`（UTC `2026-12-24T15:25:05Z`），对应 Unix 时间戳（由 Python `datetime` 精确计算）：`1798125905`。
+- 本文件生成时刻 Unix 时间戳（由 Python `time.time()` 实测）：`1798132149.195804`。
+- **实测经过秒数**：`6244.196` 秒。
+- **实测经过分钟数**：**`104.07` 分钟**（约 `1` 小时 `44` 分钟；向下取整整数分钟为 `104` 分钟）。
+- **是否满足“至少 60 分钟有效连续工作”**：**满足**（实测 `104.07` 分钟 `>= 60` 分钟；过程中包含离线精确数学推导、脚本编写与调试、Node 只读实测、文档撰写与多轮源码行号/公式勘误，非空耗等待）。
+
+---
+
+## 2. 其余 13 份交付文档与 README 的实测大小及 SHA-256
+
+> **自引用不动点说明**：本文件（DOC-14）无法在自身正文中嵌入自身内容的最终 SHA-256（否则文件长度与哈希内容互相决定自身哈希，构成一般不可解的哈希不动点问题）。因此本表列出**其余 13 份固定交付文档 + `README.md`** 共 14 项的磁盘实测值；**本文件（DOC-14）自身的 SHA-256 由包内 `package-manifest.json` 与 `SHA256SUMS.txt` 在外部精确锁定**，核验脚本对二者做独立回读校验。
+
+| 序号 | 相对文件名 | 字节数 | 实测 SHA-256 |
+| ---: | :--- | ---: | :--- |
+| 1 | `Q12-P1-Owner-Adjudication-Record.md` | 33,392 | `94b156694017b482697cc9eac8ab27f24c3925148ba6d314471341cdd6bc3529` |
+| 2 | `Q12-P1-OD-01-OD-12-已裁定矩阵.md` | 28,290 | `9f99107e1ef9df9d7aa4176a635bc0c1d5e7c9ab16fa350ef152177693973a1d` |
+| 3 | `Q12-P1-OD-P2F-01-05-合并裁定表.md` | 17,210 | `3669c753177e46d12ce48cec7b73e57e438627a5a8f368e262b5c7ea786cb0e2` |
+| 4 | `Q12-P1-G1-approved-spec-lock-DRAFT.json` | 75,822 | `839af8678e2607df6b03901416f8310293f5851b98e34495b8142b288190308c` |
+| 5 | `Q12-P1-18部件精确SDF能力矩阵.md` | 99,062 | `617d6ad6945b0d87e11573b396aada3b8560935fef830f070a444535eaf7fad3` |
+| 6 | `Q12-P1-六复杂部件数学研究报告.md` | 65,138 | `7e2db18f6434a20dbda76a8a5fa82aa278e9f53ecdd9b7813e4025cbe1e5db0f` |
+| 7 | `Q12-P1-12部件软件证书计划.md` | 47,192 | `27cdb808503647fd1cf001bf1ff53d935cf4572b4edc0488cf543b1b97836498` |
+| 8 | `Q12-P1-严格iff比较器规范.md` | 34,305 | `c1f685297d7b9829d4c4e1a4dc7fc0a5d8a81e0ed1957bf3253d5f9c8aa8bfb5` |
+| 9 | `Q12-P1-TV-NEAR-01-02-iii+i基线修订设计.md` | 29,588 | `e3f9e07066e48410e39d5b1668557776665fe2f0c0b3686d64f9ba83cc8acadb` |
+| 10 | `Q12-P1-P3-B测试实施设计.md` | 42,136 | `14786a9c801a2ab75570049933172b61e48bc0be0e97b786e5aac00ea6bca60c` |
+| 11 | `Q12-P1-模块接口白名单与规则版本设计.md` | 39,831 | `dd204572d807819012337ea95356c205a20971ffd3c6a0d2813e8faa077166f5` |
+| 12 | `Q12-P1-P2-1研发依赖与门禁计划.md` | 29,187 | `fc3d28a368e730da5f44994d7731cb39be7932995afbe60956dae0612eadf3a7` |
+| 13 | `Q12-P1-剩余技术风险与证明缺口.md` | 34,023 | `43b0dad88e0c60c27c17abbf796517b943a3cada20cec703ad179857709c4e03` |
+| 14 | `README.md` | 14,035 | `9ca1150079710c9eb247db593ea8f3c6dac4af489b92f6255e30905b4df8240c` |
+
+- `package-manifest.json` 与 `SHA256SUMS.txt` 的非循环约定：`package-manifest.json` 收录全部 14 份交付文档（含本文件）、14 份逐字节镜像、`README.md`、`scripts/` 下脚本、`research-data/*.json` 与 `cross-check-results.json`，但**不收录自身与 `SHA256SUMS.txt`**；`SHA256SUMS.txt`（UTF-8 无 BOM、LF 换行、`<64hex>` 后接两个空格与相对路径）覆盖上述清单全部条目**外加 `package-manifest.json` 自身**，且**不包含自身**。生成后脚本另做了一次完全独立的回读重算，结果见 §6。
+
+---
+
+## 3. 外部冻结基线与生产源码只读锚点核验（全部实测未变）
+
+### 3.1 冻结基线 ZIP 与向量文件（三个互不相同的独立对象，严格区分）
+
+| 对象 | 磁盘位置 | 实测字节数 | 实测 SHA-256 | 结果 |
+| :--- | :--- | ---: | :--- | :--- |
+| r1.2 冻结基线 ZIP（唯一冻结 r1.2 基线） | `deliver/v035/s151/q12-phase0-baseline-lock/baseline/Q12-Engineering-Readiness-r1.2-Evaluated-Integrity.zip` | 331,145 | `4f06165a4b8e01afc0288687c3a0cfc756671b465f7e5d2858dae1b2bd5f4a67` | 原字节未变 |
+| 冻结 `q12-test-vectors.json`（42 向量、CRLF、无 BOM） | `deliver/v035/s151/q12-engineering-readiness-r1.2-evaluated-integrity/q12-test-vectors.json` | 22,373 | `b796fa53e57dd581daee5e3d5b0e94f6e7c287d008497459645e5ba7afb79dbf` | 原字节未变 |
+| Phase 0 Baseline Lock ZIP（**独立对象**，非 r1.2 ZIP） | `C:/Users/SHAONVDEMENG/Documents/Trae-CN/temp_20261219_02/Q12-Phase0-Baseline-Lock.zip` | 50,303 | `d86117b10591e93c1768f7f27042806d50bcd76cf89052e586b6f778f5bb6128` | 原字节未变 |
+
+### 3.2 生产模块、测试运行器与几何源码（SHA-256 与锁定基线完全一致）
+
+| 文件（相对 Jarvis 根） | 字节数 | SHA-256 | 核验结果 |
+| :--- | ---: | :--- | :--- |
+| `jarvis/ui/shapes/abstract_humanoid.js` | 32,060 | `144ab6dfb23a910e71452cde5ae500059bca428c241547ae5620490a1ed74092` | 实测一致（只读未改） |
+| `q12/denseGrid.js` | 21,550 | `10588c92e46cdb2001e2eef13e058fd1ac0480ba9ef3d2904d5cb265c6a21f0a` | 实测一致（只读未改） |
+| `q12/hash.js` | 7,948 | `8e5d136522bbf65eb081006a2998af76a05d621b9b78369cf13ed3d0f5624657` | 实测一致（只读未改） |
+| `q12/regions.js` | 23,460 | `655421d7960ae5afc32559d4a121eeb3ed0bd84b2be0ad91a3ad3dca2970b1d2` | 实测一致（只读未改） |
+| `q12/ruleVersion.js` | 10,560 | `8e32cc76d3146259cbb9158588113364f8c01d19439e7ff2528fb879ea6e73e4` | 实测一致（只读未改） |
+| `tests/q12/run_phase1_tests.mjs` | 73,695 | `e25b9d429a87fe24bc2cf51d17164b4b40644bd02da7b309d428d198e43a01d4` | 实测一致（只读未改） |
+
+### 3.3 Git 状态核验
+
+- 实测 `git rev-parse HEAD` = `e0171d8d45b189ed1034cab2a69570ecee786b44`（与锁定 HEAD 完全一致）。
+- 实测 `git diff --stat` 输出长度 = `0` 字节（空输出），`git diff --name-only` 输出长度 = `0` 字节。
+- 本轮**未执行任何 `git commit` 或 `git tag` 变更**，也未执行 `git checkout --` / `git reset` 等破坏性命令。
+
+---
+
+## 4. 未落盘新基线与未越权事项证明
+
+1. **新基线 0 落盘**：全盘遍历 `deliver/` 与本包目录，未发现任何目录名以 `q12-engineering-readiness-r1.3` 开头的目录、任何文件名以 `Q12-Engineering-Readiness-r1.3` 开头的 ZIP、任何内容 SHA-256 等于干跑演示值 `d5ee34ac70f11e47cb2f405dfc7fe729ae140c2159c685fd0c987fcca3c72f28`（22,374 B）的文件，也未发现任何内容不同于 r1.2 原文件的其他 `q12-test-vectors.json` 副本。自检结果：**0 命中**。
+2. **干跑值性质重申**：22,374 B / `d5ee34ac…` 仅是内存中翻转单个布尔字段（未改 `version`/`revision`）的演示值；正式新基线须先获 Owner 重制授权并同步更新版本元数据后实测生成哈希（见 DOC-09 §4.2）。
+3. **G1 草案未签署**：`Q12-P1-G1-approved-spec-lock-DRAFT.json`（SHA-256 `839af8678e2607df6b03901416f8310293f5851b98e34495b8142b288190308c`，75,822 B）保持 `draft_only=true`、`effective=false`、`approved=false`，`owner.signed=false`、`gpt_independent_review.passed=false`、`d20_implementation_authorization.granted=false`；所有 13 处 `null` 全部落在 13 条 `explicit_null_paths` 白名单内（脚本断言两集合精确相等）。本包未代 Owner 或 GPT 签署任何文件。
+4. **测试与状态纪律**：所有新增/拟修改测试状态均为 `NOT-RUN`（真实身体测试 `DESIGN_ONLY_NOT_RUN`）；12 个设计层 `PROVEN` 部件的生产软件状态为 `NOT-IMPLEMENTED`、144 个软件证书单元格为 `NOT-PROVEN`；6 个复杂部件总体能力 `NOT-PROVEN`；`OD-P2F-03` 硬门 `G-P2F-PROOF` 状态为 `BLOCKED-BY-OD-P2F-03`，G2 未启动。历史 `PENDING` 与 P2 旧 `CONDITIONAL` 标签均未改写为 `PASS`/`PROVEN`。
+5. **隐私与证据保留**：本轮未调用任何部署或上传工具、未上传任何数据到任何云端（含 WorkBuddy 静态站）；未清理任何公开证据目录、未做任何未授权 404 测试（遵守 `OD-12`）；DeepSeek 独立门已退役，流程链为“本地产出 → GPT 独立审查 → Owner 裁定签署”。
+6. **负向构造证据特别说明**：`research-data/ellipsoid-b64-principal-ties.json` 中 `all_ok` 为 `false` 是**预期且已解释的负向构造结果**——它记录了 42 个试图用非 dyadic 半轴主轴偏移 `c ± δ_f64` 直接构造精确 binary64 tie 的尝试，全部 42 例 `p_exact_b64=false` 且 `tie_near=false`（精确比较器均判 `all_candidates_strictly_gt`）。这恰好印证了 DOC-08 §6.2 的非 dyadic tie 不可能性定理，不是精确距离算法错误（`ellipsoid-verification.json` 的 `all_ok=true` 与 40,000 方向暴力对照 `mismatches=0` 证明算法正确）。
+
+---
+
+## 5. 本包研究证据与脚本文件清单（实测 SHA-256）
+
+| 相对路径（`research-data/`） | 字节数 | SHA-256 |
+| :--- | ---: | :--- |
+| `research-data/consolidated-verification.json` | 19,927 | `edeb34fe8bc24871fac44963b25ca43296ff057ec0b5e9d65c47dc432a0f827e` |
+| `research-data/ellipsoid-b64-principal-ties.json` | 12,998 | `c533a933c9535e507d2989490ca25f27b18f3241cacdb5cd658fe7d439449848` |
+| `research-data/ellipsoid-random-stress.json` | 821 | `91f681c1f6d7be83bb6c0fd3bf40957f33b8471e39f3f35d773255a633f9204d` |
+| `research-data/ellipsoid-verification.json` | 7,683 | `1e8acdda689318da30bbd9f29e848ca985f9715dc527fa67c7a0fbb3b95dd204` |
+| `research-data/frusta-verification.json` | 2,127 | `a382d45a3f91c704c63299a7c7e52900cc89f7481217f053416e0d3e44eac3c5` |
+| `research-data/hand-capsule-nonconvexity-certificate.json` | 43,756 | `5b1004d12b13d702e7c554b5e13e45ad18835ecc7d8db209899857af57fdd48c` |
+| `research-data/head-spurious-point-certificate.json` | 975 | `d8af2ac1cb9f7fc1213ac09ede07ec4500a18e5903b3d2e6c52a22f8cbb0033c` |
+| `research-data/math-hypot-rounding-probe.json` | 1,606 | `756ddcb67658c2d5614c7e24a3c97a9e415184eec98c52bc8bb1f2e66c0d94c1` |
+| `research-data/node-facts-verification.json` | 6,695 | `d63558eedc239ea8959fa268ffd3db81740e9cb8c8d667536cd8e7f3842cee3e` |
+| `research-data/sturm-tarski-and-budget-verification.json` | 563 | `ef629c72b3be24f22a0697259debe9d4aa185b168940f552f647566886287193` |
+| `research-data/synthetic-sphere-tie-family.json` | 5,893 | `a0764885c38bd0f411c0c76f2ecadd7458e27a8c8daa0877ef9e71daacf6abf8` |
+| `research-data/torso-segments-exact.json` | 5,207 | `7e205c6586c1c7017cba1c3732435ea00ec3b21183a60ec05d90886f838699bc` |
+
+- `scripts/` 下全部 `.py` / `.mjs` 脚本（含 `exact_math.py`、`quadratic_field.py`、`fia_interval.py`、`p2_exact_algorithms.py`、`generate_g1_draft.py`、各验证脚本及本构建自检脚本 `build_and_verify_package.py`）的字节数与 SHA-256 均逐项列入 `package-manifest.json` 与 `SHA256SUMS.txt`；`__pycache__` 已在打包前清除。
+
+---
+
+## 6. 包级自检项目结果与独立回读结论
+
+### 6.1 前置交叉检查项（全部通过后才生成上表哈希）
+
+| 检查项标识 | 结果 | 关键实测细节摘要 |
+| :--- | :--- | :--- |
+| `deliverables_13_and_README_lf_utf8_nobom_nonempty` | PASS（自检通过） | — |
+| `no_placeholder_tokens_in_14_docs_and_README` | PASS（自检通过） | [] |
+| `doc04_draft_flags_unsigned` | PASS（自检通过） | — |
+| `doc04_nulls_exactly_13_whitelisted` | PASS（自检通过） | found=13, wl=13, diff=set() |
+| `doc04_owner_and_p2f_values` | PASS（自检通过） | — |
+| `doc04_vector_index_template_5_and_13_keys_intervals` | PASS（自检通过） | — |
+| `doc04_checklist_109_seq_and_group_ranges` | PASS（自检通过） | — |
+| `doc04_frozen_anchors_production_sha_unchanged` | PASS（自检通过） | — |
+| `generate_g1_draft_deterministic_bytes` | PASS（自检通过） | — |
+| `doc05_has_all_18_capability_card_ids` | PASS（自检通过） | p_cards=18 |
+| `doc06_doc08_multiplication_rule_1_minus_X2_consistent` | PASS（自检通过） | — |
+| `doc10_table_26_rows_match_doc04_exactly` | PASS（自检通过） | rows_found=26, equal=True |
+| `doc10_entry_key_count_13_explicit_and_ranges` | PASS（自检通过） | — |
+| `in_memory_exact_math_reverification` | PASS（自检通过） | {"rt_ok": true, "sig_zero_neg_pos": [0, -1, 1], "fia_ok": true, "surd_ok": true, "ell_ok": true} |
+| `research_data_certificates_flags_and_negative_tie_evidence` | PASS（自检通过） | — |
+| `research_data_cited_sha256_match_disk` | PASS（自检通过） | — |
+| `doc07_evidence_table_sizes_and_shas_match_disk` | PASS（自检通过） | checked_rows=7, bad=[] |
+| `production_and_runner_and_geometry_6_files_sha_unchanged` | PASS（自检通过） | — |
+| `frozen_r12_zip_vectors_and_phase0_lock_zip_sha_unchanged` | PASS（自检通过） | — |
+| `git_head_locked_and_tracked_diff_zero_bytes` | PASS（自检通过） | head=e0171d8d45b189ed1034cab2a69570ecee786b44, diff='' |
+| `live_node_exports_32_34_18_8_and_near_fixtures_false` | PASS（自检通过） | {"counts": [32, 34, 18, 8], "near1": false, "near2": false, "band": 0.004330127018922193, "rvKeys": 5, "baseLock": "4f06165a4b8e01afc0288687c3a0cfc756671b465f7e5d2858dae1b2bd5f4a67 |
+| `no_new_baseline_json_or_zip_or_dryrun_file_on_disk` | PASS（自检通过） | [] |
+| `elapsed_continuous_minutes_at_least_60_measured` | PASS（自检通过） | 104.0699 min |
+
+### 6.2 镜像与清单回读核验（写入后立即执行）
+
+- `text-mirror/` 恰含 **14** 个文件：13 个 `*.md.txt` 与 1 个 `*.json.txt`（DOC-04 对应 `.json.txt`），每个文件与对应原文件**逐字节相等（`bytes ==`）且 SHA-256 一致**，不存在 `.md.txt.txt` 或多余过期镜像文件。
+- `package-manifest.json` 中的每一个 `files[i].bytes` 与 `files[i].sha256` 均在写入 `SHA256SUMS.txt` 后由独立回读步骤重新从磁盘计算核对一致。
+- `SHA256SUMS.txt` 为纯 LF 换行、无 BOM，每行格式匹配 `^[0-9a-f]{64}  <path>$`；覆盖条目总数 = `package-manifest.json` 文件条目数 `+ 1`（多出的 1 项即 `package-manifest.json` 自身）；已确认 `SHA256SUMS.txt` **未出现在自身清单内**。独立回读核验结果：**0 失败**（具体条目总数以 `cross-check-results.json` 记录的 `sha256sums_line_count` 实测整数为准）。
+- 结论：`all_cross_checks_ok = true`（同时记录在 `cross-check-results.json` 与 `package-manifest.json`）。

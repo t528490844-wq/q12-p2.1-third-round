@@ -1,0 +1,37 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -u -B C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts\head_symbolic_lc_and_globalmin.py
+=== CWD: C:\Users\SHAONVDEMENG\Desktop\Jarvis\deliver\v035\s151\Q12-P2.1-Third-Round-Proof-Defect-Elimination\HEAD-resultant-degree-proof\scripts
+=== START_UTC: 2026-12-25T07:22:43.371404+00:00
+
+I max deg v/w/r A: 6 2 4 B: 7 1 4
+  lc_r4_A_eq: {'w^1*r^4*dz^1': '37944/78125', 'v^1*w^1*r^4*dz^1': '5952/78125', 'v^2*w^1*r^4*dz^1': '-8928/78125', 'v^3*w^1*r^4*dz^1': '-7936/78125'}
+  lc_r4_B_eq (w^0, p-independent) terms: {}
+II max deg v/w/r A: 0 2 4 B: 1 1 4
+  lc_r4_A_eq: {'w^1*r^4*dz^1': '62/125'}
+  lc_r4_B_eq (w^0, p-independent) terms: {}
+candidates: [
+ {
+  "type": "algebraic_interior_root_piece_I",
+  "v": -0.07123562581733074,
+  "min_d2_on_cross_section": 0.048471253327680305
+ },
+ {
+  "type": "algebraic_interior_root_piece_II",
+  "v": 0.2705506924340502,
+  "min_d2_on_cross_section": 0.04158246463381248
+ },
+ {
+  "type": "seam_v=1/4",
+  "v": 0.25,
+  "min_d2_on_cross_section": 0.04160271607443275
+ },
+ {
+  "type": "pole_jy=-1",
+  "v": -1.0,
+  "min_d2_on_cross_section": 0.151903208834362
+ },
+ {
+  "type": "pole_jy=+1",
+  "v": 1.0,
+  "min_d2_on_cross_section": 0.10320755666044892
+ }
+]

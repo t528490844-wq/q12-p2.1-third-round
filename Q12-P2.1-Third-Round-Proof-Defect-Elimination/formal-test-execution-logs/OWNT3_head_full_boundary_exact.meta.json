@@ -1,0 +1,29 @@
+{
+ "id": "OWNT3_head_full_boundary_exact",
+ "command": [
+  "C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "head_full_boundary_exact_verify.py"
+ ],
+ "cwd": "C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/HEAD-resultant-degree-proof/scripts",
+ "timeout_s": 300,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T07:46:43.714385+00:00",
+ "end_utc": "2026-12-25T07:46:45.015401+00:00",
+ "duration_s": 1.301,
+ "exit_code": 1,
+ "timed_out": false,
+ "log_file": "OWNT3_head_full_boundary_exact.log",
+ "log_sha256": "2184523b2f8f95943c9ca8c748a7516fa15c017693d375c79e5f208591007a79",
+ "log_bytes": 1432,
+ "files_created": [],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {},
+ "modified_file_sha256": {},
+ "saved_artifacts": {}
+}

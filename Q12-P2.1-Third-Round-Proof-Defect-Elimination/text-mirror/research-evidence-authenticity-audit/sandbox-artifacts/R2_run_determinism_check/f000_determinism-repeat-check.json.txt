@@ -1,0 +1,34 @@
+{
+  "kind": "prototype_determinism_repeat_check",
+  "timestamp_utc": "2026-12-25T06:48:49Z",
+  "case_count": 6,
+  "all_identical": true,
+  "cases": [
+    {
+      "name": "P18_vertex_tie",
+      "identical": true
+    },
+    {
+      "name": "P2_cap_tie",
+      "identical": true
+    },
+    {
+      "name": "P3_clav",
+      "identical": true
+    },
+    {
+      "name": "P1_head_pole",
+      "identical": true
+    },
+    {
+      "name": "P17_palm_tie",
+      "identical": true
+    },
+    {
+      "name": "P7_torso_poly_candidates",
+      "identical": true
+    }
+  ],
+  "canonical_sha256_run1": "0abb136a19163d5fd9801873c41822b81d18cc56c048ed35889abc2cea4a21e2",
+  "canonical_sha256_run2": "0abb136a19163d5fd9801873c41822b81d18cc56c048ed35889abc2cea4a21e2"
+}

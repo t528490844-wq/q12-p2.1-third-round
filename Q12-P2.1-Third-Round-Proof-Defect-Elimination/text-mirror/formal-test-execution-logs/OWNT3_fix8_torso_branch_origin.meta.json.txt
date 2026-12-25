@@ -1,0 +1,39 @@
+{
+ "id": "OWNT3_fix8_torso_branch_origin",
+ "command": [
+  "C:/Users/SHAONVDEMENG/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe",
+  "-X",
+  "utf8",
+  "-u",
+  "-B",
+  "torso_pseudo_root_branch_origin_verify.py"
+ ],
+ "cwd": "C://Users//SHAONVDEMENG//Desktop//Jarvis//deliver//v035//s151//Q12-P2.1-Third-Round-Proof-Defect-Elimination//TORSO-proof-closure//scripts",
+ "timeout_s": 600,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T07:57:58.018511+00:00",
+ "end_utc": "2026-12-25T07:58:00.507501+00:00",
+ "duration_s": 2.489,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "OWNT3_fix8_torso_branch_origin.log",
+ "log_sha256": "ed78375b087a893adadfef780bd5c288adb07f3205cead16af682ace300fcdd0",
+ "log_bytes": 1156,
+ "files_created": [
+  "data/torso-pseudo-root-branch-origin.json"
+ ],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {
+  "data/torso-pseudo-root-branch-origin.json": "0f64c41a74e206d1c9240d74ed1d6df8c440759b4cf9b394f15b0aa176c8e5f7"
+ },
+ "modified_file_sha256": {},
+ "saved_artifacts": {
+  "data/torso-pseudo-root-branch-origin.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/OWNT3_fix8_torso_branch_origin/f000_torso-pseudo-root-branch-origin.json",
+   "sha256": "0f64c41a74e206d1c9240d74ed1d6df8c440759b4cf9b394f15b0aa176c8e5f7",
+   "bytes": 5200
+  }
+ }
+}

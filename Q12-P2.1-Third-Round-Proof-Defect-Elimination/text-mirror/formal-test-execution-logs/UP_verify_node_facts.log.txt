@@ -1,0 +1,22 @@
+=== COMMAND: node C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-p1-adjudication-integration-p2-1-research\scripts\verify_node_facts.mjs
+=== CWD: C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-p1-adjudication-integration-p2-1-research\scripts
+=== START_UTC: 2026-12-25T06:48:37.768110+00:00
+
+warning: in the working copy of 'jarvis/ui/shapes/abstract_humanoid.js', LF will be replaced by CRLF the next time Git touches it
+node:fs:560
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open 'C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\q12-phase0-baseline-lock\baseline\Q12-Engineering-Readiness-r1.2-Evaluated-Integrity.zip'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at sha256File (file:///C:/Users/SHAONVDEMENG/AppData/Local/Temp/q12t3sbx/fakeJ/deliver/v035/s151/q12-p1-adjudication-integration-p2-1-research/scripts/verify_node_facts.mjs:19:16)
+    at Array.map (<anonymous>)
+    at file:///C:/Users/SHAONVDEMENG/AppData/Local/Temp/q12t3sbx/fakeJ/deliver/v035/s151/q12-p1-adjudication-integration-p2-1-research/scripts/verify_node_facts.mjs:111:5 {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\SHAONVDEMENG\\AppData\\Local\\Temp\\q12t3sbx\\fakeJ\\deliver\\v035\\s151\\q12-phase0-baseline-lock\\baseline\\Q12-Engineering-Readiness-r1.2-Evaluated-Integrity.zip'
+}
+
+Node.js v22.23.4

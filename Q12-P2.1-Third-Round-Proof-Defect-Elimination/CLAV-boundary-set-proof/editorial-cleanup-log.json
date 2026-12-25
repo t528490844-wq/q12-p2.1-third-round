@@ -1,0 +1,11 @@
+{
+ "reason": "Editorial cleanup only: remove conversational self-exploration prose in CLAV proof lines 34-47 and summary halfplane note; mathematical conclusion (exact boundary identity, uniqueness of I0 usage, counterexamples) unchanged and strengthened.",
+ "before_md_sha256": "68cc242072ced43d9b95204dbb94e4d3c35404aa06c54ffa334afe8ee64b1c54",
+ "after_md_sha256": "5b618313acf8cddba76d009ac1412bf1c18297bcce30f42011af50e1dcb08c1f",
+ "before_summary_sha256": "f1f9cbe9e32198ed2d52f0a62a51f16c59c31021a6d83ba360046953b5e39d09",
+ "after_summary_sha256": "0a0324601a83fd34e1c94816b4a4306711af59c376c22635db37f9d9dbb670d0",
+ "archived_originals": [
+  "CLAV-boundary-set-proof/history_superseded/CLAV-report-pre-editorial-cleanup.md",
+  "CLAV-boundary-set-proof/history_superseded/clav-closure-summary-pre-editorial-cleanup.json"
+ ]
+}

@@ -1,0 +1,50 @@
+=== COMMAND: C:\Users\SHAONVDEMENG\.workbuddy-ai\binaries\python\versions\3.13.12\python.exe -X utf8 -B C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\10-RESEARCH-VALIDATION\verify_torso_symmetry.py
+=== CWD: C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\10-RESEARCH-VALIDATION
+=== START_UTC: 2026-12-25T06:54:13.348279+00:00
+
+seg1_c1_px0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg1_c1_pz0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg1_c1_px0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.098735, 'n': 3}
+seg1_c1_pz0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.096898, 'n': 3}
+seg1_c1_pz0_far_inside_x OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.128344, 'n': 3}
+seg1_c93/100_px0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg1_c93/100_pz0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg1_c93/100_px0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.098899, 'n': 3}
+seg1_c93/100_pz0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.097283, 'n': 3}
+seg1_c93/100_pz0_far_inside_x OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.119525, 'n': 3}
+seg1_c43/50_px0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg1_c43/50_pz0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg1_c43/50_px0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.099053, 'n': 3}
+seg1_c43/50_pz0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.097649, 'n': 3}
+seg1_c43/50_pz0_far_inside_x OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.110649, 'n': 3}
+seg3_c1_px0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg3_c1_pz0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg3_c1_px0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.098555, 'n': 3}
+seg3_c1_pz0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.096485, 'n': 3}
+seg3_c1_pz0_far_inside_x OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.094379, 'n': 3}
+seg3_c93/100_px0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg3_c93/100_pz0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg3_c93/100_px0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.098743, 'n': 3}
+seg3_c93/100_pz0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.096918, 'n': 3}
+seg3_c93/100_pz0_far_inside_x OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.087898, 'n': 3}
+seg3_c43/50_px0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg3_c43/50_pz0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg3_c43/50_px0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.098919, 'n': 3}
+seg3_c43/50_pz0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.097329, 'n': 3}
+seg3_c43/50_pz0_far_inside_x OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.081376, 'n': 3}
+seg4_c1_px0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg4_c1_pz0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg4_c1_px0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.099306, 'n': 3}
+seg4_c1_pz0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.098266, 'n': 3}
+seg4_c1_pz0_far_inside_x OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.091398, 'n': 3}
+seg4_c93/100_px0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg4_c93/100_pz0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg4_c93/100_px0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.099397, 'n': 3}
+seg4_c93/100_pz0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.098487, 'n': 3}
+seg4_c93/100_pz0_far_inside_x OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.08504, 'n': 3}
+seg4_c43/50_px0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg4_c43/50_pz0_boundary OK {'status': 'OK', 'cmp': -1, 'n': 3}
+seg4_c43/50_px0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.099484, 'n': 3}
+seg4_c43/50_pz0_far OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.098696, 'n': 3}
+seg4_c43/50_pz0_far_inside_x OK {'status': 'OK', 'cmp': 1, 'brute_dist': 0.078646, 'n': 3}
+WROTE C:\Users\SHAONVDEMENG\AppData\Local\Temp\q12t3sbx\fakeJ\deliver\v035\s151\Q12-P2.1-PROOF-COMPLETION-AND-G2-READINESS\10-RESEARCH-VALIDATION\results\torso-symmetry-verification.json all_ok= True

@@ -1,0 +1,1060 @@
+{
+  "schema": "q12-t3-boundary-suite-test-results/v1",
+  "deterministic_no_timestamp_no_random_seed": true,
+  "python_version": "3.13.14",
+  "node_version_from_probe": "v22.23.4",
+  "node_subprocess_exit_code": 0,
+  "total_categories": 22,
+  "categories_all_pass": true,
+  "total_assertions": 108,
+  "passed_assertions": 108,
+  "failed_assertions": [],
+  "all_ok": true,
+  "counterexamples_22_json_sha256": "986cdefbcf7923ba5a4c72dc2215d9c9829bfe5701f334ccec2a1d2b4af32404",
+  "per_category_summary": [
+    {
+      "index": 1,
+      "category_name": "精确边界",
+      "assertions": 17,
+      "passed": 17,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-01"
+      ]
+    },
+    {
+      "index": 2,
+      "category_name": "`d=δ`",
+      "assertions": 9,
+      "passed": 9,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-02"
+      ]
+    },
+    {
+      "index": 3,
+      "category_name": "极近边界",
+      "assertions": 4,
+      "passed": 4,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-03"
+      ]
+    },
+    {
+      "index": 4,
+      "category_name": "对称点",
+      "assertions": 5,
+      "passed": 5,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-04"
+      ]
+    },
+    {
+      "index": 5,
+      "category_name": "多最近点",
+      "assertions": 2,
+      "passed": 2,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-05"
+      ]
+    },
+    {
+      "index": 6,
+      "category_name": "相切",
+      "assertions": 4,
+      "passed": 4,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-06"
+      ]
+    },
+    {
+      "index": 7,
+      "category_name": "重根",
+      "assertions": 4,
+      "passed": 4,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-07"
+      ]
+    },
+    {
+      "index": 8,
+      "category_name": "偶数重根",
+      "assertions": 3,
+      "passed": 3,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-08"
+      ]
+    },
+    {
+      "index": 9,
+      "category_name": "退化多项式",
+      "assertions": 4,
+      "passed": 4,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-09"
+      ]
+    },
+    {
+      "index": 10,
+      "category_name": "消元伪根",
+      "assertions": 3,
+      "passed": 3,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-10"
+      ]
+    },
+    {
+      "index": 11,
+      "category_name": "分母为零",
+      "assertions": 3,
+      "passed": 3,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-11"
+      ]
+    },
+    {
+      "index": 12,
+      "category_name": "分支切换",
+      "assertions": 3,
+      "passed": 3,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-12"
+      ]
+    },
+    {
+      "index": 13,
+      "category_name": "内部遮挡",
+      "assertions": 3,
+      "passed": 3,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-13"
+      ]
+    },
+    {
+      "index": 14,
+      "category_name": "非凸几何",
+      "assertions": 3,
+      "passed": 3,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-14"
+      ]
+    },
+    {
+      "index": 15,
+      "category_name": "部件交界",
+      "assertions": 2,
+      "passed": 2,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-15"
+      ]
+    },
+    {
+      "index": 16,
+      "category_name": "极端坐标",
+      "assertions": 4,
+      "passed": 4,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-16"
+      ]
+    },
+    {
+      "index": 17,
+      "category_name": "超越函数敏感输入",
+      "assertions": 6,
+      "passed": 6,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-17"
+      ]
+    },
+    {
+      "index": 18,
+      "category_name": "binary64 舍入敏感输入",
+      "assertions": 4,
+      "passed": 4,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-18"
+      ]
+    },
+    {
+      "index": 19,
+      "category_name": "非法输入",
+      "assertions": 5,
+      "passed": 5,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-19"
+      ]
+    },
+    {
+      "index": 20,
+      "category_name": "NaN",
+      "assertions": 4,
+      "passed": 4,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-20"
+      ]
+    },
+    {
+      "index": 21,
+      "category_name": "Infinity",
+      "assertions": 2,
+      "passed": 2,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-21"
+      ]
+    },
+    {
+      "index": 22,
+      "category_name": "溢出和下溢风险",
+      "assertions": 4,
+      "passed": 4,
+      "all_pass": true,
+      "test_case_ids": [
+        "BC-22"
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "category_index": 0,
+      "test_id": "NODE-ENV",
+      "assertion_name": "node_esm_subprocess_exit_0_and_json_parse",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "sphere_R_exact_fraction",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "delta_f64_hex_matches_144_and_spec_fraction",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "sphere_tie_json_all_ok_and_12_ties",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "boundary_point_exact_d0_cmp_neg1_axis_x_1",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "boundary_point_exact_d0_cmp_neg1_axis_x_1",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "boundary_point_exact_d0_cmp_neg1_axis_x_-1",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "boundary_point_exact_d0_cmp_neg1_axis_x_-1",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "boundary_point_exact_d0_cmp_neg1_axis_y_1",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "boundary_point_exact_d0_cmp_neg1_axis_y_1",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "boundary_point_exact_d0_cmp_neg1_axis_y_-1",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "boundary_point_exact_d0_cmp_neg1_axis_y_-1",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "boundary_point_exact_d0_cmp_neg1_axis_z_1",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "boundary_point_exact_d0_cmp_neg1_axis_z_1",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "boundary_point_exact_d0_cmp_neg1_axis_z_-1",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "boundary_point_exact_d0_cmp_neg1_axis_z_-1",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "all_12_axial_tie_records_boundary_distance_exactly_delta",
+      "passed": true
+    },
+    {
+      "category_index": 1,
+      "test_id": "BC-01",
+      "assertion_name": "delt_exact_rde_boundary_Q_eq_1",
+      "passed": true
+    },
+    {
+      "category_index": 2,
+      "test_id": "BC-02",
+      "assertion_name": "inner_offset_12_exact_d_eq_delta",
+      "passed": true
+    },
+    {
+      "category_index": 2,
+      "test_id": "BC-02",
+      "assertion_name": "r_minus_delta_is_exact_dyadic_float_hex",
+      "passed": true
+    },
+    {
+      "category_index": 2,
+      "test_id": "BC-02",
+      "assertion_name": "r_plus_delta_is_exact_dyadic_float_hex",
+      "passed": true
+    },
+    {
+      "category_index": 2,
+      "test_id": "BC-02",
+      "assertion_name": "historical_key_scalar_label_holds_x_minus_delta_for_inner",
+      "passed": true
+    },
+    {
+      "category_index": 2,
+      "test_id": "BC-02",
+      "assertion_name": "inner_tie_cmp_0_near_true_side_neg1",
+      "passed": true
+    },
+    {
+      "category_index": 2,
+      "test_id": "BC-02",
+      "assertion_name": "outer_tie_cmp_0_near_true_side_plus1",
+      "passed": true
+    },
+    {
+      "category_index": 2,
+      "test_id": "BC-02",
+      "assertion_name": "delta_f64_minus_delta_dec_exact_diff",
+      "passed": true
+    },
+    {
+      "category_index": 2,
+      "test_id": "BC-02",
+      "assertion_name": "delta_f64_minus_delta_dec_positive_and_nonzero",
+      "passed": true
+    },
+    {
+      "category_index": 2,
+      "test_id": "BC-02",
+      "assertion_name": "two_delta_definitions_not_interchangeable",
+      "passed": true
+    },
+    {
+      "category_index": 3,
+      "test_id": "BC-03",
+      "assertion_name": "both_exact_distances_differ_from_delta_by_2pow_minus70",
+      "passed": true
+    },
+    {
+      "category_index": 3,
+      "test_id": "BC-03",
+      "assertion_name": "binary64_rounding_collapses_both_to_delta",
+      "passed": true
+    },
+    {
+      "category_index": 3,
+      "test_id": "BC-03",
+      "assertion_name": "exact_dyadic_comparison_recovers_plus1_and_minus1",
+      "passed": true
+    },
+    {
+      "category_index": 3,
+      "test_id": "BC-03",
+      "assertion_name": "naive_float_cmp_misclassifies_d_plus_as_near",
+      "passed": true
+    },
+    {
+      "category_index": 4,
+      "test_id": "BC-04",
+      "assertion_name": "mirror_ellipsoid_Q_invariant_pt0",
+      "passed": true
+    },
+    {
+      "category_index": 4,
+      "test_id": "BC-04",
+      "assertion_name": "sphere_boundary_distance_mirror_equal_pt0",
+      "passed": true
+    },
+    {
+      "category_index": 4,
+      "test_id": "BC-04",
+      "assertion_name": "mirror_ellipsoid_Q_invariant_pt1",
+      "passed": true
+    },
+    {
+      "category_index": 4,
+      "test_id": "BC-04",
+      "assertion_name": "sphere_boundary_distance_mirror_equal_pt1",
+      "passed": true
+    },
+    {
+      "category_index": 4,
+      "test_id": "BC-04",
+      "assertion_name": "rotY_first_coord_antisym_second_same_check_via_exact_linear_combination_identity",
+      "passed": true
+    },
+    {
+      "category_index": 5,
+      "test_id": "BC-05",
+      "assertion_name": "center_point_all_boundary_points_equidistant_R",
+      "passed": true
+    },
+    {
+      "category_index": 5,
+      "test_id": "BC-05",
+      "assertion_name": "two_distinct_circle_nearest_points_have_identical_exact_d2",
+      "passed": true
+    },
+    {
+      "category_index": 6,
+      "test_id": "BC-06",
+      "assertion_name": "external_tangency_exact_center_distance_r1_plus_r2",
+      "passed": true
+    },
+    {
+      "category_index": 6,
+      "test_id": "BC-06",
+      "assertion_name": "tangent_point_lies_on_both_sphere_boundaries_exactly",
+      "passed": true
+    },
+    {
+      "category_index": 6,
+      "test_id": "BC-06",
+      "assertion_name": "tangent_point_cmp_minus1_and_outward_point_cmp_depends_delta",
+      "passed": true
+    },
+    {
+      "category_index": 6,
+      "test_id": "BC-06",
+      "assertion_name": "internal_tangency_center_offset_exact",
+      "passed": true
+    },
+    {
+      "category_index": 7,
+      "test_id": "BC-07",
+      "assertion_name": "squarefree_part_degree_drops_from_3_to_2",
+      "passed": true
+    },
+    {
+      "category_index": 7,
+      "test_id": "BC-07",
+      "assertion_name": "sturm_distinct_root_count_in_0_4_is_2",
+      "passed": true
+    },
+    {
+      "category_index": 7,
+      "test_id": "BC-07",
+      "assertion_name": "double_root_tangent_point_1_not_lost_by_squarefree",
+      "passed": true
+    },
+    {
+      "category_index": 7,
+      "test_id": "BC-07",
+      "assertion_name": "ellipsoid_verification_json_sha_registered_and_present",
+      "passed": true
+    },
+    {
+      "category_index": 8,
+      "test_id": "BC-08",
+      "assertion_name": "even_multiplicity_root_endpoint_signs_same_sign_positive",
+      "passed": true
+    },
+    {
+      "category_index": 8,
+      "test_id": "BC-08",
+      "assertion_name": "sturm_squarefree_still_counts_root_inside_0_2_exactly_once",
+      "passed": true
+    },
+    {
+      "category_index": 8,
+      "test_id": "BC-08",
+      "assertion_name": "degree4_even_root_degree_and_distinct_count_1",
+      "passed": true
+    },
+    {
+      "category_index": 9,
+      "test_id": "BC-09",
+      "assertion_name": "identically_zero_polynomial_triggers_degenerate_guard_not_fake_0_roots",
+      "passed": true
+    },
+    {
+      "category_index": 9,
+      "test_id": "BC-09",
+      "assertion_name": "nonzero_constant_polynomial_guard_rejects_as_not_root_equation",
+      "passed": true
+    },
+    {
+      "category_index": 9,
+      "test_id": "BC-09",
+      "assertion_name": "linear_polynomial_root_exact_3_over_2",
+      "passed": true
+    },
+    {
+      "category_index": 9,
+      "test_id": "BC-09",
+      "assertion_name": "zero_length_axis_L2_0_must_reject_not_divide_by_zero",
+      "passed": true
+    },
+    {
+      "category_index": 10,
+      "test_id": "BC-10",
+      "assertion_name": "F_sq_has_2_roots_in_minus1_5_but_true_branch_only_1",
+      "passed": true
+    },
+    {
+      "category_index": 10,
+      "test_id": "BC-10",
+      "assertion_name": "pseudo_root_t4_satisfies_other_branch_not_target_branch",
+      "passed": true
+    },
+    {
+      "category_index": 10,
+      "test_id": "BC-10",
+      "assertion_name": "t3_torso_pseudo_root_pigeonhole_and_residual_flags_true",
+      "passed": true
+    },
+    {
+      "category_index": 11,
+      "test_id": "BC-11",
+      "assertion_name": "exact_zero_denominator_detected_without_float_epsilon",
+      "passed": true
+    },
+    {
+      "category_index": 11,
+      "test_id": "BC-11",
+      "assertion_name": "AST_confirms_vendor_torso_L1238_raise_and_torso_near_zero_try",
+      "passed": true
+    },
+    {
+      "category_index": 11,
+      "test_id": "BC-11",
+      "assertion_name": "witness_v2_records_uncaught_denominator_exceptions",
+      "passed": true
+    },
+    {
+      "category_index": 12,
+      "test_id": "BC-12",
+      "assertion_name": "jaw_seam_C1_continuous_J_and_Jprime_match",
+      "passed": true
+    },
+    {
+      "category_index": 12,
+      "test_id": "BC-12",
+      "assertion_name": "jaw_seam_second_derivative_jump_minus_96_over_125_vs_0",
+      "passed": true
+    },
+    {
+      "category_index": 12,
+      "test_id": "BC-12",
+      "assertion_name": "flat_frustum_excludes_t_out_of_range_while_capsule_includes_cap_ball",
+      "passed": true
+    },
+    {
+      "category_index": 13,
+      "test_id": "BC-13",
+      "assertion_name": "cap_circle_point_in_internal_overlap_in_int_other_true_not_outer_boundary",
+      "passed": true
+    },
+    {
+      "category_index": 13,
+      "test_id": "BC-13",
+      "assertion_name": "lateral_156_samples_8_occluded_148_escape_total_conserved",
+      "passed": true
+    },
+    {
+      "category_index": 13,
+      "test_id": "BC-13",
+      "assertion_name": "clav_q0_boundary_membership_flags_consistent_and_implication_false",
+      "passed": true
+    },
+    {
+      "category_index": 14,
+      "test_id": "BC-14",
+      "assertion_name": "both_endpoints_exactly_in_tapered_capsule",
+      "passed": true
+    },
+    {
+      "category_index": 14,
+      "test_id": "BC-14",
+      "assertion_name": "midpoint_strictly_outside_proving_nonconvexity_exactly",
+      "passed": true
+    },
+    {
+      "category_index": 14,
+      "test_id": "BC-14",
+      "assertion_name": "t3_hand_nonconvexity_certificate_20_segments_all_certified",
+      "passed": true
+    },
+    {
+      "category_index": 15,
+      "test_id": "BC-15",
+      "assertion_name": "overlap_point_near_both_adjacent_parts_mask_bits_both_1",
+      "passed": true
+    },
+    {
+      "category_index": 15,
+      "test_id": "BC-15",
+      "assertion_name": "global_argmin_only_mask_drops_valid_near_bit_while_per_part_OR_correct",
+      "passed": true
+    },
+    {
+      "category_index": 16,
+      "test_id": "BC-16",
+      "assertion_name": "binary64_max_finite_exact_dyadic_denominator_is_1",
+      "passed": true
+    },
+    {
+      "category_index": 16,
+      "test_id": "BC-16",
+      "assertion_name": "max_binary64_is_exact_integer_in_Q",
+      "passed": true
+    },
+    {
+      "category_index": 16,
+      "test_id": "BC-16",
+      "assertion_name": "min_subnormal_exact_value_is_2_pow_minus1074",
+      "passed": true
+    },
+    {
+      "category_index": 16,
+      "test_id": "BC-16",
+      "assertion_name": "node_fround_1e300_overflows_to_infinity",
+      "passed": true
+    },
+    {
+      "category_index": 17,
+      "test_id": "BC-17",
+      "assertion_name": "cos_exact_interval_positive_width_less_than_1e_minus60",
+      "passed": true
+    },
+    {
+      "category_index": 17,
+      "test_id": "BC-17",
+      "assertion_name": "node_Math_cos_021_equals_python_float_bits_for_crosscheck",
+      "passed": true
+    },
+    {
+      "category_index": 17,
+      "test_id": "BC-17",
+      "assertion_name": "binary64_Math_cos_differs_exactly_from_exact_cos_21_over_100",
+      "passed": true
+    },
+    {
+      "category_index": 17,
+      "test_id": "BC-17",
+      "assertion_name": "exact_sin_interval_width_lt_1e_minus60_and_positive",
+      "passed": true
+    },
+    {
+      "category_index": 17,
+      "test_id": "BC-17",
+      "assertion_name": "binary64_Math_sin_also_differs_exactly_from_exact_sin_21_over_100",
+      "passed": true
+    },
+    {
+      "category_index": 17,
+      "test_id": "BC-17",
+      "assertion_name": "float_c2_s2_minus_1_exact_value_recorded_and_float_identity_not_certificate",
+      "passed": true
+    },
+    {
+      "category_index": 18,
+      "test_id": "BC-18",
+      "assertion_name": "math_hypot_probe_non_correctly_rounded_64436_of_200000",
+      "passed": true
+    },
+    {
+      "category_index": 18,
+      "test_id": "BC-18",
+      "assertion_name": "first_hypot_counterexample_recomputed_exactly_with_fraction",
+      "passed": true
+    },
+    {
+      "category_index": 18,
+      "test_id": "BC-18",
+      "assertion_name": "classic_0_1_plus_0_2_not_exact_0_3",
+      "passed": true
+    },
+    {
+      "category_index": 18,
+      "test_id": "BC-18",
+      "assertion_name": "typeof_check_alone_accepts_NaN_in_JS_proving_Need_isFinite",
+      "passed": true
+    },
+    {
+      "category_index": 19,
+      "test_id": "BC-19",
+      "assertion_name": "guard_priority_E_GUARDED_DISABLED_beats_E_RULE_VERSION_MISMATCH",
+      "passed": true
+    },
+    {
+      "category_index": 19,
+      "test_id": "BC-19",
+      "assertion_name": "bad_h_u_throws_E_RULE_VERSION_MISMATCH",
+      "passed": true
+    },
+    {
+      "category_index": 19,
+      "test_id": "BC-19",
+      "assertion_name": "partIdToMask_domain_is_1_to_24_25_rejected_24_ok",
+      "passed": true
+    },
+    {
+      "category_index": 19,
+      "test_id": "BC-19",
+      "assertion_name": "regionContains_19_rejected_with_E_INVALID_PART_ID",
+      "passed": true
+    },
+    {
+      "category_index": 19,
+      "test_id": "BC-19",
+      "assertion_name": "current_buildRuleVersion_still_accepts_overrides_id_proposed_rejection_not_active",
+      "passed": true
+    },
+    {
+      "category_index": 20,
+      "test_id": "BC-20",
+      "assertion_name": "validateRuleVersion_rejects_band_NaN_with_E_RULE_VERSION_MISMATCH",
+      "passed": true
+    },
+    {
+      "category_index": 20,
+      "test_id": "BC-20",
+      "assertion_name": "bodyMaskAt_rejects_NaN_coord_with_E_INVALID_COORD",
+      "passed": true
+    },
+    {
+      "category_index": 20,
+      "test_id": "BC-20",
+      "assertion_name": "proposed_compare_spec_rejects_NaN_via_E_INVALID_COORD_and_not_typeof_only",
+      "passed": true
+    },
+    {
+      "category_index": 20,
+      "test_id": "BC-20",
+      "assertion_name": "DOC11_explicitly_requires_Number_isFinite_for_x_y_z_and_delta",
+      "passed": true
+    },
+    {
+      "category_index": 21,
+      "test_id": "BC-21",
+      "assertion_name": "validateRuleVersion_rejects_band_Inf_and_number_coordinate_Inf",
+      "passed": true
+    },
+    {
+      "category_index": 21,
+      "test_id": "BC-21",
+      "assertion_name": "E3_spec_explicitly_checks_fround_overflow_to_Infinity_E_INVALID_COORD",
+      "passed": true
+    },
+    {
+      "category_index": 22,
+      "test_id": "BC-22",
+      "assertion_name": "subnormal_distance_squared_underflows_to_0_in_binary64_but_exact_square_nonzero",
+      "passed": true
+    },
+    {
+      "category_index": 22,
+      "test_id": "BC-22",
+      "assertion_name": "naive_square_of_1e200_overflows_float_to_inf_while_hypot_stays_finite",
+      "passed": true
+    },
+    {
+      "category_index": 22,
+      "test_id": "BC-22",
+      "assertion_name": "BigInt_exact_square_never_overflows_at_1e200",
+      "passed": true
+    },
+    {
+      "category_index": 22,
+      "test_id": "BC-22",
+      "assertion_name": "fround_Min_VALUE_underflows_to_zero_supports_E3_overflow_underflow_spec",
+      "passed": true
+    },
+    {
+      "category_index": 0,
+      "test_id": "GLOBAL-EVID",
+      "assertion_name": "TORSO_phantom_counterexample_confirmed_flag",
+      "passed": true
+    },
+    {
+      "category_index": 0,
+      "test_id": "GLOBAL-EVID",
+      "assertion_name": "TORSO_erratum_verification_all_ok_true",
+      "passed": true
+    },
+    {
+      "category_index": 0,
+      "test_id": "GLOBAL-EVID",
+      "assertion_name": "TORSO_skip_instrument_point_roots_never_read_statically_proved",
+      "passed": true
+    },
+    {
+      "category_index": 0,
+      "test_id": "GLOBAL-EVID",
+      "assertion_name": "unified_comparator_verification_all_ok_true",
+      "passed": true
+    },
+    {
+      "category_index": 0,
+      "test_id": "GLOBAL-EVID",
+      "assertion_name": "144_obligations_formal_certificate_all_NOT_PROVEN_and_formal_test_NOT_RUN",
+      "passed": true
+    },
+    {
+      "category_index": 0,
+      "test_id": "GLOBAL-EVID",
+      "assertion_name": "HAND_nonconvexity_all_20_segments_flag",
+      "passed": true
+    },
+    {
+      "category_index": 0,
+      "test_id": "GLOBAL-EVID",
+      "assertion_name": "CLAV_set_verification_all_ok_true",
+      "passed": true
+    },
+    {
+      "category_index": 0,
+      "test_id": "GLOBAL-EVID",
+      "assertion_name": "witness_v2_contains_at_least_3_certified_OK_mismatch_flags_and_2_denom_errors",
+      "passed": true
+    },
+    {
+      "category_index": 0,
+      "test_id": "FINAL-SHA",
+      "assertion_name": "all_22_rows_all_evidence_sha256_match_live_files",
+      "passed": true
+    }
+  ],
+  "computed_observations": {
+    "node_readonly_production_probe": {
+      "node_version": "v22.23.4",
+      "rule_id_default": "q12-r12-580b327dce6321feb979bef2",
+      "default_region_versions_key_count": 5,
+      "guard_priority_over_enc_code": "E_GUARDED_DISABLED",
+      "bad_h_code": "E_RULE_VERSION_MISMATCH",
+      "band_nan_code": "E_RULE_VERSION_MISMATCH",
+      "band_inf_code": "E_RULE_VERSION_MISMATCH",
+      "bodymask_nan_code": "E_INVALID_COORD",
+      "bodymask_inf_code": "E_INVALID_COORD",
+      "bodymask_rule_ignored_identical": true,
+      "build_overrides_id_accepted_now": true,
+      "build_overrides_id_value": "FORGED-ID-123",
+      "partIdToMask24_hex": "0x800000",
+      "partIdToMask25_code": "E_INVALID_PART_ID",
+      "partIdToMask0_code": "E_INVALID_PART_ID",
+      "regionContains19_code": "E_INVALID_PART_ID",
+      "typeof_NaN_is_number": true,
+      "isFinite_NaN": false,
+      "isFinite_PosInf": false,
+      "isFinite_NegInf": false,
+      "fround_1e300_is_inf": true,
+      "fround_neg1e300_is_neg_inf": true,
+      "fround_minsub_is_zero": true,
+      "fround_point2_is_exact_binary32": true,
+      "fround_idempotent_sample": true,
+      "hypot_1e200_1e200_is_finite": true,
+      "naive_hypot_sq_1e200_is_inf": true,
+      "math_cos_021_hex": "0x3fef4c077d26f327",
+      "math_sin_021_hex": "0x3fcaaed0622ee747"
+    },
+    "1": {
+      "boundary_distance_definition": "d_P(p)=dist(p, boundary)>=0; point on boundary => d_P=0, for delta>0 cmp=-1 and distance_sign=0"
+    },
+    "2": {
+      "delta_f64_minus_delta_dec_exact": "143209886741/549755813888000000000000000000",
+      "delta_f64_minus_delta_dec_float": 2.6049726646488124e-19
+    },
+    "3": {
+      "fl_delta_plus_2pow_minus70_equals_fl_delta": true,
+      "exact_signs": [
+        1,
+        -1
+      ]
+    },
+    "4": {
+      "mirror_tests_passed": true,
+      "note": "HR-1 mirror theorem proven algebraically in T3 (rotY(-lx,lz,+alpha)[0] = -rotY(lx,lz,-alpha)[0], Q and ex^2 quadratic)"
+    },
+    "5": {
+      "tie_distance_unique_not_point_unique": true
+    },
+    "6": {
+      "external_tangent_point_x": "1/5",
+      "tangent_boundary_cmp": -1
+    },
+    "7": {
+      "P_degree": 3,
+      "squarefree_degree": 2,
+      "roots_count_open_0_4": 2
+    },
+    "8": {
+      "naive_endpoint_sign_change_detects_(X-1)^2_on_(0,2)": false,
+      "sturm_detects_it": true
+    },
+    "9": {
+      "zero_poly_guard": true,
+      "const_poly_guard": true
+    },
+    "10": {
+      "F_sq_coeffs_asc": [
+        "0",
+        "-4",
+        "1"
+      ],
+      "F_sq_root_count": 2,
+      "filtered_true_branch_count": 1,
+      "torso_pseudo_flag": true
+    },
+    "11": {
+      "torso_exact_raise_lines_near_1238": [
+        1238
+      ],
+      "torso_near_ast_try_count": 0
+    },
+    "12": {
+      "jaw_seam_J": "1",
+      "jaw_seam_Jprime": "0",
+      "jaw_seam_J2": "-96/125"
+    },
+    "13": {
+      "lateral_stats": {
+        "exact_F_zero_points": 156,
+        "occluded_in_int_other": 8,
+        "in_term1_outside_other": 148,
+        "in_P_with_escape_certificate": 0,
+        "in_P_no_certificate_found": 0
+      },
+      "t0_rim_rho4_record": {
+        "side": "R",
+        "t": "0",
+        "rho_ratio": "4/4",
+        "in_int_other": true,
+        "category": "int_of_union_by_strict_int_membership"
+      }
+    },
+    "14": {
+      "P1": [
+        "0",
+        "4"
+      ],
+      "P2": [
+        "23/5",
+        "4/5"
+      ],
+      "midpoint": [
+        "23/10",
+        "12/5"
+      ],
+      "r_at_midpoint_t": "91/40",
+      "midpoint_y": "12/5",
+      "midpoint_y_minus_r": "1/8"
+    },
+    "15": {
+      "point_x": "9/20",
+      "dA": "11/20",
+      "dB": "1/20",
+      "delta": "3/5",
+      "correct_mask_bits_for_parts_4_and_5": 24,
+      "buggy_single_argmin_mask": 16
+    },
+    "16": {
+      "max_f64_bit_length_of_int": 1024,
+      "min_subnormal_fraction_den_bits": 1074,
+      "fround_1e300_inf": true
+    },
+    "17": {
+      "cos_exact_interval_width_fraction": "183376246980305332315197882746883981/85694632991814949273600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "sin_exact_interval_width_fraction": "3850901186586411978619155537684563601/317070142069715312312320000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "math_cos_outside_exact_cos_interval": true,
+      "math_sin_outside_exact_sin_interval": true,
+      "float_c2_s2_minus_1_value": 0.0,
+      "key_lesson": "binary64 下 c*c+s*s-1 恰好等于 0.0，但 c 与 s 分别都不等于精确 cos(21/100)、sin(21/100)——证明浮点 c²+s²==1 检验不能认证精确三角常数"
+    },
+    "18": {
+      "hypot_non_correctly_rounded": 64436,
+      "naive_sqrt_diff_count": 35540
+    },
+    "19": {
+      "guard_priority_over_enc_code": "E_GUARDED_DISABLED",
+      "bad_h_code": "E_RULE_VERSION_MISMATCH",
+      "partIdToMask25_code": "E_INVALID_PART_ID",
+      "regionContains19_code": "E_INVALID_PART_ID",
+      "build_overrides_id_accepted_now": true
+    },
+    "20": {
+      "band_nan_code": "E_RULE_VERSION_MISMATCH",
+      "bodymask_nan_code": "E_INVALID_COORD"
+    },
+    "21": {
+      "band_inf_code": "E_RULE_VERSION_MISMATCH",
+      "bodymask_inf_code": "E_INVALID_COORD"
+    },
+    "22": {
+      "float_min_sub_sq_is_0": true,
+      "exact_min_sub_sq_num_bits": 1,
+      "BigInt_square_at_1e200_exact_digits": 401
+    },
+    "witness_v2_text_counts": {
+      "is_certified_runtime_mismatch_with_status_OK_true_count": 6,
+      "denominator_zero_text_occurrences": 2
+    }
+  }
+}

@@ -1,0 +1,5 @@
+=== COMMAND: python -X utf8 -u -B -I scripts/torso_erratum_and_static_verify.py
+=== CWD: C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/TORSO-proof-closure
+=== START_UTC: 2026-12-25T16:00:18.427555+00:00
+
+{"out": "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis\\deliver\\v035\\s151\\Q12-P2.1-Third-Round-Proof-Defect-Elimination\\TORSO-proof-closure\\data\\torso-erratum-and-static-ast-verification.json", "all_ok": true, "sha256": "6aa9f04d355cf0eee37e5f1ab05a20343632968bd2a499247fa7d0d1efee7ba5"}

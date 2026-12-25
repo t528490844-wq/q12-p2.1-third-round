@@ -1,0 +1,39 @@
+{
+ "id": "T3_verify_gate_and_g2",
+ "command": [
+  "python",
+  "-B",
+  "-X",
+  "utf8",
+  "-I",
+  "C:/Users/SHAONVDEMENG/Desktop/Jarvis/deliver/v035/s151/Q12-P2.1-Third-Round-Proof-Defect-Elimination/G-P2F-PROOF-final-audit/scripts/verify_gate_and_g2.py"
+ ],
+ "cwd": "C:/Users/SHAONVDEMENG/Desktop/Jarvis",
+ "timeout_s": 120,
+ "python_version": "3.13.14",
+ "node_version": "v22.23.4",
+ "start_utc": "2026-12-25T16:38:03.647769+00:00",
+ "end_utc": "2026-12-25T16:38:03.808308+00:00",
+ "duration_s": 0.1605,
+ "exit_code": 0,
+ "timed_out": false,
+ "log_file": "T3_verify_gate_and_g2.log",
+ "log_sha256": "3f34473361e486c5de121cc615376292bf9fb4228b52f96ca040276e55791069",
+ "log_bytes": 428,
+ "files_created": [
+  "gate-and-g2-verification.json"
+ ],
+ "files_modified": [],
+ "files_deleted": [],
+ "created_file_sha256": {
+  "gate-and-g2-verification.json": "df1c3689a37bda63ffac6d1fba9b2beccf4461d92ffc707b9a4d12ba2149314b"
+ },
+ "modified_file_sha256": {},
+ "saved_artifacts": {
+  "gate-and-g2-verification.json": {
+   "saved_relative_to_pkg_root": "research-evidence-authenticity-audit/sandbox-artifacts/T3_verify_gate_and_g2/f000_gate-and-g2-verification.json",
+   "sha256": "df1c3689a37bda63ffac6d1fba9b2beccf4461d92ffc707b9a4d12ba2149314b",
+   "bytes": 1376
+  }
+ }
+}
