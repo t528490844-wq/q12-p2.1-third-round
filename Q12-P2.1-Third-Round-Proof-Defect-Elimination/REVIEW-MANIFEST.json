@@ -10,7 +10,7 @@
   "review_manifest": "https://t528490844-wq.github.io/q12-p2.1-third-round/Q12-P2.1-Third-Round-Proof-Defect-Elimination/REVIEW-MANIFEST.json",
   "original_package_manifest": "https://t528490844-wq.github.io/q12-p2.1-third-round/Q12-P2.1-Third-Round-Proof-Defect-Elimination/manifest.json",
   "original_package_file_index": "https://t528490844-wq.github.io/q12-p2.1-third-round/Q12-P2.1-Third-Round-Proof-Defect-Elimination/FILE-INDEX.json",
-  "note": "1039 个原始文件（含包内 text-mirror/ 518 个逐字节 .txt 镜像）按原字节部署，保留原目录结构与文件名；未修改原始包。原始包自带 manifest.json / SHA256SUMS / FILE-INDEX / GPT-READ-FIRST.txt 保留于原路径；站点审查清单另名为 REVIEW-MANIFEST.json。",
+  "note": "1039 个原始文件（含包内 text-mirror/ 518 个逐字节 .txt 镜像）按原字节部署，保留原目录结构与文件名；未修改原始包。原始包自带 manifest.json / SHA256SUMS / FILE-INDEX / GPT-READ-FIRST.txt 保留于原路径；站点审查清单另名为 REVIEW-MANIFEST.json。 另：formal-test-execution-logs/sandbox/fakeJ/.git（50 字节 gitdir 指针）因 Git 禁止跟踪 .git 路径，按原字节改名为 site-extra/fakeJ-dot-git.original.txt 部署。",
   "file_count": 1039,
   "total_bytes": 16327814,
   "mirror_file_count": 518,
@@ -2974,12 +2974,6 @@
       "mirror_url": "https://t528490844-wq.github.io/q12-p2.1-third-round/Q12-P2.1-Third-Round-Proof-Defect-Elimination/text-mirror/formal-test-execution-logs/run_suite.py.txt"
     },
     {
-      "path": "formal-test-execution-logs/sandbox/fakeJ/.git",
-      "bytes": 50,
-      "sha256": "52dde9debe23a179043c84da701ee1c89068ddcef422667faaf84830e46628bc",
-      "url": "https://t528490844-wq.github.io/q12-p2.1-third-round/Q12-P2.1-Third-Round-Proof-Defect-Elimination/formal-test-execution-logs/sandbox/fakeJ/.git"
-    },
-    {
       "path": "formal-test-execution-logs/sandbox/fakeJ/deliver/v035/s151/q12-engineering-readiness-r1.2-evaluated-integrity/q12-test-vectors.json",
       "bytes": 22373,
       "sha256": "b796fa53e57dd581daee5e3d5b0e94f6e7c287d008497459645e5ba7afb79dbf",
@@ -4136,6 +4130,14 @@
       "url": "https://t528490844-wq.github.io/q12-p2.1-third-round/Q12-P2.1-Third-Round-Proof-Defect-Elimination/research-evidence-authenticity-audit/%E7%A0%94%E7%A9%B6%E8%AF%81%E6%8D%AE%E7%9C%9F%E5%AE%9E%E6%80%A712%E9%97%AE%E4%B8%8E%E6%B5%8B%E8%AF%95%E6%89%A7%E8%A1%8C%E6%B1%87%E6%80%BB%E6%8A%A5%E5%91%8A.md",
       "mirror_path": "text-mirror/research-evidence-authenticity-audit/研究证据真实性12问与测试执行汇总报告.md.txt",
       "mirror_url": "https://t528490844-wq.github.io/q12-p2.1-third-round/Q12-P2.1-Third-Round-Proof-Defect-Elimination/text-mirror/research-evidence-authenticity-audit/%E7%A0%94%E7%A9%B6%E8%AF%81%E6%8D%AE%E7%9C%9F%E5%AE%9E%E6%80%A712%E9%97%AE%E4%B8%8E%E6%B5%8B%E8%AF%95%E6%89%A7%E8%A1%8C%E6%B1%87%E6%80%BB%E6%8A%A5%E5%91%8A.md.txt"
+    },
+    {
+      "path": "site-extra/fakeJ-dot-git.original.txt",
+      "bytes": 50,
+      "sha256": "52dde9debe23a179043c84da701ee1c89068ddcef422667faaf84830e46628bc",
+      "url": "https://t528490844-wq.github.io/q12-p2.1-third-round/Q12-P2.1-Third-Round-Proof-Defect-Elimination/site-extra/fakeJ-dot-git.original.txt",
+      "original_path": "formal-test-execution-logs/sandbox/fakeJ/.git",
+      "note": "git 无法跟踪名为 .git 的路径；该 50 字节文件按原字节改名为 site-extra/fakeJ-dot-git.original.txt 部署（内容: gitdir: C:/Users/SHAONVDEMENG/Desktop/Jarvis/.git）。"
     },
     {
       "path": "strict-iff-comparator-unified-spec/Q12-T3-严格iff比较器统一规格.md",
@@ -7284,6 +7286,15 @@
       "url": "https://t528490844-wq.github.io/q12-p2.1-third-round/Q12-P2.1-Third-Round-Proof-Defect-Elimination/unresolved-issues.md",
       "mirror_path": "text-mirror/unresolved-issues.md.txt",
       "mirror_url": "https://t528490844-wq.github.io/q12-p2.1-third-round/Q12-P2.1-Third-Round-Proof-Defect-Elimination/text-mirror/unresolved-issues.md.txt"
+    }
+  ],
+  "relocated": [
+    {
+      "original_path": "formal-test-execution-logs/sandbox/fakeJ/.git",
+      "deployed_path": "site-extra/fakeJ-dot-git.original.txt",
+      "bytes": 50,
+      "sha256": "52dde9debe23a179043c84da701ee1c89068ddcef422667faaf84830e46628bc",
+      "reason": "Git 禁止跟踪名为 .git 的路径"
     }
   ]
 }
