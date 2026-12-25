@@ -1,0 +1,249 @@
+{
+  "kind": "research_node_readonly_facts_verification_not_production_test",
+  "timestamp_utc": "2026-12-24T16:24:17.152Z",
+  "runtime": {
+    "node": "v22.23.4",
+    "v8": "12.4.254.21-node.57"
+  },
+  "jarvis_root": "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis",
+  "git": {
+    "head": "e0171d8d45b189ed1034cab2a69570ecee786b44",
+    "tracked_diff_stat": ""
+  },
+  "file_sha256": [
+    {
+      "file": "q12/ruleVersion.js",
+      "bytes": 10560,
+      "sha256": "8e32cc76d3146259cbb9158588113364f8c01d19439e7ff2528fb879ea6e73e4"
+    },
+    {
+      "file": "q12/regions.js",
+      "bytes": 23460,
+      "sha256": "655421d7960ae5afc32559d4a121eeb3ed0bd84b2be0ad91a3ad3dca2970b1d2"
+    },
+    {
+      "file": "q12/denseGrid.js",
+      "bytes": 21550,
+      "sha256": "10588c92e46cdb2001e2eef13e058fd1ac0480ba9ef3d2904d5cb265c6a21f0a"
+    },
+    {
+      "file": "q12/hash.js",
+      "bytes": 7948,
+      "sha256": "8e5d136522bbf65eb081006a2998af76a05d621b9b78369cf13ed3d0f5624657"
+    },
+    {
+      "file": "tests/q12/run_phase1_tests.mjs",
+      "bytes": 73695,
+      "sha256": "e25b9d429a87fe24bc2cf51d17164b4b40644bd02da7b309d428d198e43a01d4"
+    },
+    {
+      "file": "jarvis/ui/shapes/abstract_humanoid.js",
+      "bytes": 32060,
+      "sha256": "144ab6dfb23a910e71452cde5ae500059bca428c241547ae5620490a1ed74092"
+    },
+    {
+      "file": "deliver/v035/s151/q12-phase0-baseline-lock/baseline/Q12-Engineering-Readiness-r1.2-Evaluated-Integrity.zip",
+      "bytes": 331145,
+      "sha256": "4f06165a4b8e01afc0288687c3a0cfc756671b465f7e5d2858dae1b2bd5f4a67"
+    }
+  ],
+  "exports_count": {
+    "ruleVersion_namespace_keys": 32,
+    "regions_namespace_keys": 34,
+    "denseGrid_namespace_keys": 18,
+    "hash_namespace_keys": 8,
+    "denseGrid_has_E_SDF_part_id_18_semantic_bit": 131072,
+    "part_18_mask_hex": "0x00020000"
+  },
+  "rule_fields_count": 14,
+  "rule_fields": [
+    "enc",
+    "h_u",
+    "origin_u",
+    "dims",
+    "occupancy_rule",
+    "boundary_rule_mode",
+    "boundary_guard_enabled",
+    "eps_boundary",
+    "eps_pos",
+    "near_boundary_mode",
+    "near_boundary_band_u",
+    "region_versions",
+    "form_constants_sha256",
+    "metric_registry_version"
+  ],
+  "form_constants_sha256": "82da3b384f38223768c7d45358ae6523c77a776358521de291b1f7fa80c990d8",
+  "default_rule_id": "q12-r12-580b327dce6321feb979bef2",
+  "current_mode1_rule_id": "q12-r12-a418293ea5fdb9234fcc610b",
+  "near_sdf_rule_candidate": "q12-p2-1-exact-sdf-strict-iff-v1",
+  "derived_rule_id_candidate": {
+    "mode_0": {
+      "derived_id": "q12-r12-61de980fd2888ee1e42b6d64",
+      "canonical_utf8_bytes": 752
+    },
+    "mode_1": {
+      "derived_id": "q12-r12-a73056563d0bf3e9e9ce3c5d",
+      "canonical_utf8_bytes": 752
+    }
+  },
+  "derived_crosscheck_via_canonicalRuleKey": {
+    "mode0": "q12-r12-61de980fd2888ee1e42b6d64",
+    "mode1": "q12-r12-a73056563d0bf3e9e9ce3c5d"
+  },
+  "default_region_versions_keys": [
+    "part_regions",
+    "torso_n1",
+    "pelvis_ellipsoid",
+    "head_jaw",
+    "hand_solid_union"
+  ],
+  "validate_rule_version_observations": {
+    "unknown_near_sdf_rule_accepted_by_current_code": true,
+    "region_versions_only_type_checked_currently": true,
+    "rule_field_names_exported": false,
+    "overrides_id_overrides_derived_id_currently": true
+  },
+  "attribute_dense_observations": {
+    "top_level_keys": [
+      "voxelMask",
+      "geomMask",
+      "domainValid",
+      "particleStatus",
+      "primaryGeom",
+      "originPart",
+      "exactMask",
+      "nearBoundaryMask",
+      "stats",
+      "summary",
+      "run_metadata"
+    ],
+    "top_level_key_count": 11,
+    "summary_key_count": 19,
+    "summary_keys": [
+      "N",
+      "N_eval",
+      "in_domain_particles",
+      "out_of_domain_particles",
+      "out_of_domain_rate",
+      "domain_coverage",
+      "coverage_status",
+      "outside_all_parts_particles",
+      "outside_eval_particles",
+      "geom_coverage_all",
+      "geom_coverage_status",
+      "eval_scope",
+      "multi_part_histogram",
+      "shared_part_contrib",
+      "body_completeness",
+      "body_completeness_status",
+      "body_denominator_count",
+      "body_numerator_count",
+      "ood_body_particles"
+    ],
+    "stats_key_count": 6,
+    "stats_keys": [
+      "region_evaluator_cells",
+      "first_compute_count",
+      "cache_hit_count",
+      "grid_write_count",
+      "out_of_domain_count",
+      "region_predicate_calls_approx"
+    ],
+    "run_metadata_keys": [
+      "rule_id",
+      "rule_cache_key",
+      "baseline_zip_sha256",
+      "occupancy_rule",
+      "boundary_rule_mode",
+      "near_boundary_mode",
+      "single_threaded",
+      "random_called",
+      "arrays_bytes"
+    ],
+    "run_metadata_key_count": 9,
+    "mode0_nearBoundaryMask": null,
+    "mode1_nearBoundaryMask_is_Uint32Array": true,
+    "arrays_bytes_mode0_n2": 28800016,
+    "arrays_bytes_mode1_n2": 28800024,
+    "arrays_bytes_diff_equals_4n": true,
+    "ood_points": [
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        -0.501,
+        0,
+        0
+      ],
+      [
+        0.5,
+        0,
+        0
+      ]
+    ],
+    "ood_domainValid": [
+      0,
+      0,
+      0
+    ],
+    "ood_nearBoundaryMask": [
+      0,
+      0,
+      0
+    ],
+    "ood_geomMask": [
+      0,
+      0,
+      0
+    ],
+    "ood_particleStatus": [
+      3,
+      3,
+      3
+    ],
+    "ood_primaryGeom": [
+      255,
+      255,
+      255
+    ],
+    "has_verdict_key": false,
+    "summary_has_verdict": false,
+    "mode0_vs_mode1_geomMask_equal": true,
+    "mode0_vs_mode1_semantic_hash_equal": true,
+    "baseline_zip_sha256_in_run_metadata": "4f06165a4b8e01afc0288687c3a0cfc756671b465f7e5d2858dae1b2bd5f4a67"
+  },
+  "sphere_near_cases": {
+    "TV-NEAR-01": {
+      "p_double": 0.9956698729810778,
+      "sdf_raw": -0.004330127018922214,
+      "abs_sdf_raw": 0.004330127018922214,
+      "band": 0.004330127018922193,
+      "raw_abs_le_band": false,
+      "member": true,
+      "nearBoundaryDiagnostic_raw": false,
+      "innerX_double": 0.9956698729810778,
+      "outerX_double": 1.0043301270189222,
+      "coord_interval_near": true,
+      "p_f32": 0.9956699013710022,
+      "sdf_at_p_f32": -0.004330098628997803,
+      "near_at_p_f32": true
+    },
+    "TV-NEAR-02": {
+      "p_double": 1.0043301280189223,
+      "sdf_raw": 0.004330128018922297,
+      "abs_sdf_raw": 0.004330128018922297,
+      "band": 0.004330127018922193,
+      "raw_abs_le_band": false,
+      "member": false,
+      "nearBoundaryDiagnostic_raw": false,
+      "innerX_double": 0.9956698729810778,
+      "outerX_double": 1.0043301270189222,
+      "coord_interval_near": false,
+      "p_f32": 1.0043301582336426,
+      "sdf_at_p_f32": 0.004330158233642578,
+      "near_at_p_f32": false
+    }
+  }
+}

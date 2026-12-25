@@ -1,0 +1,641 @@
+{
+  "kind": "research_consolidated_exact_algebra_and_comparator_verification_not_production_test",
+  "timestamp_utc": "2026-12-24T16:24:36Z",
+  "python": "3.13.14",
+  "head": {
+    "J_coeffs_asc": [
+      "612/625",
+      "96/625",
+      "-144/625",
+      "-128/625"
+    ],
+    "J_deg": 3,
+    "J_at_minus1": "4/5",
+    "J_at_quarter": "1",
+    "Jprime_at_minus1": "0",
+    "Jprime_at_quarter": "0",
+    "G_deg": 8,
+    "G_coeffs_asc": [
+      "374544/390625",
+      "117504/390625",
+      "-541584/390625",
+      "-301824/390625",
+      "6528/15625",
+      "221184/390625",
+      "20224/390625",
+      "-36864/390625",
+      "-16384/390625"
+    ],
+    "G_sturm_roots_open_1_100": 1,
+    "G_at_100": "-167503948147227715056/390625",
+    "G_low_poly_at_minus100": "-160135571223603215856/390625",
+    "LICQ_dPdy_at_jy_1": "100/7",
+    "LICQ_dPdy_at_jy_minus1": "-64/7",
+    "LICQ_both_nonzero": true,
+    "C_deg_lam": 4,
+    "C_deg_jy": 8,
+    "L_deg_lam": 1,
+    "L_deg_jy": 7,
+    "head_lower_resultant_verification": {
+      "label": "HEAD lower piece Res_lambda(C,L) in jy",
+      "sylvester_size": 5,
+      "sylvester_row_rule": "1 rows of f + 4 rows of g",
+      "degree_bound_algebraic": 36,
+      "degree_bound_used_for_interpolation": 36,
+      "actual_exact_degree": 36,
+      "interpolation_points": 37,
+      "fresh_extra_points_verified": 4,
+      "fresh_points_match": true,
+      "ok": true
+    },
+    "G_up_sturm_roots_in_1_1000": 0,
+    "G_up_negative_beyond_1_verified": true,
+    "lower_extension_G_neg1_minus_jy2_factor": "16/25",
+    "lower_extension_negative_for_jy_lt_minus1": true,
+    "poles_exact": [
+      "(0, 19/25, 1/100)",
+      "(0, 26/25, 1/100)"
+    ],
+    "pole_y_dec": [
+      "3422735716801577/4503599627370496",
+      "1170935903116329/1125899906842624"
+    ]
+  },
+  "torso_polynomial_segment_resultants": [
+    {
+      "label": "Torso seg 1 k=1 Res_mu(C,L) in y",
+      "sylvester_size": 5,
+      "sylvester_row_rule": "1 rows of f + 4 rows of g",
+      "degree_bound_algebraic": 26,
+      "degree_bound_used_for_interpolation": 26,
+      "actual_exact_degree": 26,
+      "interpolation_points": 27,
+      "fresh_extra_points_verified": 4,
+      "fresh_points_match": true,
+      "ok": true,
+      "segment_index": 1,
+      "k": "1",
+      "C_deg_mu": 4,
+      "C_deg_y": 6,
+      "L_deg_mu": 1,
+      "L_deg_y": 5,
+      "deg_R2": 6,
+      "deg_RRprime": 5
+    },
+    {
+      "label": "Torso seg 1 k=0.93 Res_mu(C,L) in y",
+      "sylvester_size": 5,
+      "sylvester_row_rule": "1 rows of f + 4 rows of g",
+      "degree_bound_algebraic": 26,
+      "degree_bound_used_for_interpolation": 26,
+      "actual_exact_degree": 26,
+      "interpolation_points": 27,
+      "fresh_extra_points_verified": 4,
+      "fresh_points_match": true,
+      "ok": true,
+      "segment_index": 1,
+      "k": "0.93",
+      "C_deg_mu": 4,
+      "C_deg_y": 6,
+      "L_deg_mu": 1,
+      "L_deg_y": 5,
+      "deg_R2": 6,
+      "deg_RRprime": 5
+    },
+    {
+      "label": "Torso seg 1 k=0.86 Res_mu(C,L) in y",
+      "sylvester_size": 5,
+      "sylvester_row_rule": "1 rows of f + 4 rows of g",
+      "degree_bound_algebraic": 26,
+      "degree_bound_used_for_interpolation": 26,
+      "actual_exact_degree": 26,
+      "interpolation_points": 27,
+      "fresh_extra_points_verified": 4,
+      "fresh_points_match": true,
+      "ok": true,
+      "segment_index": 1,
+      "k": "0.86",
+      "C_deg_mu": 4,
+      "C_deg_y": 6,
+      "L_deg_mu": 1,
+      "L_deg_y": 5,
+      "deg_R2": 6,
+      "deg_RRprime": 5
+    },
+    {
+      "label": "Torso seg 3 k=1 Res_mu(C,L) in y",
+      "sylvester_size": 5,
+      "sylvester_row_rule": "1 rows of f + 4 rows of g",
+      "degree_bound_algebraic": 26,
+      "degree_bound_used_for_interpolation": 26,
+      "actual_exact_degree": 26,
+      "interpolation_points": 27,
+      "fresh_extra_points_verified": 4,
+      "fresh_points_match": true,
+      "ok": true,
+      "segment_index": 3,
+      "k": "1",
+      "C_deg_mu": 4,
+      "C_deg_y": 6,
+      "L_deg_mu": 1,
+      "L_deg_y": 5,
+      "deg_R2": 6,
+      "deg_RRprime": 5
+    },
+    {
+      "label": "Torso seg 3 k=0.93 Res_mu(C,L) in y",
+      "sylvester_size": 5,
+      "sylvester_row_rule": "1 rows of f + 4 rows of g",
+      "degree_bound_algebraic": 26,
+      "degree_bound_used_for_interpolation": 26,
+      "actual_exact_degree": 26,
+      "interpolation_points": 27,
+      "fresh_extra_points_verified": 4,
+      "fresh_points_match": true,
+      "ok": true,
+      "segment_index": 3,
+      "k": "0.93",
+      "C_deg_mu": 4,
+      "C_deg_y": 6,
+      "L_deg_mu": 1,
+      "L_deg_y": 5,
+      "deg_R2": 6,
+      "deg_RRprime": 5
+    },
+    {
+      "label": "Torso seg 3 k=0.86 Res_mu(C,L) in y",
+      "sylvester_size": 5,
+      "sylvester_row_rule": "1 rows of f + 4 rows of g",
+      "degree_bound_algebraic": 26,
+      "degree_bound_used_for_interpolation": 26,
+      "actual_exact_degree": 26,
+      "interpolation_points": 27,
+      "fresh_extra_points_verified": 4,
+      "fresh_points_match": true,
+      "ok": true,
+      "segment_index": 3,
+      "k": "0.86",
+      "C_deg_mu": 4,
+      "C_deg_y": 6,
+      "L_deg_mu": 1,
+      "L_deg_y": 5,
+      "deg_R2": 6,
+      "deg_RRprime": 5
+    },
+    {
+      "label": "Torso seg 4 k=1 Res_mu(C,L) in y",
+      "sylvester_size": 5,
+      "sylvester_row_rule": "1 rows of f + 4 rows of g",
+      "degree_bound_algebraic": 26,
+      "degree_bound_used_for_interpolation": 26,
+      "actual_exact_degree": 26,
+      "interpolation_points": 27,
+      "fresh_extra_points_verified": 4,
+      "fresh_points_match": true,
+      "ok": true,
+      "segment_index": 4,
+      "k": "1",
+      "C_deg_mu": 4,
+      "C_deg_y": 6,
+      "L_deg_mu": 1,
+      "L_deg_y": 5,
+      "deg_R2": 6,
+      "deg_RRprime": 5
+    },
+    {
+      "label": "Torso seg 4 k=0.93 Res_mu(C,L) in y",
+      "sylvester_size": 5,
+      "sylvester_row_rule": "1 rows of f + 4 rows of g",
+      "degree_bound_algebraic": 26,
+      "degree_bound_used_for_interpolation": 26,
+      "actual_exact_degree": 26,
+      "interpolation_points": 27,
+      "fresh_extra_points_verified": 4,
+      "fresh_points_match": true,
+      "ok": true,
+      "segment_index": 4,
+      "k": "0.93",
+      "C_deg_mu": 4,
+      "C_deg_y": 6,
+      "L_deg_mu": 1,
+      "L_deg_y": 5,
+      "deg_R2": 6,
+      "deg_RRprime": 5
+    },
+    {
+      "label": "Torso seg 4 k=0.86 Res_mu(C,L) in y",
+      "sylvester_size": 5,
+      "sylvester_row_rule": "1 rows of f + 4 rows of g",
+      "degree_bound_algebraic": 26,
+      "degree_bound_used_for_interpolation": 26,
+      "actual_exact_degree": 26,
+      "interpolation_points": 27,
+      "fresh_extra_points_verified": 4,
+      "fresh_points_match": true,
+      "ok": true,
+      "segment_index": 4,
+      "k": "0.86",
+      "C_deg_mu": 4,
+      "C_deg_y": 6,
+      "L_deg_mu": 1,
+      "L_deg_y": 5,
+      "deg_R2": 6,
+      "deg_RRprime": 5
+    }
+  ],
+  "torso_noninteger_power_explicit_bounds": [
+    {
+      "label": "segment 2 w^10 = s(y)^9, w = s^{0.9}",
+      "a": 9,
+      "b": 10,
+      "deg_l2_R1": 4,
+      "deg_w_R1": 38,
+      "deg_w_T": 38,
+      "deg_y_T": 104,
+      "deg_y_final_sylvester_sum": 2066,
+      "closed_form_24ab_minus_4b_minus_6a": 2066,
+      "closed_form_matches": true,
+      "y_sturm_isolation_polynomial_degree_upper_bound": 2066,
+      "note": "Upper bound of resultant polynomial in y after eliminating multipliers and auxiliary w; production Sturm chain on degree ~8,000 polynomials is a major software engineering risk (R-P2-1-DEG-01). Bound only, not claimed minimal degree."
+    },
+    {
+      "label": "segment 5 z^20 = s(y)^17, z = s^{0.85}",
+      "a": 17,
+      "b": 20,
+      "deg_l2_R1": 4,
+      "deg_w_R1": 78,
+      "deg_w_T": 78,
+      "deg_y_T": 200,
+      "deg_y_final_sylvester_sum": 7978,
+      "closed_form_24ab_minus_4b_minus_6a": 7978,
+      "closed_form_matches": true,
+      "y_sturm_isolation_polynomial_degree_upper_bound": 7978,
+      "note": "Upper bound of resultant polynomial in y after eliminating multipliers and auxiliary w; production Sturm chain on degree ~8,000 polynomials is a major software engineering risk (R-P2-1-DEG-01). Bound only, not claimed minimal degree."
+    }
+  ],
+  "torso_top_switch_cubic": {
+    "poly_10u3_minus_15u2_plus_2": [
+      "2",
+      "-15",
+      "10"
+    ],
+    "sturm_roots_in_open_0_1": 1,
+    "isolated_real_roots": [
+      {
+        "type": "interval",
+        "lo": "0",
+        "hi": "7/8"
+      },
+      {
+        "type": "interval",
+        "lo": "7/8",
+        "hi": "7/4"
+      }
+    ],
+    "isolation_stats": {
+      "bisections": 3,
+      "point_roots": 0,
+      "nodes_processed": 7,
+      "node_budget": 2047,
+      "depth_cap": 9,
+      "sep_bound": "1/10",
+      "cauchy_R": "5/2",
+      "distinct_real_root_count": 2
+    },
+    "abs_x_threshold_intervals": []
+  },
+  "non_dyadic_plane_tie_impossibility": {
+    "theorem": "若支撑面坐标 c 的既约分母含因子 5（R-DEC 下非 dyadic 有理数），delta_f64 为 dyadic 有理数（分母 2^57），则 c ± delta_f64 的既约分母仍含因子 5（证明：既约 c = A/B, 5|B, gcd(A,B)=1；分母 lcm(B,2^57) 中 5 的最高幂恰为 5^v5(B)，分子 ≡ A*2^57 (mod 5) 不被 5 整除，因为 A*2^57 mod 5 != 0），故任何 binary64 输入点 y（坐标必为 dyadic 有理数）到该平面的精确欧氏距离不可能等于 delta_f64。",
+    "samples": [
+      {
+        "c_dec": "0.9",
+        "c_reduced": "9/10",
+        "c_den_has_factor_5": true,
+        "sampled_dyadic_minus_c_all_non_dyadic": true,
+        "c_plus_minus_delta_f64_is_dyadic": [
+          false,
+          false
+        ]
+      },
+      {
+        "c_dec": "0.1225",
+        "c_reduced": "49/400",
+        "c_den_has_factor_5": true,
+        "sampled_dyadic_minus_c_all_non_dyadic": true,
+        "c_plus_minus_delta_f64_is_dyadic": [
+          false,
+          false
+        ]
+      },
+      {
+        "c_dec": "-0.12",
+        "c_reduced": "-3/25",
+        "c_den_has_factor_5": true,
+        "sampled_dyadic_minus_c_all_non_dyadic": true,
+        "c_plus_minus_delta_f64_is_dyadic": [
+          false,
+          false
+        ]
+      },
+      {
+        "c_dec": "0.14",
+        "c_reduced": "7/50",
+        "c_den_has_factor_5": true,
+        "sampled_dyadic_minus_c_all_non_dyadic": true,
+        "c_plus_minus_delta_f64_is_dyadic": [
+          false,
+          false
+        ]
+      },
+      {
+        "c_dec": "0.5",
+        "c_reduced": "1/2",
+        "c_den_has_factor_5": false,
+        "sampled_dyadic_minus_c_all_non_dyadic": null,
+        "c_plus_minus_delta_f64_is_dyadic": [
+          true,
+          true
+        ]
+      },
+      {
+        "c_dec": "0.252",
+        "c_reduced": "63/250",
+        "c_den_has_factor_5": true,
+        "sampled_dyadic_minus_c_all_non_dyadic": true,
+        "c_plus_minus_delta_f64_is_dyadic": [
+          false,
+          false
+        ]
+      }
+    ],
+    "all_support_plane_samples_non_dyadic_ties_impossible": true
+  },
+  "real_cap_plane_delta_f64_representability": {
+    "cases": [
+      {
+        "c": "0.5",
+        "sgn": 1,
+        "exact_point": "72681631107652253/144115188075855872",
+        "is_dyadic": true,
+        "is_exact_binary64": false,
+        "fl_float_repr": "0.5043301270189222",
+        "fl_error_exact": "-3/144115188075855872"
+      },
+      {
+        "c": "0.5",
+        "sgn": -1,
+        "exact_point": "71433556968203619/144115188075855872",
+        "is_dyadic": true,
+        "is_exact_binary64": false,
+        "fl_float_repr": "0.4956698729810778",
+        "fl_error_exact": "3/144115188075855872"
+      },
+      {
+        "c": "0.425",
+        "sgn": 1,
+        "exact_point": "309364960009815313/720575940379279360",
+        "is_dyadic": false,
+        "is_exact_binary64": false,
+        "fl_float_repr": "0.4293301270189222",
+        "fl_error_exact": "-7/720575940379279360"
+      },
+      {
+        "c": "0.425",
+        "sgn": -1,
+        "exact_point": "303124589312572143/720575940379279360",
+        "is_dyadic": false,
+        "is_exact_binary64": false,
+        "fl_float_repr": "0.42066987298107783",
+        "fl_error_exact": "-17/720575940379279360"
+      },
+      {
+        "c": "-0.3",
+        "sgn": 1,
+        "exact_point": "-213052596765162223/720575940379279360",
+        "is_dyadic": false,
+        "is_exact_binary64": false,
+        "fl_float_repr": "-0.29566987298107783",
+        "fl_error_exact": "17/720575940379279360"
+      },
+      {
+        "c": "-0.3",
+        "sgn": -1,
+        "exact_point": "-219292967462405393/720575940379279360",
+        "is_dyadic": false,
+        "is_exact_binary64": false,
+        "fl_float_repr": "-0.3043301270189222",
+        "fl_error_exact": "7/720575940379279360"
+      },
+      {
+        "c": "-0.285",
+        "sgn": 1,
+        "exact_point": "-1011219788297365163/3602879701896396800",
+        "is_dyadic": false,
+        "is_exact_binary64": false,
+        "fl_float_repr": "-0.2806698729810778",
+        "fl_error_exact": "37/3602879701896396800"
+      },
+      {
+        "c": "-0.285",
+        "sgn": -1,
+        "exact_point": "-1042421641783581013/3602879701896396800",
+        "is_dyadic": false,
+        "is_exact_binary64": false,
+        "fl_float_repr": "-0.2893301270189222",
+        "fl_error_exact": "-13/3602879701896396800"
+      },
+      {
+        "c": "0.470",
+        "sgn": 1,
+        "exact_point": "1708954386634414421/3602879701896396800",
+        "is_dyadic": false,
+        "is_exact_binary64": false,
+        "fl_float_repr": "0.4743301270189222",
+        "fl_error_exact": "21/3602879701896396800"
+      },
+      {
+        "c": "0.470",
+        "sgn": -1,
+        "exact_point": "1677752533148198571/3602879701896396800",
+        "is_dyadic": false,
+        "is_exact_binary64": false,
+        "fl_float_repr": "0.4656698729810778",
+        "fl_error_exact": "-29/3602879701896396800"
+      },
+      {
+        "c": "0.76",
+        "sgn": 1,
+        "exact_point": "2753789500184369493/3602879701896396800",
+        "is_dyadic": false,
+        "is_exact_binary64": false,
+        "fl_float_repr": "0.7643301270189222",
+        "fl_error_exact": "-107/3602879701896396800"
+      },
+      {
+        "c": "0.76",
+        "sgn": -1,
+        "exact_point": "2722587646698153643/3602879701896396800",
+        "is_dyadic": false,
+        "is_exact_binary64": false,
+        "fl_float_repr": "0.7556698729810778",
+        "fl_error_exact": "43/3602879701896396800"
+      },
+      {
+        "c": "1.04",
+        "sgn": 1,
+        "exact_point": "3762595816715360597/3602879701896396800",
+        "is_dyadic": false,
+        "is_exact_binary64": false,
+        "fl_float_repr": "1.0443301270189222",
+        "fl_error_exact": "-203/3602879701896396800"
+      },
+      {
+        "c": "1.04",
+        "sgn": -1,
+        "exact_point": "3731393963229144747/3602879701896396800",
+        "is_dyadic": false,
+        "is_exact_binary64": false,
+        "fl_float_repr": "1.0356698729810778",
+        "fl_error_exact": "-53/3602879701896396800"
+      },
+      {
+        "c": "0.56",
+        "sgn": 1,
+        "exact_point": "2033213559805090133/3602879701896396800",
+        "is_dyadic": false,
+        "is_exact_binary64": false,
+        "fl_float_repr": "0.5643301270189222",
+        "fl_error_exact": "133/3602879701896396800"
+      },
+      {
+        "c": "0.56",
+        "sgn": -1,
+        "exact_point": "2002011706318874283/3602879701896396800",
+        "is_dyadic": false,
+        "is_exact_binary64": false,
+        "fl_float_repr": "0.5556698729810778",
+        "fl_error_exact": "-117/3602879701896396800"
+      },
+      {
+        "c": "0.79",
+        "sgn": 1,
+        "exact_point": "2861875891241261397/3602879701896396800",
+        "is_dyadic": false,
+        "is_exact_binary64": false,
+        "fl_float_repr": "0.7943301270189221",
+        "fl_error_exact": "197/3602879701896396800"
+      },
+      {
+        "c": "0.79",
+        "sgn": -1,
+        "exact_point": "2830674037755045547/3602879701896396800",
+        "is_dyadic": false,
+        "is_exact_binary64": false,
+        "fl_float_repr": "0.7856698729810778",
+        "fl_error_exact": "-53/3602879701896396800"
+      }
+    ],
+    "count": 18,
+    "any_exact_binary64_tie": false,
+    "conclusion": "Even dyadic y=0.5 support plane offsets 0.5 +/- delta_f64 are dyadic but NOT binary64 representable (fl error 3/2^57 on inner case); binary64 exact ties for production inputs must be proved algebraically, never assumed from coordinate proximity."
+  },
+  "binary64_distance_rounding_counterexample": {
+    "delta_f64_hex": "0x1.1bc779ef0d4e8p-8",
+    "delta_f64_fraction": "624037069724317/144115188075855872",
+    "ulp_above_delta": "1/1152921504606846976",
+    "ulp_below_delta": "1/1152921504606846976",
+    "half_ulp_above": "1/2305843009213693952",
+    "d_exact_minus_delta": "1/1180591620717411303424",
+    "d_exact_strictly_greater_than_delta": true,
+    "fl_d_equals_delta": true,
+    "naive_fl_le_delta_returns_true": true,
+    "exact_iff_returns_false": false,
+    "demonstrates_naive_rounded_distance_fails_strict_iff": true
+  },
+  "palm_transcendental_oracle_and_taylor": [
+    {
+      "label": "alpha_dec_21_100",
+      "alpha_fraction": "21/100",
+      "alpha_hex": "0x1.ae147ae147ae1p-3",
+      "alpha_dec_minus_b64": "0",
+      "c_interval_endpoints_float": [
+        0.9780309147241482,
+        0.9780309147241483
+      ],
+      "c_interval_width_exact": "1/9007199254740992",
+      "s_interval_endpoints_float": [
+        0.20845989984609956,
+        0.20845989984609958
+      ],
+      "s_interval_width_exact": "1/36028797018963968",
+      "intervals_contain_exact_trig_values": true,
+      "intervals_cross_zero_for_c": false,
+      "intervals_cross_zero_for_s": false,
+      "demo_U_eq_X_V_eq_1_N_poly": [
+        "-1",
+        "0",
+        "2"
+      ],
+      "demo_interval_evaluation_of_N": [
+        "9259821945989240694589820389993/10141204801825835211973625643008",
+        "37039287783956980396997933993969/40564819207303340847894502572032"
+      ],
+      "demo_interval_excludes_zero": true,
+      "v8_math_cos_sin": [
+        0.9780309147241483,
+        0.20845989984609956
+      ],
+      "v8_c2_plus_s2_minus_1_exact_fraction": "56437094652196033/1298074214633706907132624082305024",
+      "v8_c2_plus_s2_minus_1_float": 4.347755622595243e-17,
+      "v8_binary64_check_c2_plus_s2_eq_1": true
+    },
+    {
+      "label": "alpha_b64",
+      "alpha_fraction": "7566047373982433/36028797018963968",
+      "alpha_hex": "0x1.ae147ae147ae1p-3",
+      "alpha_dec_minus_b64": "7/900719925474099200",
+      "c_interval_endpoints_float": [
+        0.9780309147241482,
+        0.9780309147241483
+      ],
+      "c_interval_width_exact": "1/9007199254740992",
+      "s_interval_endpoints_float": [
+        0.20845989984609956,
+        0.20845989984609958
+      ],
+      "s_interval_width_exact": "1/36028797018963968",
+      "intervals_contain_exact_trig_values": true,
+      "intervals_cross_zero_for_c": false,
+      "intervals_cross_zero_for_s": false,
+      "demo_U_eq_X_V_eq_1_N_poly": [
+        "-1",
+        "0",
+        "2"
+      ],
+      "demo_interval_evaluation_of_N": [
+        "9259821945989240694589820389993/10141204801825835211973625643008",
+        "37039287783956980396997933993969/40564819207303340847894502572032"
+      ],
+      "demo_interval_excludes_zero": true,
+      "v8_math_cos_sin": [
+        0.9780309147241483,
+        0.20845989984609956
+      ],
+      "v8_c2_plus_s2_minus_1_exact_fraction": "56437094652196033/1298074214633706907132624082305024",
+      "v8_c2_plus_s2_minus_1_float": 4.347755622595243e-17,
+      "v8_binary64_check_c2_plus_s2_eq_1": true
+    }
+  ],
+  "discriminant_sylvester_identity_check": {
+    "P_test_roots": [
+      1,
+      2,
+      5
+    ],
+    "Res_P_Pprime": "-144",
+    "product_squared_diffs_with_sign": "-144",
+    "identity_matches": true
+  },
+  "elapsed_seconds": 0.087,
+  "all_ok": true
+}

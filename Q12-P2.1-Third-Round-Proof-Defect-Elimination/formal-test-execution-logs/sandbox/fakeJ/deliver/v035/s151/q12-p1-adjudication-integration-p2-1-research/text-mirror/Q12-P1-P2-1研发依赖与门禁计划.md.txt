@@ -1,0 +1,227 @@
+# Q12-P1-P2-1研发依赖与门禁计划
+
+- **文档编号**：DOC-12（包 `Q12-P1-ADJUDICATION-INTEGRATION-P2-1-RESEARCH` 固定交付第 12 份）
+- **文档状态**：研发阶段与门禁设计；**不授权立即开始任何代码实施**
+- **核心阻断事实**：当前 `OD-P2F-03` 硬门未满足——18 部件中仅 **12 个在设计层 `PROVEN`**（且 144 个软件证书单元格全为 `NOT-PROVEN`），**6 个复杂部件整体 `NOT-PROVEN`**。因此 **G2 全量内核实现被严格阻断（`BLOCKED-BY-OD-P2F-03`）**。
+
+---
+
+## 1. 锁定流程链与审查角色（取代一切旧流程表述）
+
+### 1.1 正式顺序（唯一有效流程）
+
+```text
+[本地产出与离线纯研究]（当前任务，WorkBuddy 本地只读生产代码）
+        ↓
+[GPT 独立审查]（对非重大技术细节按择优原则独立裁定；标记 GPT-BEST-CHOICE-PROPOSAL 项）
+        ↓
+[Owner 裁定保留事项并签署]
+  - 签署正式 approved-spec-lock.json（须先满足 §4 全部签署前置条件，消除 DRAFT 显式 null）
+  - 下达新基线重制授权（若批准重制 r1.3-p2-1-near 基线）
+  - 下达 D-20 书面实施授权
+        ↓
+[P-R&D 前置研究阶段]（纯离线数学证明 + 软件证书证明；不改生产代码）
+        ↓
+[G-P2F-PROOF 硬门禁]（18/18 部件证明 + 12 类软件证书义务闭环 + 缺口清零）
+        ↓
+[G0 → G1 → G2 → G3 → G4 → G5 → G6 门禁推进]（每阶段独立交付、独立复核、Owner 批准后方进入下一阶段）
+```
+
+### 1.2 DeepSeek 角色与 `Gate-DS` 退役
+
+- **`Gate-DS`（DeepSeek 独立审查门）正式退役，`Q-FLW-01` 关闭**。流程中**不存在** DeepSeek 独立审批门或独立签字环节。
+- DeepSeek 仅可作为**辅助协作者**（例如协助整理文献、草拟非裁决性文字或做非结论性代码片段解释）；其产出不得作为任何门禁的通过证据，也不得标记为“独立审查通过”。所有独立技术审查与择优裁定只由 **GPT（Gate-GPT）** 承担，最终签署权与重大语义/基线/路线决定权只属 **Owner**。
+- 与旧文件的关系：P2 主报告历史段落（如 `final-open-issues.md` L62 附近的旧流程表述）中若仍含 DeepSeek 作为独立门或旧顺序，仅具历史追溯意义；本包以 DOC-01 裁定记录、DOC-04 `process` 字段（`independent_reviewer`、`gate_ds_retired_as_independent_gate: true`、`deepseek_independent_gate: false` 等）与本文件为准，不回头篡改历史文件。
+
+### 1.3 云端上传与隐私边界（铁律）
+
+- 全部工作与产物默认**纯本地**。
+- **严禁**上传到 WorkBuddy 静态站（`workbuddy_sites_deploy` / `*.workbuddy.cc` / `*.workbuddy.host`）或任何非指定第三方云。Owner 原话：「这是trae的上传方式，我的任何不能上传到其他地方，绝对隐私」「我的项目我的数据，绝对隐私，上传后使用后会被清除，不允许留有公开数据」。
+- 若 Owner 指示需要云端送审 GPT，**唯一允许的承载方式**是由用户自己的 **Trae** 非覆盖同步到 `*.traesite.cn` 临时路径（WorkBuddy 绝不代为执行部署/上传，只准备本地文件与逐字节 `.txt` 镜像），且使用后由用户指令 Trae 清理下线。
+- 既有公开证据目录按 `OD-12` **保留不清理**；未经授权不得做提前 404 测试或删除。
+
+---
+
+## 2. P-R&D 前置研究阶段（当前阶段性质与后续纯研究任务）
+
+### 2.1 当前已完成的 P-R&D 第一轮（本交付包范围内）
+
+- 完成 Owner 裁定整合（DOC-01/02/03）与 G1 `approved-spec-lock-DRAFT.json`（DOC-04，未签署草案）。
+- 完成 18 部件精确 SDF 能力矩阵（DOC-05，12 设计层 `PROVEN` + 6 `NOT-PROVEN`，每张卡 12 要素）与 6 复杂部件数学研究（DOC-06，含 HEAD 伪零点证书、HAND 非凸性 20 证书、palm 基底定理、TORSO 次数界与 `±w` 缺口、CLAV 交线缺口）。
+- 完成 12 部件软件证书计划 `SC-01..12`（DOC-07）与严格 iff 比较器规范（DOC-08）。
+- 完成 `iii+i` 基线修订设计（DOC-09）、P3-B 测试设计（DOC-10）、模块白名单与 M-VER-2 规则设计（DOC-11）、风险缺口初表（DOC-13）。
+- 全部生产代码、测试运行器、r1.2 冻结基线、原始证据保持字节级未变；测试全 `NOT-RUN`。
+
+### 2.2 P-R&D 后续子阶段（在 GPT 审查本包后、进入 G2 前推进；纯研究脚本允许，生产代码仍禁改）
+
+P-R&D 细分为四个可并行或串行推进的纯研究轨道（只允许在隔离研究目录如本包或指定 research 工作区编写离线 Python/Node 验证脚本，**禁止写入 `q12/` 或修改 `tests/q12/run_phase1_tests.mjs`**）：
+
+| 轨道 | 目标 | 依赖 | 完成判据（退出准则） | 当前状态 |
+| :--- | :--- | :--- | :--- | :--- |
+| **PR-1 六复杂部件解析候选完备性** | 清零 `GAP-CPLX-01..10`（DOC-06 §7）：HEAD 接缝圆/对称简并与 36 次根映射；CLAV 交线曲线 `Γ` 与遮挡角点；TORSO `±w` 正分支恢复定理与接缝/顶盖交线候选拼接；HAND 内凹折痕非凸内部遮挡、`η_rat` 显式有理下界证明（`CERT-HAND-TRIG-ETA`）与候选完备性 | GPT 对本包模型（PEM-1/R-DEC）的认可或修正裁定 | 6 个复杂部件（1,3,6,7,16,17）在实数模型层面的候选集完备性定理达到 `PROVEN`，无未证辅助假设（PEM-1 模型本身作为 G1 锁定的解释模型，不计为隐藏假设） | `NOT-PROVEN` |
+| **PR-2 高次消元与根隔离预算控制** | 解决 `R-P2-1-DEG-01`：证明 TORSO 段 2（`2066` 次）与段 5（`7978` 次）Sturm 根隔离在有限次域/多项式运算内可完成，或证明严格等价的低维降次算法（如固定 `y` 后一维/低维分解、利用 `w^b=s^a` 特殊二项结构直接求 `w` 的精确分支而避免 2066/7978 全消元） | PR-1 的候选结构 | 对每个复杂部件给出**显式可执行的候选算法**及其多项式次数、分离度、BigInt 位宽上界的非天文数字闭式界，并在离线样例上实测验证 | `NOT-PROVEN`（阻断 `R-P2-1-DEG-01`） |
+| **PR-3 12 部件软件证书离线证明** | 将 DOC-07 的 `SC-01..12` 从义务清单推进为具体算法伪代码 + 形式化/半形式化正确性证明（KKT/LICQ 正则性边界、极点整除正确性、重根 `P_sf` 无重根保证、预算有限终止、binary64 精确分数解释、禁浮点开方/三角、FIA 向外取整、内部位模式邻点、空集/退化不变量、精确 tie `H_δ` 判号、7 组负向变异测试设计） | PR-2 的预算上界（部分通用证书可先行） | 每个证书（12 类）均有独立复核脚本证明核心不变量，并形成 18 部件各自映射到 `SC-01..12` 的证据表；逻辑上为进入 G2 后的 144 个“部件-软件证书”实现单元格提供可执行的构造蓝图（注意：软件在 G2 写出并运行单测前，生产软件层面的证书标签仍按 DOC-05 诚实记法保持 `NOT-PROVEN`/`NOT-IMPLEMENTED`，不得以纸面计划冒充已运行的软件证书） | 纸面义务定义完成；证明与实现均 `NOT-PROVEN` |
+| **PR-4 PEM-1 模型差异与 G1 基线准备** | 量化解析闭域 `Ω_P`（R-DEC）与 binary64 `regionContains` 在边界附近的微小差异（`O(1e-17)`）对测试断言与文档表述的影响；起草正式基线重制脚本（**仅草稿，不运行落盘新基线**）与基线 `MANIFEST` 一致性检查清单 | GPT 审查结论 | 给出 PEM-1 解释声明文本；确认基线重制除白名单字段外零意外差异的静态逻辑 | `DESIGN_ONLY` |
+
+---
+
+## 3. 硬门禁 `G-P2F-PROOF`（`OD-P2F-03` 的执行化）
+
+### 3.1 门禁规则（Owner 已裁定，不得弱化）
+
+`OD-P2F-03`：**批准前置研究与软件证书工作，全部 18 部件能力证明完成前不进入 G2 全量内核实现。**
+
+注意一个关键的逻辑边界必须向 GPT 与 Owner 解释清楚，避免日后卡死或违规：
+
+- **禁止事项**：在 18 部件精确 SDF 能力证明未全部完成前，**不得编写、合并或提交 18 部件的 G2 生产内核实现**到 `q12/regions.js`（也不得先写 12 个已证部件的 G2 代码进生产文件“顺便试试”，因为 `OD-P2F-03` 字面是“全部 18 部件能力证明完成前不进入 G2 全量内核实现”）。
+- **允许事项**：在隔离的研究目录（非生产模块）中编写离线研究脚本、证书生成器原型与验证算法（如本包 `scripts/` 下已有的 Python 原型），这些是“前置研究与软件证书工作”的明确组成部分。这些原型脚本不等于 G2 生产代码（不使用 JS 模块生产接口、不接入 `attributeDense`、不写入 `q12/`）。
+- **禁止走捷径**：严禁把 6 个复杂部件用“近似 L/U 界”“保守回退”“`nearIndeterminateMask` 三态”或“采样网格近似距离”接入 G2 来绕过 `G-P2F-PROOF`。`OD-08` 与 `OD-P2F-05` 已彻底封死这些退路。
+
+### 3.2 `G-P2F-PROOF` 放行检查表（全部 YES 才放行 G2）
+
+| 编号 | 检查项 | 当前实测状态 | 证据来源要求 |
+| :--- | :--- | :--- | :--- |
+| GF-01 | `OD-P2F-01` 路线 A 下 18/18 部件解析闭域 `Ω_P` 的精确边界距离 `d_P(p)` 数学公式与候选集完备性定理均为 `PROVEN`（不允许任何复杂部件残留整体 `NOT-PROVEN`） | **NO**（12 `PROVEN` 设计层，6 `NOT-PROVEN`） | 更新后的 18 部件能力矩阵与数学证明报告，GPT 独立复核 |
+| GF-02 | 全部 `GAP-CPLX-01..10` 关闭并有可复现证明脚本/证书（包括 HAND `CERT-HAND-TRIG-ETA` 的 `η_rat` 显式下界或经证明的非零符号替代算法、TORSO 正 `w` 恢复定理） | **NO** | 证书 JSON（`all_ok=true`）+ GPT 审查意见 |
+| GF-03 | 高次消元（如 TORSO 2066/7978 或替代算法）的**计算可行性**得到证明与离线原型验证（证明在有限明确预算内不爆栈、不无限循环、BigInt 位宽有显式可控上界） | **NO**（`R-P2-1-DEG-01` 未闭环） | 复杂度与位宽上界定理 + 离线基准运行记录 |
+| GF-04 | 12 类软件证书（`SC-01..12`）的算法规范与正确性证明已完成 GPT 独立审查，且确认可在 JS 单线程纯 CPU 无 RNG 约束下实现 | **NO**（仅有计划文档 DOC-07） | `SC-01..12` 证明报告与 GPT 审查结论 |
+| GF-05 | 所有比较器规则严格满足 `OD-P2F-02`（精确等号判定：禁 epsilon、禁容差吞并、禁未经证明的 tie 规则）与 fail-closed 规范（无跨零静默归类、无吞错 catch） | 规范层已定义（DOC-08），实现证明未做 | 规范符合性检查 + GPT 确认 |
+| GF-06 | Owner 未撤回 `OD-P2F-03`，且无针对个别部件的书面豁免（默认无任何豁免） | 保持有效 | Owner 记录 |
+
+当前 `GF-01`～`GF-04` 均为 **NO**，故 `G-P2F-PROOF` 状态 = **未通过（BLOCKED）**，G2 禁止启动。
+
+---
+
+## 4. 正式 `approved-spec-lock.json` 签署前置条件（G1 门）
+
+DOC-04 `Q12-P1-G1-approved-spec-lock-DRAFT.json` 是**未签署草案**，文件名为 `...-DRAFT.json`（不是 `approved-spec-lock.json`），其中 `draft_only: true`、`effective: false`、`approved: false`，`signatures` 下全部为 `false`/未签状态。要生成可被 G0/G2 等后续阶段依赖的正式 `approved-spec-lock.json`，必须依次满足：
+
+### 4.1 内容消 `null` 与实测填充条件
+
+1. **GPT 独立审查完成**：GPT 对本包 14 份文档与脚本给出独立审查结论；对标记为 `GPT-BEST-CHOICE-PROPOSAL` 的非重大技术细节给出逐项择优裁定（采纳或修改）。
+2. **Owner 重制并批准新基线（解决 `baseline_and_vectors` 的 SHA `null`）**：
+   - Owner 下达书面的新基线重制授权（授权文件本身须带编号与日期，且指明允许的变更字段集，见 DOC-09 §4.4）。
+   - 在隔离步骤中按 DOC-09 §4 生成新目录、新 ZIP 与差异报告（非覆盖，不碰 r1.2），经 GPT 与 Owner 审查批准。
+   - 将实测得到的 `planned_new_zip_sha256`、`planned_new_vectors_json_sha256`、`planned_new_manifest_sha256`（若非 null 口径）填入 G1 草案对应位置，同时把 `target_new_baseline.authorized_to_create_now` 的语义更新为已批准并已实测锁定（或移到签署版的“已批准新基线锚点”结构中，保持 JSON schema 由 GPT 确认后冻结）。同时更新 `vector_assertion_index_static_template` 各 entry 中的 `expected_source_sha256`（当前为 `null`）为**批准新基线 `q12-test-vectors.json` 的实测 SHA-256**。
+   - **严禁**填入干跑演示哈希 `d5ee34ac…` 或任何未实测的占位哈希。
+3. **其他 `explicit_null_paths` 白名单复核**：DOC-04 中所有允许为 `null` 的路径都登记在 `explicit_null_policy` / `explicit_null_paths` 中。正式签署版生成时，逐项审查这些路径：凡属于“DRAFT 阶段暂未锁定、正式签署必须有确定值”的（如新基线三项 SHA、`expected_source_sha256`），必须替换为非空实测值并从显式 `null` 白名单中移除；凡属于业务/数学语义本身允许为 `null` 的（若 G1 schema 中存在此类项），须保留并附明确理由。最终自检断言：签署版中所有剩余 `null` 的路径**全部**在更新后的 `explicit_null_paths` 中，且每个剩余 `null` 都有文档化的非占位理由。
+4. **静态断言计数锁定**：
+   - `test_plan.p3b.planned_T05_assertion_total_static` 当前为整数 `109`，且 `len(test_plan.t05_static_assertion_checklist) == 109`、`seq_planned` 为 `1..109` 连续排列、`vector_assertion_index_static_template` 区间 `[62,65]/[66,69]/[70,73]` 与 checklist 分组一致。
+   - `planned_E_TV_ASSERT_TOTAL_lock_rule` 要求：`TV33` 总断言数与 `T10` 总断言数在 G5 代码写出后（或正式 G1 签署前若先行完成 G5 代码静态审查）由静态计数脚本算出精确整数并锁入签署版；当前 DRAFT 只引用历史参考值（`240` 与 `416`），签署版不得把历史参考值冒充当次新代码实测值——若正式 G1 签署时 G5 代码尚未编写（因门禁顺序 G1 在 G5 之前），则必须在 G1 中采用明确的“公式/区间规则 + G5 完成后外部后验锁定程序”，或把 G1 拆分为“规格原则锁（G1a）”与“代码计数补充锁（G1b，G5 前复核）”。**建议采纳拆分锁机制（`GPT-BEST-CHOICE-PROPOSAL`）**：G1 正式签署时锁定结构计数（`results=43`、`T-05` 静态断言=109 及清单、键数 11/19/6/9），而 `TV33` 与 `T10` 的精确断言总数允许在 G5 代码写完且未运行验收前以“G5 代码 SHA + 静态计数结果”追加锁定并经 GPT 核对、Owner 确认，禁止用历史 240/416 硬填。
+
+### 4.2 布尔标志、签名与文件命名条件
+
+正式签署时（由授权方/Owner 流程生成，**WorkBuddy 绝不代签**）：
+
+- 文件名：`approved-spec-lock.json`（建议放在 Owner 指定的 G1 锁定目录，不覆盖本包的 `...-DRAFT.json`）。
+- 顶层状态字段：`draft_only: false`、`effective: true`（仅在全部签署完成后生效；若先生成待签版再签署，则分两步写盘且哈希分开记录）、`approved: true`、`file_name` 与实际文件名一致、`intended_final_signed_file_name` 保持一致。
+- `signatures` 对象：`owner`、`gpt_independent_review`、`d20_implementation_authorization` 必须填入真实签署记录（签署人身份、时间戳、被签文件的 SHA-256——**注意自引用问题**：文件内部记录自身 SHA 会形成哈希不动点难题，标准做法是 `signatures` 内记录对**待签署正文副本（排除 `signatures` 或只含签署消息摘要字段的 canonical payload）** 的签名/哈希，或外部伴随 `approved-spec-lock.sha256` 文件记录最终文件整体 SHA-256。推荐后者：文件内记录签署元数据与 canonical payload SHA，外部 `.sha256` 文件记录整文件最终 SHA-256，并在 G1 schema 中写明计算规则）。布尔占位（如 `false`）绝不允许在正式签署版中残留为“假装已签”。
+- `unreplaced_placeholders_allowed: false` 在签署版中保持 `false` 且实测通过扫描（无占位标记、无解释性尖括号说明残留在机器字段中）。
+
+### 4.3 D-20 书面实施授权
+
+即使 G1 正式签署完成，也不自动等于可以改生产代码。还必须由 Owner 下达单独的 **D-20 书面实施授权**，写明：
+
+- 授权的阶段范围（例如先授权 G0/G1 基线与目录准备，还是授权在 `G-P2F-PROOF` 通过后进入 G2）；
+- 允许修改的文件清单（必须与 DOC-04 `modules_and_files_whitelist.modification_stage_whitelist` 一致或更严格）；
+- 明确禁止修改的文件（`q12/hash.js`、`abstract_humanoid.js`、r1.2 冻结目录、Phase 0 锁定包等）；
+- 授权有效期与撤销条件。
+
+---
+
+## 5. 阶段门禁 G0～G6 与文件修改白名单
+
+以下 G0～G6 命名与 DOC-04 `modules_and_files_whitelist.modification_stage_whitelist` 对齐（注意：该白名单中 `G0`、`G1` 允许修改的生产文件列表为空 `[]`）。
+
+| 门禁 | 目标与主要交付物 | 允许修改/创建的范围（严格白名单） | 禁止事项 | 进入下一阶段的前置门 |
+| :--- | :--- | :--- | :--- | :--- |
+| **G0 基线与证据核对准备** | 核对冻结 r1.2 ZIP/向量 SHA、Git HEAD、生产 4 模块 + runner SHA；建立 G 阶段证据归档目录（只读证据保护）；复核 Owner 签署版 `approved-spec-lock.json` 与 D-20 授权文本真实性 | 允许在指定证据归档目录新建只读核对报告/manifest 副本；**`modification_stage_whitelist.G0 = []`（不修改任何既有生产或测试源码）** | 改生产代码、改 r1.2 目录、改 runner、Git commit/tag（除非 Owner 单独显式指令） | G0 报告全项 OK + GPT 复核 + Owner 批准进入 P-R&D/G1 后续 |
+| **G1 规格正式锁定与基线重制执行** | 生成签署版 `approved-spec-lock.json`；在 Owner 重制授权下生成新基线目录/ZIP、差异报告与 manifest；核对 G1 `null` 清理完毕 | **生产模块与 runner 修改白名单仍为 `[]`**；只允许创建 Owner 批准路径下的新基线目录、新 ZIP 与 G1 锁定文件（非覆盖） | 覆盖 r1.2 目录/ZIP/向量 JSON；把干跑哈希 `d5ee34ac…` 写入锁定文件；未授权改 `BASELINE_LOCK` | G1 签署文件生效（`draft_only=false, approved=true`）+ 新基线 SHA 实测匹配 + Owner 确认进入实施阶段 |
+| **G2 全量精确 SDF 内核实现**（**受 `G-P2F-PROOF` 硬阻断**） | 在 `regions.js` 实现 18 部件精确距离比较内核与 3 个新导出；在 `ruleVersion.js` 实现 `near_sdf_rule`、`NEAR_SDF_RULE_BINDINGS`、`validateRuleVersion` 与拒绝 `overrides.id` | 允许修改：**仅 `q12/regions.js`、`q12/ruleVersion.js`**（`modification_stage_whitelist.G2...` 精确一致） | 改 `denseGrid.js`（属 G4）、改 `hash.js`、改 runner、改 `q12-test-vectors.json`、引入第 5 个生产模块文件、使用保守 L/U 回退 | **前置：`G-P2F-PROOF` 全绿 + D-20 明确覆盖 G2**；完成后 G2 交付审查 + GPT 独立代码审查通过 |
+| **G3 内核单元与软件证书测试** | 执行椭球/圆台/复杂部件的离线数学证书与（获批实现的）JS 内核单元测试、`SC-01..12` 证书核验、MUT-1～7 负向变异测试、合成球 tie 36 点测试 | 白名单（按 DOC-04）：`q12/regions.js`、`q12/ruleVersion.js`（仅限修复 G3 测试暴露的内核缺陷，每次修复须记录 diff 与 SHA）+ 测试证据归档目录 | 改 `denseGrid.js`、改 `hash.js`、放宽 epsilon/tie 规则让测试“变绿”、修改期望掩盖代码 bug | 18 部件内核测试全 PASS、144 个部件-软件证书单元格逐项达到 `PROVEN`（含负向变异被正确捕获）+ GPT 审查 |
+| **G4 `denseGrid.js` 集成** | 替换 L44 import 与 L391 调用为 `nearBoundaryMaskExactAt`，删除 `diagnosticSdfForPart` 与 `computeNearBoundaryMask`；核对输出结构/键数/arrays_bytes/mode=0 短路/域外不调用 SDF | 允许修改：**仅 `q12/denseGrid.js`**（`modification_stage_whitelist.G4_denseGrid_integration`） | 改 `regions.js`/`ruleVersion.js`（若发现 G2 bug 须退回 G3 走正式修复流程，不得在 G4 顺手改）、改 `hash.js`、新增 `verdict` 或平行 near 数组、提前改 `BASELINE_LOCK`（按 P-BASE-1 不动） | E1 与 E3 逐位一致验证通过、`geomMask`/语义哈希与基线完全一致、G4 代码 GPT 审查通过 |
+| **G5 运行器与批准新基线对接** | 修改 runner：顶部基线路径与 SHA 锁定指向批准新基线；重写 T-05 为 109 断言与 `notes.vector_assertion_index`（13 键 entry）；接入 `assertFullAttributeEntry`；在 `phase1-test-results.json` 顶层测试元信息记录批准新基线锚点；执行外部后验核验与 Run Fixed-A/B 隔离验证 | 允许修改：**仅 `tests/q12/run_phase1_tests.mjs`**（`modification_stage_whitelist.G5_runner_and_approved_new_baseline`）+ 新生成的测试证据报告（非覆盖归档）；基线文件本身已在 G1 重制批准，G5 不得再改基线 JSON | 硬编码 `expected.near_boundary=false`、把 GUARD/NEAR 加成第 44/45/46 条 `results`、写 `c.eq(c.total, 109)` 自引用断言、新增外部 helper 文件（除非 Owner G1 修订允许） | 外部后验核验脚本 `all_post_run_checks_ok=true`、`results=43`、T-05=109 PASS、Fixed-A/B 隔离通过、GPT 独立审查 |
+| **G6 性能与收尾验收（NP-12 评估等）** | 在固定硬件与记录环境下测量 N=250k（或 G1 锁定 N）的耗时/峰值内存（检验 2s / 256MB 设计目标的真实达成情况，结果如实报告，不达标则标 `NOT-MET` 而非篡改目标）、整理最终证据链、按 Owner 指令处理公开证据目录保留或清理 | 默认只运行测试与生成报告（不改生产文件；若需性能优化须另行申请 G2/G4 白名单重新开放） | 把未达标的性能目标写成 PASS；未经授权清理公开证据目录（`OD-12`）；未经授权上传云端 | GPT 独立终审 + Owner 最终验收决定；单阶段通过不等于封板 S1.5.1 或开启 S1.6 |
+
+### 5.5 跨阶段严格规则
+
+1. **单任务通过 ≠ 封板**：G2 或 G5 通过不代表 Phase 1 封板，也不代表 `P0-1～P0-6` 闭环、`P1-7` 通过、`S1.5.1` 批准或 `S1.6` 开启（这些长期状态仍保持原锁定值）。
+2. **每个阶段的 SHA 重锚**：每个允许修改源码的阶段结束时，交付报告必须列出该阶段修改后每个被改文件的**新字节数与 SHA-256**，下一阶段启动自检以此新 SHA 为基线；若发现非白名单文件 SHA 变化，立即停止后续工作并报告。
+3. **白名单之外的测试辅助文件**：默认遵守 DOC-04 `g1_test_helper_file_allowed_proposal`——`assertFullAttributeEntry` 等 helper 作为非导出顶层函数放在 `run_phase1_tests.mjs` 内部，不新增外部 helper 文件。外部后验核验脚本与离线研究脚本放在交付/审查证据目录（不进入 `q12/` 生产目录）；如确需在仓库内新增测试辅助文件，必须事先取得 Owner 对 G1 文件范围的书面修订。
+
+---
+
+## 6. 文件与导出白名单矩阵（汇总速查）
+
+| 文件 | 当前 SHA-256（前 16 位锚） | G0 | G1 | G2 | G3 | G4 | G5 | 导出数变化 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `q12/hash.js` | `8e5d136522bbf65e…` | 禁改 | 禁改 | 禁改 | 禁改 | 禁改 | 禁改 | 8 → 8（永不变） |
+| `jarvis/ui/shapes/abstract_humanoid.js` | `144ab6dfb23a910e…` | 禁改 | 禁改 | 禁改 | 禁改 | 禁改 | 禁改 | 不适用（禁改） |
+| r1.2 目录与 r1.2 ZIP | `4f06165a4b8e01af…`（ZIP） | 禁改 | 禁改（只读复制源） | 禁改 | 禁改 | 禁改 | 禁改 | 不适用 |
+| Phase 0 Baseline Lock ZIP（50,303 B 独立对象） | `d86117b10591e93c…` | 禁改 | 禁改 | 禁改 | 禁改 | 禁改 | 禁改 | 不适用 |
+| `q12/ruleVersion.js` | `8e32cc76d3146259…` | 禁改 | 禁改 | **允许** | 允许（限 G3 修复） | 禁改 | 禁改 | 32 → 32 |
+| `q12/regions.js` | `655421d7960ae5af…` | 禁改 | 禁改 | **允许** | 允许（限 G3 修复） | 禁改 | 禁改 | 34 → 37 |
+| `q12/denseGrid.js` | `10588c92e46cdb20…` | 禁改 | 禁改 | 禁改 | 禁改 | **允许** | 禁改 | 18 → 18 |
+| `tests/q12/run_phase1_tests.mjs` | `e25b9d429a87fe24…` | 禁改 | 禁改 | 禁改 | 禁改 | 禁改 | **允许** | 不适用（测试脚本） |
+
+---
+
+## 7. 回滚锚点与不可变恢复规程
+
+### 7.1 回滚原则（不使用破坏性的 Git 回退覆盖证据）
+
+- 当前仓库 HEAD 锁定为 `e0171d8d45b189ed1034cab2a69570ecee786b44`（tracked `git diff` 为 0 B；四模块 Phase 1 文件本身处于项目既定的未提交锁定基线状态，因此**绝不能靠 `git checkout -- q12/...` 或 `git reset --hard` 回滚**——那会把四个 Phase 1 模块退回到 Git HEAD 中的旧状态或直接清空它们，造成灾难性数据丢失！）。
+- 唯一安全的回滚方式：**字节级快照恢复**。
+
+### 7.2 快照与恢复规程
+
+1. **进入每个允许改代码的阶段（G2、G3 修复轮、G4、G5）之前**，先把该阶段允许修改的白名单文件**原字节复制**到阶段归档目录下的 `pre-stage-snapshot/` 子目录（保留原文件名，记录每个快照文件的 SHA-256 到 `snapshot-manifest.json`）。
+   - 例如 G2 前快照：`q12/regions.js`（必须等于 `655421d7…`）、`q12/ruleVersion.js`（必须等于 `8e32cc76…`）。
+   - G4 前快照：`q12/denseGrid.js`（必须等于 G3 验收后锁定的 SHA，当前原始值为 `10588c92…`）。
+   - G5 前快照：`tests/q12/run_phase1_tests.mjs`（当前原始值 `e25b9d42…`）。
+2. **触发回滚的条件**：GPT 独立审查判定该阶段实现方向错误且无法局部修复、软件证书证明发现原算法设计缺陷需退回 P-R&D、或测试引入不可接受的归属/哈希回归。
+3. **回滚执行**：仅由 Owner 明确批准后执行，从 `pre-stage-snapshot/` 用字节复制覆盖回对应工作区文件（仅限该阶段白名单内的文件），随后立即重算 SHA-256 断言与快照完全一致，并用 `git diff --stat` 和文件大小交叉核对。不触碰 Git 索引、不执行 `git reset`、不创建/删除 tag。
+4. **回滚后状态**：被回滚阶段的测试结论标记为“已撤销/仅历史追溯”，保留原失败证据文件（不删除失败记录），相关部件软件证书标签退回真实状态（`NOT-PROVEN` 或相应级别），流程退回对应前置阶段重新走 GPT 审查。
+
+---
+
+## 8. 依赖关系图（文本拓扑序）
+
+```text
+Owner 裁定（已完成：OD-01..12, D-18, OD-P2F-01..05）
+   │
+   ▼
+本包 14 文档 + 研究脚本/证书（本地完成） ──► GPT 独立审查（Gate-GPT，无 DeepSeek 独立门）
+                                                 │
+                                                 ▼
+                                     Owner 裁定 GPT 择优项与保留项
+                                                 │
+                       ┌─────────────────────────┼─────────────────────────┐
+                       ▼                         ▼                         ▼
+              基线重制授权（G1 用）       G1 规格草案修订与消 null      D-20 书面实施授权
+                       │                         │                         │
+                       └─────────────┬───────────┘                         │
+                                     ▼                                     │
+                         G0 / G1 正式锁定（生产源码仍 0 改动）               │
+                                     │                                     │
+                                     ▼                                     ▼
+                    P-R&D 轨道 PR-1～PR-4（纯离线数学与证书研究） ◄──────────┘（授权研究范围）
+                                     │
+                                     ▼
+                        G-P2F-PROOF 硬门（18/18 证明 + SC 证明闭环）
+                                     │（未过则永远停在 G2 之外）
+                                     ▼
+                        G2（regions.js + ruleVersion.js）
+                                     │
+                                     ▼
+                        G3（内核单测 + SC 证书核验；限修 G2 文件）
+                                     │
+                                     ▼
+                        G4（denseGrid.js 集成）
+                                     │
+                                     ▼
+                        G5（runner 对接新基线 + P3-B 外部核验）
+                                     │
+                                     ▼
+                        G6（NP-12 等实测评估与 Owner 终审；OD-12 证据处置另听指令）
+```

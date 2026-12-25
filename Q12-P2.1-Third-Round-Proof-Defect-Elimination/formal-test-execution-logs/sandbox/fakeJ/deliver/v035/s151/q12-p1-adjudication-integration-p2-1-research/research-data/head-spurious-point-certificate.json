@@ -1,0 +1,27 @@
+{
+  "kind": "head-bare-zero-set-spurious-point-certificate/v1",
+  "J_coeffs_asc": [
+    "612/625",
+    "96/625",
+    "-144/625",
+    "-128/625"
+  ],
+  "factorization_J_equals_(3/2-jy)*(128jy^2+336jy+408)/625": true,
+  "quadratic_discriminant_numerator": -96000,
+  "quadratic_strictly_positive_everywhere": true,
+  "unique_real_root_of_J": "3/2 (exact rational, simple multiplicity 1)",
+  "P_spur_exact": [
+    "0",
+    "111/100",
+    "1/100"
+  ],
+  "jy_at_P_spur": "3/2",
+  "P_head_at_P_spur": "0",
+  "P_head_le_0_at_P_spur": true,
+  "in_box_jy_minus1_le_le_1_at_P_spur": false,
+  "in_true_Omega_HEAD_at_P_spur": false,
+  "axis_neighbourhood_quadratic_coeff_of_P_head": "576/125",
+  "axis_neighbourhood_locally_strictly_positive_except_at_P_spur": true,
+  "conclusion": "Bare {P_head <= 0} without -1<=jy<=1 contains the exact isolated spurious point (0, 111/100, 1/100) above the head top pole y=26/25=1.04; correct domain is {-1<=jy<=1 and P_head<=0}.",
+  "all_ok": true
+}

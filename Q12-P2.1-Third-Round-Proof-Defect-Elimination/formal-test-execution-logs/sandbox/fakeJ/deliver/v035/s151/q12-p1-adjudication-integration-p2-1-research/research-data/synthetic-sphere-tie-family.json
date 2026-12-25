@@ -1,0 +1,264 @@
+{
+  "kind": "synthetic-sphere-exact-binary64-tie-family/v1",
+  "R": "1/64",
+  "R_hex": "0x1.0000000000000p-6",
+  "delta_f64": "624037069724317/144115188075855872",
+  "delta_f64_hex": "0x1.1bc779ef0d4e8p-8",
+  "delta_hex_float_dec_literal": "0.004330127018922193",
+  "center": [
+    0,
+    0,
+    0
+  ],
+  "key_scalars": {
+    "R_minus_delta": {
+      "fraction": "1627762743960931/144115188075855872",
+      "float_repr": "0.011294872981077807",
+      "hex": "0x1.721c43087958cp-7",
+      "exact_binary64": true,
+      "nextUp_diff_exact": "1/576460752303423488",
+      "nextDown_diff_exact": "1/576460752303423488",
+      "dist_minus_delta_at_x": "501862837118307/72057594037927936"
+    },
+    "R_plus_delta": {
+      "fraction": "2875836883409565/144115188075855872",
+      "float_repr": "0.019955127018922193",
+      "hex": "0x1.46f1de7bc353ap-6",
+      "exact_binary64": true,
+      "nextUp_diff_exact": "1/288230376151711744",
+      "nextDown_diff_exact": "1/288230376151711744",
+      "dist_minus_delta_at_x": "1/64"
+    }
+  },
+  "axial_exact_ties": [
+    {
+      "axis": "x",
+      "sign": 1,
+      "side": "inner_offset",
+      "p_float": [
+        0.011294872981077807,
+        0.0,
+        0.0
+      ],
+      "p_hex": [
+        "0x1.721c43087958cp-7",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "dist_exact": "624037069724317/144115188075855872",
+      "dist_minus_delta": "0",
+      "member": true,
+      "near_exact_iff": true
+    },
+    {
+      "axis": "x",
+      "sign": 1,
+      "side": "outer_offset",
+      "p_float": [
+        0.019955127018922193,
+        0.0,
+        0.0
+      ],
+      "p_hex": [
+        "0x1.46f1de7bc353ap-6",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "dist_exact": "624037069724317/144115188075855872",
+      "dist_minus_delta": "0",
+      "member": false,
+      "near_exact_iff": true
+    },
+    {
+      "axis": "x",
+      "sign": -1,
+      "side": "inner_offset",
+      "p_float": [
+        -0.011294872981077807,
+        0.0,
+        0.0
+      ],
+      "p_hex": [
+        "-0x1.721c43087958cp-7",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "dist_exact": "624037069724317/144115188075855872",
+      "dist_minus_delta": "0",
+      "member": true,
+      "near_exact_iff": true
+    },
+    {
+      "axis": "x",
+      "sign": -1,
+      "side": "outer_offset",
+      "p_float": [
+        -0.019955127018922193,
+        0.0,
+        0.0
+      ],
+      "p_hex": [
+        "-0x1.46f1de7bc353ap-6",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "dist_exact": "624037069724317/144115188075855872",
+      "dist_minus_delta": "0",
+      "member": false,
+      "near_exact_iff": true
+    },
+    {
+      "axis": "y",
+      "sign": 1,
+      "side": "inner_offset",
+      "p_float": [
+        0.0,
+        0.011294872981077807,
+        0.0
+      ],
+      "p_hex": [
+        "0x0.0p+0",
+        "0x1.721c43087958cp-7",
+        "0x0.0p+0"
+      ],
+      "dist_exact": "624037069724317/144115188075855872",
+      "dist_minus_delta": "0",
+      "member": true,
+      "near_exact_iff": true
+    },
+    {
+      "axis": "y",
+      "sign": 1,
+      "side": "outer_offset",
+      "p_float": [
+        0.0,
+        0.019955127018922193,
+        0.0
+      ],
+      "p_hex": [
+        "0x0.0p+0",
+        "0x1.46f1de7bc353ap-6",
+        "0x0.0p+0"
+      ],
+      "dist_exact": "624037069724317/144115188075855872",
+      "dist_minus_delta": "0",
+      "member": false,
+      "near_exact_iff": true
+    },
+    {
+      "axis": "y",
+      "sign": -1,
+      "side": "inner_offset",
+      "p_float": [
+        0.0,
+        -0.011294872981077807,
+        0.0
+      ],
+      "p_hex": [
+        "0x0.0p+0",
+        "-0x1.721c43087958cp-7",
+        "0x0.0p+0"
+      ],
+      "dist_exact": "624037069724317/144115188075855872",
+      "dist_minus_delta": "0",
+      "member": true,
+      "near_exact_iff": true
+    },
+    {
+      "axis": "y",
+      "sign": -1,
+      "side": "outer_offset",
+      "p_float": [
+        0.0,
+        -0.019955127018922193,
+        0.0
+      ],
+      "p_hex": [
+        "0x0.0p+0",
+        "-0x1.46f1de7bc353ap-6",
+        "0x0.0p+0"
+      ],
+      "dist_exact": "624037069724317/144115188075855872",
+      "dist_minus_delta": "0",
+      "member": false,
+      "near_exact_iff": true
+    },
+    {
+      "axis": "z",
+      "sign": 1,
+      "side": "inner_offset",
+      "p_float": [
+        0.0,
+        0.0,
+        0.011294872981077807
+      ],
+      "p_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.721c43087958cp-7"
+      ],
+      "dist_exact": "624037069724317/144115188075855872",
+      "dist_minus_delta": "0",
+      "member": true,
+      "near_exact_iff": true
+    },
+    {
+      "axis": "z",
+      "sign": 1,
+      "side": "outer_offset",
+      "p_float": [
+        0.0,
+        0.0,
+        0.019955127018922193
+      ],
+      "p_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.46f1de7bc353ap-6"
+      ],
+      "dist_exact": "624037069724317/144115188075855872",
+      "dist_minus_delta": "0",
+      "member": false,
+      "near_exact_iff": true
+    },
+    {
+      "axis": "z",
+      "sign": -1,
+      "side": "inner_offset",
+      "p_float": [
+        0.0,
+        0.0,
+        -0.011294872981077807
+      ],
+      "p_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.721c43087958cp-7"
+      ],
+      "dist_exact": "624037069724317/144115188075855872",
+      "dist_minus_delta": "0",
+      "member": true,
+      "near_exact_iff": true
+    },
+    {
+      "axis": "z",
+      "sign": -1,
+      "side": "outer_offset",
+      "p_float": [
+        0.0,
+        0.0,
+        -0.019955127018922193
+      ],
+      "p_hex": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.46f1de7bc353ap-6"
+      ],
+      "dist_exact": "624037069724317/144115188075855872",
+      "dist_minus_delta": "0",
+      "member": false,
+      "near_exact_iff": true
+    }
+  ],
+  "all_ok": true
+}
